@@ -4,6 +4,10 @@ package controller;
 import dao.UserDAO;
 import model.User;
 import view.LoginFram;
+import view.SingnUpFram;
+import view.ContinuewithGooglefram;
+import view.ForgotpasswordwithemailFram;
+
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.JOptionPane;
@@ -13,12 +17,11 @@ public class LoginController implements ActionListener {
     private final LoginFram view;
     private final UserDAO userDAO;
 
-    // Admin email
+    private boolean rememberMe = false;
+
     private static final String ADMIN_EMAIL =
             "onlineshoppingnexcart@gmail.com";
 
-    // Admin password
-    // Replace this value with your own password
     private static final String ADMIN_PASSWORD =
             "Group9@nexacart";
 
@@ -26,35 +29,32 @@ public class LoginController implements ActionListener {
 
         this.view = view;
         this.userDAO = new UserDAO();
+
+        // Remember Me
+        view.getRememberMeButton().addActionListener(e -> {
+            rememberMe = !rememberMe;
+            view.setRememberMeDisplay(rememberMe);
+        });
     }
 
+    // LOGIN BUTTON
     @Override
     public void actionPerformed(ActionEvent e) {
 
         String email = view.getEmail();
         String password = view.getPassword();
 
-        // Check empty fields
-        if (email == null || email.trim().isEmpty()
+        if (email == null || email.isEmpty()
                 || password == null || password.isEmpty()) {
 
-            JOptionPane.showMessageDialog(
-                    view,
-                    "Please enter email and password!"
-            );
+            showMessage("Please enter email and password!");
             return;
         }
 
-        email = email.trim();
-
-        // Validate email format
         if (!email.matches(
                 "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$")) {
 
-            JOptionPane.showMessageDialog(
-                    view,
-                    "Please enter a valid email!"
-            );
+            showError("Please enter a valid email!");
             return;
         }
 
@@ -63,19 +63,11 @@ public class LoginController implements ActionListener {
 
             if (password.equals(ADMIN_PASSWORD)) {
 
-                JOptionPane.showMessageDialog(
-                        view,
-                        "Hello Chief, Welcome to NexaCart!"
-                );
+                showMessage("Hello Chief, Welcome to NexaCart!");
 
             } else {
 
-                JOptionPane.showMessageDialog(
-                        view,
-                        "Invalid email or password!",
-                        "Login Failed",
-                        JOptionPane.ERROR_MESSAGE
-                );
+                showError("Invalid email or password!");
             }
 
             return;
@@ -86,19 +78,47 @@ public class LoginController implements ActionListener {
 
         if (user != null) {
 
-            JOptionPane.showMessageDialog(
-                    view,
-                    "Welcome to NexaCart!"
-            );
+            showMessage("Welcome to NexaCart!");
 
         } else {
 
-            JOptionPane.showMessageDialog(
-                    view,
-                    "Invalid email or password!",
-                    "Login Failed",
-                    JOptionPane.ERROR_MESSAGE
-            );
+            showError("Invalid email or password!");
         }
+    }
+
+    // GOOGLE NAVIGATION
+    public void openGoogleLogin() {
+
+        new ContinuewithGooglefram().setVisible(true);
+        view.dispose();
+    }
+
+    // FORGOT PASSWORD NAVIGATION
+    public void openForgotPassword() {
+
+        new ForgotpasswordwithemailFram().setVisible(true);
+        view.dispose();
+    }
+
+    // SIGNUP NAVIGATION
+    public void openSignup() {
+
+        new SingnUpFram().setVisible(true);
+        view.dispose();
+    }
+
+    private void showMessage(String message) {
+
+        JOptionPane.showMessageDialog(view, message);
+    }
+
+    private void showError(String message) {
+
+        JOptionPane.showMessageDialog(
+                view,
+                message,
+                "Login Failed",
+                JOptionPane.ERROR_MESSAGE
+        );
     }
 }
