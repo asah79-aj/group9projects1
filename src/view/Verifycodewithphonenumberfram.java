@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
-import controller.PasswordResetSession;
+import model.PasswordResetSession;
 import javax.swing.JOptionPane;
 import javax.swing.JTextField;
 import controller.VerifyPhoneOTPController;

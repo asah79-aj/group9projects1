@@ -4,29 +4,31 @@
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
             <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/ContinueWithGoogleController.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/SignUpController.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/SingnUpFram.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/PasswordResetSession.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/ContinuewithGooglefram.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/Forgetpasswordwithphonenumberfram.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/ForgotpasswordwithemailFram.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/ForgotPasswordPhoneController.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/model/ForgotPasswordModel.java</file>
             <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/ForgotPasswordEmailController.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/Verifycodeinemailfram.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/Verifycodewithphonenumberfram.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/ForgotPasswordPhoneController.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/CreateNewPasswordController.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/LoginController.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/model/LoginModel.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/SignUpController.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/model/SignUpModel.java</file>
             <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/VerifyEmailOTPController.java</file>
             <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/VerifyPhoneOTPController.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/CreateNewPasswordController.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/Createnewpasswordfram.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/database/DataConnection.java</file>
             <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/dao/UserDAO.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/model/User.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/LoginController.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/model/ForgotPasswordModel.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/model/SignUpModel.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/model/LoginModel.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/database/DataConnection.java</file>
             <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/group9projects1/Group9_OnlineApplication.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/TestEmail.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/PasswordResetSession.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/model/User.java</file>
             <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/model/VerifyEmailOTPModel.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/model/VerifyPhoneOTPModel.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/model/ContinueWithGoogleModel.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/model/EmailService.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/model/PasswordResetSession.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/LoginFram.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/SingnUpFram.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/ForgotpasswordwithemailFram.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/Forgetpasswordwithphonenumberfram.java</file>
         </group>
     </open-files>
 </project-private>

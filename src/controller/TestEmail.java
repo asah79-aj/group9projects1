@@ -1,6 +1,6 @@
 
 package controller;
-
+import model.EmailService;
 public class TestEmail {
 
     public static void main(String[] args) {
