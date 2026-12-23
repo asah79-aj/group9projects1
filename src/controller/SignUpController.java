@@ -7,7 +7,6 @@ import view.SingnUpFram;
 import view.LoginFram;
 import view.ContinuewithGooglefram;
 
-import java.awt.event.ActionListener;
 import javax.swing.JOptionPane;
 import javax.swing.text.AbstractDocument;
 import javax.swing.text.AttributeSet;
@@ -17,52 +16,45 @@ import javax.swing.text.DocumentFilter;
 public class SignUpController {
 
     private final SingnUpFram view;
-    private final UserDAO userDAO = new UserDAO();
+    private final UserDAO userDAO;
     private boolean termsAccepted = false;
 
     public SignUpController(SingnUpFram view) {
 
         this.view = view;
-      
+        this.userDAO = new UserDAO();
 
         // Set phone number prefix
         view.getPhoneNumberField().setText("+977 ");
         setPhoneNumberValidation();
 
-        // Validate full name
+        // Full name validation
         setFullNameValidation();
 
-        // Terms and conditions button
+        // Terms and conditions
         view.getTermsButton().addActionListener(e -> {
             termsAccepted = !termsAccepted;
+
             view.getTermsButton().setText(
                     termsAccepted ? "✓" : ""
             );
         });
-
-        // Signup button
-        view.getSignUpButton().addActionListener(e -> registerUser());
-
-        // Google page navigation
-        view.getGoogleButton().addActionListener(e -> {
-            new ContinuewithGooglefram().setVisible(true);
-            view.dispose();
-        });
-
-        // Login page navigation
-        view.getLoginButton().addActionListener(e -> {
-            new LoginFram().setVisible(true);
-            view.dispose();
-        });
     }
 
+    // =====================================
     // REGISTER USER
-    private void registerUser() {
+    // =====================================
 
-        String name = view.getFullNameField().getText().trim();
-        String email = view.getEmailField().getText().trim();
+    public void registerUser() {
 
-        String phone = view.getPhoneNumberField().getText()
+        String name = view.getFullNameField()
+                .getText().trim();
+
+        String email = view.getEmailField()
+                .getText().trim();
+
+        String phone = view.getPhoneNumberField()
+                .getText()
                 .replace("+977", "")
                 .replaceAll("[^0-9]", "")
                 .trim();
@@ -76,8 +68,11 @@ public class SignUpController {
         );
 
         String result = register(
-                name, email, phone,
-                password, confirmPassword,
+                name,
+                email,
+                phone,
+                password,
+                confirmPassword,
                 termsAccepted
         );
 
@@ -85,11 +80,11 @@ public class SignUpController {
 
             JOptionPane.showMessageDialog(
                     view,
-                    "Account Created Successfully!\nWelcome to NexaCart."
+                    "Account Created Successfully!\n"
+                    + "Welcome to NexaCart."
             );
 
-            new LoginFram().setVisible(true);
-            view.dispose();
+            openLogin();
 
         } else {
 
@@ -102,7 +97,10 @@ public class SignUpController {
         }
     }
 
-    // REGISTRATION VALIDATION
+    // =====================================
+    // REGISTRATION VALIDATION AND DATABASE
+    // =====================================
+
     public String register(
             String name,
             String email,
@@ -125,48 +123,67 @@ public class SignUpController {
         email = email.trim();
         phone = phone.trim();
 
-         if (!name.matches("^[A-Za-z]+(?: [A-Za-z]+)*$")) {
-    return "Please enter a valid name using letters only!";
-}
+        // Name validation
+        if (!name.matches("^[A-Za-z]+(?: [A-Za-z]+)*$")) {
+            return "Please enter a valid name using letters only!";
+        }
 
+        // Gmail validation
         if (!email.matches(
-        "^[A-Za-z0-9][A-Za-z0-9._%+-]*@gmail\\.com$")) {
+                "^[A-Za-z0-9][A-Za-z0-9._%+-]*@gmail\\.com$")) {
 
-    return "Please enter a valid Gmail address!";
-}
+            return "Please enter a valid Gmail address!";
+        }
 
+        // Phone validation
         if (!phone.matches("[0-9]{10}")) {
             return "Enter a valid 10-digit phone number!";
         }
-if (password.length() < 8) {
-    return "Password must contain at least 8 characters!";
-}
 
-if (!password.matches(".*[A-Z].*")
-        || !password.matches(".*[a-z].*")
-        || !password.matches(".*[0-9].*")
-        || !password.matches(".*[@#$%!&*].*")) {
+        // Password length
+        if (password.length() < 8) {
+            return "Password must contain at least 8 characters!";
+        }
 
-    return "Password must contain uppercase, lowercase, a number and a special character (@#$%!&*)!";
-}
+        // Password strength
+        if (!password.matches(".*[A-Z].*")
+                || !password.matches(".*[a-z].*")
+                || !password.matches(".*[0-9].*")
+                || !password.matches(".*[@#$%!&*].*")) {
+
+            return "Password must contain uppercase, lowercase, "
+                    + "a number and a special character (@#$%!&*)!";
+        }
+
+        // Confirm password
         if (!password.equals(confirmPassword)) {
             return "Passwords do not match!";
         }
 
+        // Terms and conditions
         if (!accepted) {
             return "Please accept Terms and Conditions!";
         }
 
+        // Duplicate email
         if (userDAO.emailExists(email)) {
             return "This email is already registered!";
         }
 
+        // Duplicate phone
         if (userDAO.phoneExists(phone)) {
             return "This phone number is already registered!";
         }
 
-        User user = new User(name, email, phone, password);
+        // Create user object
+        User user = new User(
+                name,
+                email,
+                phone,
+                password
+        );
 
+        // Save user
         if (userDAO.registerUser(user)) {
             return "SUCCESS";
         }
@@ -174,15 +191,38 @@ if (!password.matches(".*[A-Z].*")
         return "Registration failed! Check your database connection.";
     }
 
-    // FULL NAME: LETTERS AND SPACES ONLY
+    // =====================================
+    // NAVIGATION
+    // =====================================
+
+    public void openGoogleLogin() {
+
+        new ContinuewithGooglefram().setVisible(true);
+        view.dispose();
+    }
+
+    public void openLogin() {
+
+        new LoginFram().setVisible(true);
+        view.dispose();
+    }
+
+    // =====================================
+    // FULL NAME FILTER
+    // =====================================
+
     private void setFullNameValidation() {
 
-        ((AbstractDocument) view.getFullNameField().getDocument())
-                .setDocumentFilter(new DocumentFilter() {
+        ((AbstractDocument) view.getFullNameField()
+                .getDocument()).setDocumentFilter(
+                new DocumentFilter() {
 
             @Override
-            public void insertString(FilterBypass fb, int offset,
-                    String text, AttributeSet attr)
+            public void insertString(
+                    FilterBypass fb,
+                    int offset,
+                    String text,
+                    AttributeSet attr)
                     throws BadLocationException {
 
                 if (text != null && text.matches("[a-zA-Z ]+")) {
@@ -191,88 +231,115 @@ if (!password.matches(".*[A-Z].*")
             }
 
             @Override
-            public void replace(FilterBypass fb, int offset,
-                    int length, String text, AttributeSet attr)
+            public void replace(
+                    FilterBypass fb,
+                    int offset,
+                    int length,
+                    String text,
+                    AttributeSet attr)
                     throws BadLocationException {
 
-                if (text == null || text.isEmpty()) {
-                    fb.replace(offset, length, text, attr);
-                } else if (text.matches("[a-zA-Z ]+")) {
+                if (text == null || text.isEmpty()
+                        || text.matches("[a-zA-Z ]+")) {
+
                     fb.replace(offset, length, text, attr);
                 }
             }
         });
     }
 
-   // PHONE: FIXED +977 PREFIX AND MAXIMUM 10 DIGITS
-private void setPhoneNumberValidation() {
+    // =====================================
+    // PHONE NUMBER FILTER
+    // FIXED +977 PREFIX, MAXIMUM 10 DIGITS
+    // =====================================
 
-    ((AbstractDocument) view.getPhoneNumberField().getDocument())
-            .setDocumentFilter(new DocumentFilter() {
+    private void setPhoneNumberValidation() {
 
-        private final String PREFIX = "+977 ";
+        ((AbstractDocument) view.getPhoneNumberField()
+                .getDocument()).setDocumentFilter(
+                new DocumentFilter() {
 
-        @Override
-        public void insertString(FilterBypass fb, int offset,
-                String text, AttributeSet attr)
-                throws BadLocationException {
+            private final String PREFIX = "+977 ";
 
-            if (text == null || !text.matches("[0-9]+")) {
-                return;
+            @Override
+            public void insertString(
+                    FilterBypass fb,
+                    int offset,
+                    String text,
+                    AttributeSet attr)
+                    throws BadLocationException {
+
+                if (text == null || !text.matches("[0-9]+")) {
+                    return;
+                }
+
+                if (offset < PREFIX.length()) {
+                    return;
+                }
+
+                int currentDigits =
+                        fb.getDocument().getLength()
+                        - PREFIX.length();
+
+                if (currentDigits + text.length() <= 10) {
+                    fb.insertString(offset, text, attr);
+                }
             }
 
-            if (offset < PREFIX.length()) {
-                return;
+            @Override
+            public void replace(
+                    FilterBypass fb,
+                    int offset,
+                    int length,
+                    String text,
+                    AttributeSet attr)
+                    throws BadLocationException {
+
+                if (offset < PREFIX.length()) {
+                    return;
+                }
+
+                if (text == null) {
+                    text = "";
+                }
+
+                if (!text.matches("[0-9]*")) {
+                    return;
+                }
+
+                int currentDigits =
+                        fb.getDocument().getLength()
+                        - PREFIX.length();
+
+                int selectedDigits = Math.min(
+                        length,
+                        Math.max(
+                                0,
+                                currentDigits
+                                - (offset - PREFIX.length())
+                        )
+                );
+
+                if (currentDigits - selectedDigits
+                        + text.length() <= 10) {
+
+                    fb.replace(offset, length, text, attr);
+                }
             }
 
-            int currentDigits =
-                    fb.getDocument().getLength() - PREFIX.length();
+            @Override
+            public void remove(
+                    FilterBypass fb,
+                    int offset,
+                    int length)
+                    throws BadLocationException {
 
-            if (currentDigits + text.length() <= 10) {
-                fb.insertString(offset, text, attr);
+                if (offset >= PREFIX.length()) {
+                    fb.remove(offset, length);
+                }
             }
-        }
+        });
 
-        @Override
-        public void replace(FilterBypass fb, int offset,
-                int length, String text, AttributeSet attr)
-                throws BadLocationException {
-
-            if (offset < PREFIX.length()) {
-                return;
-            }
-
-            if (text == null) {
-                text = "";
-            }
-
-            if (!text.matches("[0-9]*")) {
-                return;
-            }
-
-            int currentDigits =
-                    fb.getDocument().getLength() - PREFIX.length();
-
-            int selectedDigits = Math.min(
-                    length,
-                    Math.max(0, currentDigits - (offset - PREFIX.length()))
-            );
-
-            if (currentDigits - selectedDigits + text.length() <= 10) {
-                fb.replace(offset, length, text, attr);
-            }
-        }
-
-        @Override
-        public void remove(FilterBypass fb, int offset,
-                int length) throws BadLocationException {
-
-            if (offset >= PREFIX.length()) {
-                fb.remove(offset, length);
-            }
-        }
-    });
-
-    view.getPhoneNumberField().setCaretPosition(5);
-}
+        view.getPhoneNumberField().setCaretPosition(5);
+    }
 }
