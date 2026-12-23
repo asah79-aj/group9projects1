@@ -1,8 +1,7 @@
 
 package controller;
 
-import dao.UserDAO;
-import model.User;
+import model.SignUpModel;
 import view.SingnUpFram;
 import view.LoginFram;
 import view.ContinuewithGooglefram;
@@ -16,13 +15,13 @@ import javax.swing.text.DocumentFilter;
 public class SignUpController {
 
     private final SingnUpFram view;
-    private final UserDAO userDAO;
+    private final SignUpModel signUpModel;
     private boolean termsAccepted = false;
 
     public SignUpController(SingnUpFram view) {
 
         this.view = view;
-        this.userDAO = new UserDAO();
+        this.signUpModel = new SignUpModel();
 
         // Set phone number prefix
         view.getPhoneNumberField().setText("+977 ");
@@ -67,7 +66,7 @@ public class SignUpController {
                 view.getConfirmPasswordField().getPassword()
         );
 
-        String result = register(
+        String result = signUpModel.register(
                 name,
                 email,
                 phone,
@@ -76,7 +75,7 @@ public class SignUpController {
                 termsAccepted
         );
 
-        if (result.equals("SUCCESS")) {
+        if ("SUCCESS".equals(result)) {
 
             JOptionPane.showMessageDialog(
                     view,
@@ -95,100 +94,6 @@ public class SignUpController {
                     JOptionPane.ERROR_MESSAGE
             );
         }
-    }
-
-    // =====================================
-    // REGISTRATION VALIDATION AND DATABASE
-    // =====================================
-
-    public String register(
-            String name,
-            String email,
-            String phone,
-            String password,
-            String confirmPassword,
-            boolean accepted) {
-
-        if (name == null || name.trim().isEmpty()
-                || email == null || email.trim().isEmpty()
-                || phone == null || phone.trim().isEmpty()
-                || password == null || password.isEmpty()
-                || confirmPassword == null
-                || confirmPassword.isEmpty()) {
-
-            return "Please fill in all fields!";
-        }
-
-        name = name.trim();
-        email = email.trim();
-        phone = phone.trim();
-
-        // Name validation
-        if (!name.matches("^[A-Za-z]+(?: [A-Za-z]+)*$")) {
-            return "Please enter a valid name using letters only!";
-        }
-
-        // Gmail validation
-        if (!email.matches(
-                "^[A-Za-z0-9][A-Za-z0-9._%+-]*@gmail\\.com$")) {
-
-            return "Please enter a valid Gmail address!";
-        }
-
-        // Phone validation
-        if (!phone.matches("[0-9]{10}")) {
-            return "Enter a valid 10-digit phone number!";
-        }
-
-        // Password length
-        if (password.length() < 8) {
-            return "Password must contain at least 8 characters!";
-        }
-
-        // Password strength
-        if (!password.matches(".*[A-Z].*")
-                || !password.matches(".*[a-z].*")
-                || !password.matches(".*[0-9].*")
-                || !password.matches(".*[@#$%!&*].*")) {
-
-            return "Password must contain uppercase, lowercase, "
-                    + "a number and a special character (@#$%!&*)!";
-        }
-
-        // Confirm password
-        if (!password.equals(confirmPassword)) {
-            return "Passwords do not match!";
-        }
-
-        // Terms and conditions
-        if (!accepted) {
-            return "Please accept Terms and Conditions!";
-        }
-
-        // Duplicate email
-        if (userDAO.emailExists(email)) {
-            return "This email is already registered!";
-        }
-
-        // Duplicate phone
-        if (userDAO.phoneExists(phone)) {
-            return "This phone number is already registered!";
-        }
-
-        // Create user object
-        User user = new User(
-                name,
-                email,
-                phone,
-                password
-        );
-
-        // Save user
-        if (userDAO.registerUser(user)) {
-            return "SUCCESS";
-        }
-
-        return "Registration failed! Check your database connection.";
     }
 
     // =====================================
