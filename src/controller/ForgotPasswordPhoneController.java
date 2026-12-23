@@ -1,7 +1,8 @@
 
 package controller;
 
-import dao.UserDAO;
+import model.ForgotPasswordModel;
+
 import view.Forgetpasswordwithphonenumberfram;
 import view.ForgotpasswordwithemailFram;
 import view.LoginFram;
@@ -17,7 +18,7 @@ import javax.swing.text.DocumentFilter;
 public class ForgotPasswordPhoneController {
 
     private final Forgetpasswordwithphonenumberfram view;
-    private final UserDAO userDAO;
+    private final ForgotPasswordModel forgotPasswordModel;
 
     private static final String PREFIX = "+977 ";
 
@@ -25,19 +26,21 @@ public class ForgotPasswordPhoneController {
             Forgetpasswordwithphonenumberfram view) {
 
         this.view = view;
-        this.userDAO = new UserDAO();
+        this.forgotPasswordModel = new ForgotPasswordModel();
 
         setupPhoneNumberValidation();
     }
 
     // Open Login page
     public void openLogin() {
+
         new LoginFram().setVisible(true);
         view.dispose();
     }
 
     // Open Email recovery page
     public void openEmailRecovery() {
+
         new ForgotpasswordwithemailFram().setVisible(true);
         view.dispose();
     }
@@ -117,17 +120,21 @@ public class ForgotPasswordPhoneController {
                 .trim();
 
         if (!phone.matches("[0-9]{10}")) {
+
             JOptionPane.showMessageDialog(view,
                     "Please enter a valid 10-digit Nepal phone number!");
             return;
         }
 
-        if (!userDAO.phoneExists(phone)) {
+        // Check registered phone through Model
+        if (!forgotPasswordModel.phoneExists(phone)) {
+
             JOptionPane.showMessageDialog(view,
                     "This phone number is not registered!");
             return;
         }
 
+        // Generate phone OTP
         String otp = PasswordResetSession.generatePhoneOTP(phone);
 
         JOptionPane.showMessageDialog(view,

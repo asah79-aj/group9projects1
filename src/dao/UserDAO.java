@@ -11,6 +11,38 @@ import java.sql.SQLException;
 
 public class UserDAO {
 
+    // FIND USER ID
+    private int getUserId(Connection con, String email, String phone)
+            throws SQLException {
+
+        String sql;
+
+        if (email != null && !email.trim().isEmpty()) {
+            sql = "SELECT id FROM users WHERE email = ?";
+        } else if (phone != null && !phone.trim().isEmpty()) {
+            sql = "SELECT id FROM users WHERE phone = ?";
+        } else {
+            return -1;
+        }
+
+        try (PreparedStatement pst = con.prepareStatement(sql)) {
+
+            if (email != null && !email.trim().isEmpty()) {
+                pst.setString(1, email.trim());
+            } else {
+                pst.setString(1, phone.trim());
+            }
+
+            try (ResultSet rs = pst.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt("id");
+                }
+            }
+        }
+
+        return -1;
+    }
+
     // REGISTER USER
     public boolean registerUser(User user) {
 
@@ -133,141 +165,177 @@ public class UserDAO {
         }
     }
 
-// CHECK PREVIOUS PASSWORD
-public boolean isPasswordPreviouslyUsed(
-        String email,
-        String phone,
-        String newPassword) {
+    // CHECK CURRENT AND PREVIOUS PASSWORDS
+    public boolean isPasswordPreviouslyUsed(
+            String email,
+            String phone,
+            String newPassword) {
 
-    String currentSql =
-            "SELECT password FROM users "
-            + "WHERE (email = ? OR phone = ?) "
-            + "AND password = ?";
+        String currentSql =
+                "SELECT password FROM users WHERE id = ?";
 
-    String historySql =
-            "SELECT ph.old_password "
-            + "FROM password_history ph "
-            + "JOIN users u ON ph.user_id = u.id "
-            + "WHERE (u.email = ? OR u.phone = ?) "
-            + "AND ph.old_password = ?";
+        String historySql =
+                "SELECT old_password FROM password_history "
+                + "WHERE user_id = ? AND old_password = ?";
 
-    try (Connection con = DataConnection.getConnection()) {
+        try (Connection con = DataConnection.getConnection()) {
 
-        if (con == null) {
-            return false;
-        }
-
-        // Check current password
-        try (PreparedStatement pst = con.prepareStatement(currentSql)) {
-
-            pst.setString(1, email);
-            pst.setString(2, phone);
-            pst.setString(3, newPassword);
-
-            try (ResultSet rs = pst.executeQuery()) {
-                if (rs.next()) {
-                    return true;
-                }
-            }
-        }
-
-        // Check password history
-        try (PreparedStatement pst = con.prepareStatement(historySql)) {
-
-            pst.setString(1, email);
-            pst.setString(2, phone);
-            pst.setString(3, newPassword);
-
-            try (ResultSet rs = pst.executeQuery()) {
-                return rs.next();
-            }
-        }
-
-    } catch (SQLException e) {
-        System.out.println("Password History Error: " + e.getMessage());
-    }
-
-    return false;
-}
-
-   // UPDATE PASSWORD
-public boolean updatePassword(
-        String email,
-        String phone,
-        String newPassword) {
-
-    String historySql =
-            "INSERT INTO password_history (user_id, old_password) "
-            + "SELECT id, password FROM users "
-            + "WHERE (email = ? OR phone = ?)";
-
-    String updateSql =
-            "UPDATE users SET password = ? "
-            + "WHERE (email = ? OR phone = ?)";
-
-    Connection con = null;
-
-    try {
-        con = DataConnection.getConnection();
-
-        if (con == null) {
-            return false;
-        }
-
-        con.setAutoCommit(false);
-
-        // Save old password
-        try (PreparedStatement pst = con.prepareStatement(historySql)) {
-
-            pst.setString(1, email);
-            pst.setString(2, phone);
-
-            pst.executeUpdate();
-        }
-
-        // Update new password
-        try (PreparedStatement pst = con.prepareStatement(updateSql)) {
-
-            pst.setString(1, newPassword);
-            pst.setString(2, email);
-            pst.setString(3, phone);
-
-            int rows = pst.executeUpdate();
-
-            if (rows > 0) {
-                con.commit();
-                return true;
-            } else {
-                con.rollback();
+            if (con == null) {
                 return false;
             }
-        }
 
-    } catch (SQLException e) {
+            int userId = getUserId(con, email, phone);
 
-        System.out.println("Update Password Error: " + e.getMessage());
-
-        if (con != null) {
-            try {
-                con.rollback();
-            } catch (SQLException rollbackError) {
-                System.out.println(rollbackError.getMessage());
+            if (userId == -1) {
+                return false;
             }
+
+            // Check current password
+            try (PreparedStatement pst =
+                    con.prepareStatement(currentSql)) {
+
+                pst.setInt(1, userId);
+
+                try (ResultSet rs = pst.executeQuery()) {
+                    if (rs.next()
+                            && newPassword.equals(rs.getString("password"))) {
+                        return true;
+                    }
+                }
+            }
+
+            // Check previous passwords
+            try (PreparedStatement pst =
+                    con.prepareStatement(historySql)) {
+
+                pst.setInt(1, userId);
+                pst.setString(2, newPassword);
+
+                try (ResultSet rs = pst.executeQuery()) {
+                    return rs.next();
+                }
+            }
+
+        } catch (SQLException e) {
+            System.out.println(
+                    "Password History Error: " + e.getMessage());
         }
 
         return false;
+    }
 
-    } finally {
+    // UPDATE PASSWORD
+    public boolean updatePassword(
+            String email,
+            String phone,
+            String newPassword) {
 
-        if (con != null) {
-            try {
-                con.setAutoCommit(true);
-                con.close();
-            } catch (SQLException e) {
-                System.out.println(
-                        "Database Close Error: " + e.getMessage());
+        String historySql =
+                "INSERT INTO password_history "
+                + "(user_id, old_password) VALUES (?, ?)";
+
+        String updateSql =
+                "UPDATE users SET password = ? WHERE id = ?";
+
+        Connection con = null;
+
+        try {
+            con = DataConnection.getConnection();
+
+            if (con == null) {
+                return false;
+            }
+
+            con.setAutoCommit(false);
+
+            // Find the correct user
+            int userId = getUserId(con, email, phone);
+
+            if (userId == -1) {
+                con.rollback();
+                System.out.println("Password Update: User not found.");
+                return false;
+            }
+
+            String oldPassword = null;
+
+            String selectSql =
+                    "SELECT password FROM users WHERE id = ?";
+
+            try (PreparedStatement pst =
+                    con.prepareStatement(selectSql)) {
+
+                pst.setInt(1, userId);
+
+                try (ResultSet rs = pst.executeQuery()) {
+                    if (rs.next()) {
+                        oldPassword = rs.getString("password");
+                    }
+                }
+            }
+
+            if (oldPassword == null) {
+                con.rollback();
+                return false;
+            }
+
+            // Save old password
+            try (PreparedStatement pst =
+                    con.prepareStatement(historySql)) {
+
+                pst.setInt(1, userId);
+                pst.setString(2, oldPassword);
+                pst.executeUpdate();
+            }
+
+            // Update new password
+            try (PreparedStatement pst =
+                    con.prepareStatement(updateSql)) {
+
+                pst.setString(1, newPassword);
+                pst.setInt(2, userId);
+
+                int rows = pst.executeUpdate();
+
+                if (rows > 0) {
+                    con.commit();
+                    System.out.println(
+                            "Password updated successfully!");
+                    return true;
+                } else {
+                    con.rollback();
+                    return false;
+                }
+            }
+
+        } catch (SQLException e) {
+
+            System.out.println(
+                    "Update Password Error: " + e.getMessage());
+
+            if (con != null) {
+                try {
+                    con.rollback();
+                } catch (SQLException rollbackError) {
+                    System.out.println(
+                            "Rollback Error: "
+                            + rollbackError.getMessage());
+                }
+            }
+
+            return false;
+
+        } finally {
+
+            if (con != null) {
+                try {
+                    con.setAutoCommit(true);
+                    con.close();
+                } catch (SQLException e) {
+                    System.out.println(
+                            "Database Close Error: " + e.getMessage());
+                }
             }
         }
     }
-}
 }

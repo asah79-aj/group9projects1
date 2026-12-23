@@ -1,8 +1,9 @@
 
 package controller;
 
-import dao.UserDAO;
+import model.LoginModel;
 import model.User;
+
 import view.LoginFram;
 import view.SingnUpFram;
 import view.ContinuewithGooglefram;
@@ -15,20 +16,14 @@ import javax.swing.JOptionPane;
 public class LoginController implements ActionListener {
 
     private final LoginFram view;
-    private final UserDAO userDAO;
+    private final LoginModel loginModel;
 
     private boolean rememberMe = false;
-
-    private static final String ADMIN_EMAIL =
-            "onlineshoppingnexcart@gmail.com";
-
-    private static final String ADMIN_PASSWORD =
-            "Group9@nexacart";
 
     public LoginController(LoginFram view) {
 
         this.view = view;
-        this.userDAO = new UserDAO();
+        this.loginModel = new LoginModel();
 
         // Remember Me
         view.getRememberMeButton().addActionListener(e -> {
@@ -37,13 +32,17 @@ public class LoginController implements ActionListener {
         });
     }
 
+    // =====================================
     // LOGIN BUTTON
+    // =====================================
+
     @Override
     public void actionPerformed(ActionEvent e) {
 
         String email = view.getEmail();
         String password = view.getPassword();
 
+        // Check empty fields
         if (email == null || email.isEmpty()
                 || password == null || password.isEmpty()) {
 
@@ -51,6 +50,7 @@ public class LoginController implements ActionListener {
             return;
         }
 
+        // Validate email
         if (!email.matches(
                 "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$")) {
 
@@ -59,9 +59,9 @@ public class LoginController implements ActionListener {
         }
 
         // ADMIN LOGIN
-        if (email.equalsIgnoreCase(ADMIN_EMAIL)) {
+        if (loginModel.isAdminEmail(email)) {
 
-            if (password.equals(ADMIN_PASSWORD)) {
+            if (loginModel.isAdmin(email, password)) {
 
                 showMessage("Hello Chief, Welcome to NexaCart!");
 
@@ -74,7 +74,7 @@ public class LoginController implements ActionListener {
         }
 
         // NORMAL USER LOGIN
-        User user = userDAO.loginUser(email, password);
+        User user = loginModel.loginUser(email, password);
 
         if (user != null) {
 
@@ -86,31 +86,48 @@ public class LoginController implements ActionListener {
         }
     }
 
+    // =====================================
     // GOOGLE NAVIGATION
+    // =====================================
+
     public void openGoogleLogin() {
 
         new ContinuewithGooglefram().setVisible(true);
         view.dispose();
     }
 
+    // =====================================
     // FORGOT PASSWORD NAVIGATION
+    // =====================================
+
     public void openForgotPassword() {
 
         new ForgotpasswordwithemailFram().setVisible(true);
         view.dispose();
     }
 
+    // =====================================
     // SIGNUP NAVIGATION
+    // =====================================
+
     public void openSignup() {
 
         new SingnUpFram().setVisible(true);
         view.dispose();
     }
 
+    // =====================================
+    // SUCCESS MESSAGE
+    // =====================================
+
     private void showMessage(String message) {
 
         JOptionPane.showMessageDialog(view, message);
     }
+
+    // =====================================
+    // ERROR MESSAGE
+    // =====================================
 
     private void showError(String message) {
 

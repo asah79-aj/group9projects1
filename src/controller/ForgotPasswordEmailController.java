@@ -1,7 +1,7 @@
 
 package controller;
 
-import dao.UserDAO;
+import model.ForgotPasswordModel;
 import view.ForgotpasswordwithemailFram;
 import view.LoginFram;
 import view.Forgetpasswordwithphonenumberfram;
@@ -12,27 +12,32 @@ import javax.swing.JOptionPane;
 public class ForgotPasswordEmailController {
 
     private final ForgotpasswordwithemailFram view;
-    private final UserDAO userDAO;
+    private final ForgotPasswordModel forgotPasswordModel;
 
-    public ForgotPasswordEmailController(ForgotpasswordwithemailFram view) {
+    public ForgotPasswordEmailController(
+            ForgotpasswordwithemailFram view) {
+
         this.view = view;
-        this.userDAO = new UserDAO();
+        this.forgotPasswordModel = new ForgotPasswordModel();
     }
 
     // Open Login page
     public void openLogin() {
+
         new LoginFram().setVisible(true);
         view.dispose();
     }
 
     // Open Phone Number recovery page
     public void openPhoneRecovery() {
+
         new Forgetpasswordwithphonenumberfram().setVisible(true);
         view.dispose();
     }
 
     // Select Email recovery
     public void selectEmailRecovery() {
+
         view.getEmailAddressField().setEnabled(true);
 
         view.getEmailButton().setBackground(
@@ -45,9 +50,11 @@ public class ForgotPasswordEmailController {
     // Send Email OTP
     public void sendCode() {
 
-        String email = view.getEmailAddressField().getText().trim();
+        String email = view.getEmailAddressField()
+                .getText().trim();
 
         if (email.isEmpty()) {
+
             JOptionPane.showMessageDialog(view,
                     "Please enter your email address!");
             return;
@@ -61,14 +68,18 @@ public class ForgotPasswordEmailController {
             return;
         }
 
-        if (!userDAO.emailExists(email)) {
+        // Check registered email through Model
+        if (!forgotPasswordModel.emailExists(email)) {
+
             JOptionPane.showMessageDialog(view,
                     "This email is not registered!");
             return;
         }
 
+        // Generate OTP
         String otp = PasswordResetSession.generateEmailOTP(email);
 
+        // Send OTP
         boolean sent = EmailService.sendOTP(email, otp);
 
         if (sent) {
