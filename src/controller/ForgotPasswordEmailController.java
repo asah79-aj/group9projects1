@@ -15,32 +15,35 @@ public class ForgotPasswordEmailController {
     private final UserDAO userDAO;
 
     public ForgotPasswordEmailController(ForgotpasswordwithemailFram view) {
-
         this.view = view;
         this.userDAO = new UserDAO();
-
-        view.getLoginButton().addActionListener(e -> {
-            new LoginFram().setVisible(true);
-            view.dispose();
-        });
-
-        view.getPhoneNumberButton().addActionListener(e -> {
-            new Forgetpasswordwithphonenumberfram().setVisible(true);
-            view.dispose();
-        });
-
-        view.getEmailButton().addActionListener(e -> {
-            view.getEmailAddressField().setEnabled(true);
-            view.getEmailButton().setBackground(
-                    new java.awt.Color(0, 153, 255));
-            view.getPhoneNumberButton().setBackground(
-                    new java.awt.Color(240, 240, 240));
-        });
-
-        view.getSendCodeButton().addActionListener(e -> sendCode());
     }
 
-    private void sendCode() {
+    // Open Login page
+    public void openLogin() {
+        new LoginFram().setVisible(true);
+        view.dispose();
+    }
+
+    // Open Phone Number recovery page
+    public void openPhoneRecovery() {
+        new Forgetpasswordwithphonenumberfram().setVisible(true);
+        view.dispose();
+    }
+
+    // Select Email recovery
+    public void selectEmailRecovery() {
+        view.getEmailAddressField().setEnabled(true);
+
+        view.getEmailButton().setBackground(
+                new java.awt.Color(0, 153, 255));
+
+        view.getPhoneNumberButton().setBackground(
+                new java.awt.Color(240, 240, 240));
+    }
+
+    // Send Email OTP
+    public void sendCode() {
 
         String email = view.getEmailAddressField().getText().trim();
 
@@ -52,6 +55,7 @@ public class ForgotPasswordEmailController {
 
         if (!email.matches(
                 "^[A-Za-z0-9][A-Za-z0-9._%+-]*@gmail\\.com$")) {
+
             JOptionPane.showMessageDialog(view,
                     "Please enter a valid Gmail address!");
             return;
