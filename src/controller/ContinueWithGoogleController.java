@@ -1,7 +1,8 @@
 
 package controller;
 
-import dao.UserDAO;
+import model.ContinueWithGoogleModel;
+
 import view.ContinuewithGooglefram;
 import view.LoginFram;
 import view.SingnUpFram;
@@ -11,39 +12,33 @@ import javax.swing.JOptionPane;
 public class ContinueWithGoogleController {
 
     private final ContinuewithGooglefram view;
-    private final UserDAO userDAO;
+    private final ContinueWithGoogleModel model;
 
-    public ContinueWithGoogleController(ContinuewithGooglefram view) {
+    public ContinueWithGoogleController(
+            ContinuewithGooglefram view) {
 
         this.view = view;
-        this.userDAO = new UserDAO();
+        this.model = new ContinueWithGoogleModel();
 
-        // Use another account
+        // USE ANOTHER ACCOUNT
         view.getUseAnotherAccountButton()
                 .addActionListener(e -> showAnotherAccount());
 
-        // Continue button
+        // CONTINUE BUTTON
         view.getContinueButton()
                 .addActionListener(e -> checkEmail());
 
-        // Login button
+        // LOGIN BUTTON
         view.getLoginButton()
                 .addActionListener(e -> openLogin());
     }
 
-    // =====================================
     // SHOW ANOTHER ACCOUNT INPUT
-    // =====================================
-
     private void showAnotherAccount() {
-
         view.showAnotherAccountInput();
     }
 
-    // =====================================
     // CHECK EMAIL
-    // =====================================
-
     private void checkEmail() {
 
         String email = view.getAnotherEmailField()
@@ -53,27 +48,23 @@ public class ContinueWithGoogleController {
 
             JOptionPane.showMessageDialog(
                     view,
-                    "Please enter your email address."
-            );
+                    "Please enter your email address.");
             return;
         }
 
-        if (!email.matches(
-                "^[A-Za-z0-9][A-Za-z0-9._%+-]*@gmail\\.com$")) {
+        if (!model.isValidGmail(email)) {
 
             JOptionPane.showMessageDialog(
                     view,
-                    "Please enter a valid Gmail address!"
-            );
+                    "Please enter a valid Gmail address!");
             return;
         }
 
-        if (userDAO.emailExists(email)) {
+        if (model.emailExists(email)) {
 
             JOptionPane.showMessageDialog(
                     view,
-                    "Email found! Please log in to your NexaCart account."
-            );
+                    "Email found! Please log in to your NexaCart account.");
 
             openLogin();
 
@@ -82,23 +73,20 @@ public class ContinueWithGoogleController {
             JOptionPane.showMessageDialog(
                     view,
                     "This email is not registered. "
-                    + "Please create a NexaCart account."
-            );
+                    + "Please create a NexaCart account.");
 
             openSignup();
         }
     }
 
-    // =====================================
-    // NAVIGATION
-    // =====================================
-
+    // OPEN LOGIN
     private void openLogin() {
 
         new LoginFram().setVisible(true);
         view.dispose();
     }
 
+    // OPEN SIGNUP
     private void openSignup() {
 
         new SingnUpFram().setVisible(true);

@@ -1,6 +1,9 @@
 
 package controller;
 
+import model.VerifyPhoneOTPModel;
+import model.PasswordResetSession;
+
 import view.Verifycodewithphonenumberfram;
 import view.Createnewpasswordfram;
 import view.Forgetpasswordwithphonenumberfram;
@@ -21,23 +24,24 @@ import java.awt.event.FocusEvent;
 public class VerifyPhoneOTPController {
 
     private final Verifycodewithphonenumberfram view;
+    private final VerifyPhoneOTPModel model;
 
-    public VerifyPhoneOTPController(Verifycodewithphonenumberfram view) {
+    public VerifyPhoneOTPController(
+            Verifycodewithphonenumberfram view) {
 
         this.view = view;
+        this.model = new VerifyPhoneOTPModel();
 
-        // Configure the six OTP fields
         setupOTPFields();
 
-        // Display the phone number
-        String phone = PasswordResetSession.getPhone();
+        String phone = model.getPhone();
 
         if (phone != null) {
             view.setPhoneMessage(phone);
         }
     }
 
-    // Configure OTP fields
+    // CONFIGURE OTP FIELDS
     private void setupOTPFields() {
 
         JTextField[] fields = view.getOTPFields();
@@ -47,16 +51,19 @@ public class VerifyPhoneOTPController {
             final int index = i;
             JTextField field = fields[i];
 
-            // Allow only one digit in each box
             ((AbstractDocument) field.getDocument())
                     .setDocumentFilter(new DocumentFilter() {
 
                 @Override
-                public void insertString(FilterBypass fb, int offset,
-                        String text, AttributeSet attr)
+                public void insertString(
+                        FilterBypass fb,
+                        int offset,
+                        String text,
+                        AttributeSet attr)
                         throws BadLocationException {
 
-                    if (text != null && text.matches("[0-9]")
+                    if (text != null
+                            && text.matches("[0-9]")
                             && fb.getDocument().getLength() == 0) {
 
                         fb.insertString(offset, text, attr);
@@ -64,8 +71,12 @@ public class VerifyPhoneOTPController {
                 }
 
                 @Override
-                public void replace(FilterBypass fb, int offset,
-                        int length, String text, AttributeSet attr)
+                public void replace(
+                        FilterBypass fb,
+                        int offset,
+                        int length,
+                        String text,
+                        AttributeSet attr)
                         throws BadLocationException {
 
                     if (text == null || text.isEmpty()) {
@@ -81,15 +92,14 @@ public class VerifyPhoneOTPController {
                 }
             });
 
-            // Select the digit when the field receives focus
             field.addFocusListener(new FocusAdapter() {
+
                 @Override
                 public void focusGained(FocusEvent e) {
                     field.selectAll();
                 }
             });
 
-            // Move between OTP fields
             field.addKeyListener(new KeyAdapter() {
 
                 @Override
@@ -115,21 +125,25 @@ public class VerifyPhoneOTPController {
             });
         }
 
-        fields[0].requestFocusInWindow();
+        if (fields.length > 0) {
+            fields[0].requestFocusInWindow();
+        }
     }
 
-    // Verify OTP
+    // VERIFY OTP
     public void verifyCode() {
 
         String enteredOTP = view.getEnteredOTP();
 
-        if (!enteredOTP.matches("[0-9]{6}")) {
+        if (enteredOTP == null
+                || !enteredOTP.matches("[0-9]{6}")) {
+
             JOptionPane.showMessageDialog(view,
                     "Please enter all 6 digits!");
             return;
         }
 
-        if (PasswordResetSession.verifyOTP(enteredOTP)) {
+        if (model.verifyOTP(enteredOTP)) {
 
             JOptionPane.showMessageDialog(view,
                     "Phone OTP verified successfully!");
@@ -144,34 +158,41 @@ public class VerifyPhoneOTPController {
         }
     }
 
-    // Resend demo OTP
+    // RESEND DEMO OTP
     public void resendCode() {
 
-        String phone = PasswordResetSession.getPhone();
+        if (model.getPhone() == null) {
 
-        if (phone == null) {
             JOptionPane.showMessageDialog(view,
                     "Please enter your phone number again.");
             return;
         }
 
-        String otp = PasswordResetSession.generatePhoneOTP(phone);
+        String otp = model.resendOTP();
 
-        view.clearOTPFields();
+        if (otp != null) {
 
-        JOptionPane.showMessageDialog(view,
-                "Your new demo OTP is: " + otp
-                + "\nThis code expires in 5 minutes.");
+            view.clearOTPFields();
+
+            JOptionPane.showMessageDialog(view,
+                    "Your new demo OTP is: " + otp
+                    + "\nThis code expires in 5 minutes.");
+
+        } else {
+
+            JOptionPane.showMessageDialog(view,
+                    "Unable to generate a new OTP.");
+        }
     }
 
-    // Change phone number
+    // CHANGE PHONE NUMBER
     public void changePhoneNumber() {
 
         new Forgetpasswordwithphonenumberfram().setVisible(true);
         view.dispose();
     }
 
-    // Return to Login
+    // BACK TO LOGIN
     public void openLogin() {
 
         PasswordResetSession.clear();

@@ -31,21 +31,21 @@ public class ForgotPasswordPhoneController {
         setupPhoneNumberValidation();
     }
 
-    // Open Login page
+    // OPEN LOGIN PAGE
     public void openLogin() {
 
         new LoginFram().setVisible(true);
         view.dispose();
     }
 
-    // Open Email recovery page
+    // OPEN EMAIL RECOVERY PAGE
     public void openEmailRecovery() {
 
         new ForgotpasswordwithemailFram().setVisible(true);
         view.dispose();
     }
 
-    // Select Phone recovery
+    // SELECT PHONE RECOVERY
     public void selectPhoneRecovery() {
 
         view.getPhoneNumberField().setEditable(true);
@@ -54,7 +54,7 @@ public class ForgotPasswordPhoneController {
         view.getPhoneNumberField().requestFocusInWindow();
     }
 
-    // Phone number validation
+    // PHONE NUMBER INPUT FILTER
     private void setupPhoneNumberValidation() {
 
         JTextField field = view.getPhoneNumberField();
@@ -111,7 +111,7 @@ public class ForgotPasswordPhoneController {
         field.setCaretPosition(PREFIX.length());
     }
 
-    // Send phone OTP
+    // SEND PHONE OTP
     public void sendCode() {
 
         String phone = view.getPhoneNumberField().getText()
@@ -119,14 +119,15 @@ public class ForgotPasswordPhoneController {
                 .replaceAll("[^0-9]", "")
                 .trim();
 
-        if (!phone.matches("[0-9]{10}")) {
+        // VALIDATE PHONE THROUGH MODEL
+        if (!forgotPasswordModel.isValidPhone(phone)) {
 
             JOptionPane.showMessageDialog(view,
                     "Please enter a valid 10-digit Nepal phone number!");
             return;
         }
 
-        // Check registered phone through Model
+        // CHECK REGISTERED PHONE
         if (!forgotPasswordModel.phoneExists(phone)) {
 
             JOptionPane.showMessageDialog(view,
@@ -134,8 +135,15 @@ public class ForgotPasswordPhoneController {
             return;
         }
 
-        // Generate phone OTP
-        String otp = PasswordResetSession.generatePhoneOTP(phone);
+        // GENERATE OTP THROUGH MODEL
+        String otp = forgotPasswordModel.generatePhoneOTP(phone);
+
+        if (otp == null) {
+
+            JOptionPane.showMessageDialog(view,
+                    "Unable to generate verification code!");
+            return;
+        }
 
         JOptionPane.showMessageDialog(view,
                 "Your demo OTP is: " + otp

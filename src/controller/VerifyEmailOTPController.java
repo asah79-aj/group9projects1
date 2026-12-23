@@ -1,6 +1,9 @@
 
 package controller;
 
+import model.VerifyEmailOTPModel;
+import model.PasswordResetSession;
+
 import view.Verifycodeinemailfram;
 import view.Createnewpasswordfram;
 import view.ForgotpasswordwithemailFram;
@@ -21,21 +24,23 @@ import java.awt.event.FocusEvent;
 public class VerifyEmailOTPController {
 
     private final Verifycodeinemailfram view;
+    private final VerifyEmailOTPModel model;
 
     public VerifyEmailOTPController(Verifycodeinemailfram view) {
 
         this.view = view;
+        this.model = new VerifyEmailOTPModel();
 
         setupOTPFields();
 
-        String email = PasswordResetSession.getEmail();
+        String email = model.getEmail();
 
         if (email != null) {
             view.setEmailMessage(email);
         }
     }
 
-    // OTP field validation and navigation
+    // OTP FIELD SETUP
     private void setupOTPFields() {
 
         JTextField[] fields = view.getOTPFields();
@@ -110,21 +115,25 @@ public class VerifyEmailOTPController {
             });
         }
 
-        fields[0].requestFocusInWindow();
+        if (fields.length > 0) {
+            fields[0].requestFocusInWindow();
+        }
     }
 
-    // Verify entered OTP
+    // VERIFY OTP
     public void verifyCode() {
 
         String enteredOTP = view.getEnteredOTP();
 
-        if (!enteredOTP.matches("[0-9]{6}")) {
+        if (enteredOTP == null
+                || !enteredOTP.matches("[0-9]{6}")) {
+
             JOptionPane.showMessageDialog(view,
                     "Please enter all 6 digits!");
             return;
         }
 
-        if (PasswordResetSession.verifyOTP(enteredOTP)) {
+        if (model.verifyOTP(enteredOTP)) {
 
             JOptionPane.showMessageDialog(view,
                     "Email OTP verified successfully!");
@@ -139,21 +148,17 @@ public class VerifyEmailOTPController {
         }
     }
 
-    // Resend OTP
+    // RESEND OTP
     public void resendCode() {
 
-        String currentEmail = PasswordResetSession.getEmail();
+        if (model.getEmail() == null) {
 
-        if (currentEmail == null) {
             JOptionPane.showMessageDialog(view,
                     "Please enter your email again.");
             return;
         }
 
-        String newOTP =
-                PasswordResetSession.generateEmailOTP(currentEmail);
-
-        boolean sent = EmailService.sendOTP(currentEmail, newOTP);
+        boolean sent = model.resendOTP();
 
         if (sent) {
 
@@ -171,15 +176,18 @@ public class VerifyEmailOTPController {
         }
     }
 
-    // Change email
+    // CHANGE EMAIL
     public void changeEmail() {
+
         new ForgotpasswordwithemailFram().setVisible(true);
         view.dispose();
     }
 
-    // Back to login
+    // BACK TO LOGIN
     public void openLogin() {
+
         PasswordResetSession.clear();
+
         new LoginFram().setVisible(true);
         view.dispose();
     }

@@ -25,34 +25,31 @@ public class LoginController implements ActionListener {
         this.view = view;
         this.loginModel = new LoginModel();
 
-        // Remember Me
+        // REMEMBER ME
         view.getRememberMeButton().addActionListener(e -> {
             rememberMe = !rememberMe;
             view.setRememberMeDisplay(rememberMe);
         });
     }
 
-    // =====================================
     // LOGIN BUTTON
-    // =====================================
-
     @Override
     public void actionPerformed(ActionEvent e) {
 
         String email = view.getEmail();
         String password = view.getPassword();
 
-        // Check empty fields
-        if (email == null || email.isEmpty()
-                || password == null || password.isEmpty()) {
+        // CHECK EMPTY FIELDS
+        if (!loginModel.areFieldsFilled(email, password)) {
 
             showMessage("Please enter email and password!");
             return;
         }
 
-        // Validate email
-        if (!email.matches(
-                "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$")) {
+        email = email.trim();
+
+        // VALIDATE EMAIL
+        if (!loginModel.isValidEmail(email)) {
 
             showError("Please enter a valid email!");
             return;
@@ -86,49 +83,34 @@ public class LoginController implements ActionListener {
         }
     }
 
-    // =====================================
     // GOOGLE NAVIGATION
-    // =====================================
-
     public void openGoogleLogin() {
 
         new ContinuewithGooglefram().setVisible(true);
         view.dispose();
     }
 
-    // =====================================
     // FORGOT PASSWORD NAVIGATION
-    // =====================================
-
     public void openForgotPassword() {
 
         new ForgotpasswordwithemailFram().setVisible(true);
         view.dispose();
     }
 
-    // =====================================
     // SIGNUP NAVIGATION
-    // =====================================
-
     public void openSignup() {
 
         new SingnUpFram().setVisible(true);
         view.dispose();
     }
 
-    // =====================================
     // SUCCESS MESSAGE
-    // =====================================
-
     private void showMessage(String message) {
 
         JOptionPane.showMessageDialog(view, message);
     }
 
-    // =====================================
     // ERROR MESSAGE
-    // =====================================
-
     private void showError(String message) {
 
         JOptionPane.showMessageDialog(

@@ -18,40 +18,43 @@ public class CreateNewPasswordController {
         this.forgotPasswordModel = new ForgotPasswordModel();
     }
 
-    // Reset password
+    // RESET PASSWORD
     public void resetPassword() {
 
-        // Check OTP verification
-        if (!PasswordResetSession.isVerified()) {
+        // CHECK OTP VERIFICATION
+        if (!forgotPasswordModel.isOTPVerified()) {
+
             JOptionPane.showMessageDialog(view,
                     "Please verify your OTP first!");
             return;
         }
 
-        // Get user information
-        String email = PasswordResetSession.getEmail();
-        String phone = PasswordResetSession.getPhone();
+        // GET USER INFORMATION
+        String email = forgotPasswordModel.getResetEmail();
+        String phone = forgotPasswordModel.getResetPhone();
 
         if (email == null && phone == null) {
+
             JOptionPane.showMessageDialog(view,
                     "User information not found!");
             return;
         }
 
-        // Get passwords from View
+        // GET PASSWORDS FROM VIEW
         String newPassword = view.getNewPassword();
         String confirmPassword = view.getConfirmPassword();
 
-        // Check empty fields
-        if (newPassword.isEmpty() || confirmPassword.isEmpty()) {
+        // CHECK EMPTY FIELDS
+        if (!forgotPasswordModel.arePasswordsFilled(
+                newPassword, confirmPassword)) {
+
             JOptionPane.showMessageDialog(view,
                     "Please fill in both password fields!");
             return;
         }
 
-        // Validate password strength
-        if (!newPassword.matches(
-                "^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,}$")) {
+        // VALIDATE PASSWORD STRENGTH
+        if (!forgotPasswordModel.isValidPassword(newPassword)) {
 
             JOptionPane.showMessageDialog(view,
                     "Password must contain:\n"
@@ -62,14 +65,16 @@ public class CreateNewPasswordController {
             return;
         }
 
-        // Check password confirmation
-        if (!newPassword.equals(confirmPassword)) {
+        // CHECK PASSWORD CONFIRMATION
+        if (!forgotPasswordModel.passwordsMatch(
+                newPassword, confirmPassword)) {
+
             JOptionPane.showMessageDialog(view,
                     "Passwords do not match!");
             return;
         }
 
-        // Prevent password reuse
+        // PREVENT PASSWORD REUSE
         if (forgotPasswordModel.isPasswordPreviouslyUsed(
                 email, phone, newPassword)) {
 
@@ -78,13 +83,13 @@ public class CreateNewPasswordController {
             return;
         }
 
-        // Update password in database
+        // UPDATE PASSWORD IN DATABASE
         boolean updated = forgotPasswordModel.updatePassword(
                 email, phone, newPassword);
 
         if (updated) {
 
-            PasswordResetSession.clear();
+            forgotPasswordModel.clearResetSession();
 
             JOptionPane.showMessageDialog(view,
                     "Password changed successfully!");
@@ -99,10 +104,10 @@ public class CreateNewPasswordController {
         }
     }
 
-    // Return to Login
+    // RETURN TO LOGIN
     public void openLogin() {
 
-        PasswordResetSession.clear();
+        forgotPasswordModel.clearResetSession();
 
         new LoginFram().setVisible(true);
         view.dispose();
