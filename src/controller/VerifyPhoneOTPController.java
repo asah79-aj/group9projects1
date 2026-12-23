@@ -26,37 +26,18 @@ public class VerifyPhoneOTPController {
 
         this.view = view;
 
-        // Setup OTP input fields
+        // Configure the six OTP fields
         setupOTPFields();
 
-        // Display phone number
+        // Display the phone number
         String phone = PasswordResetSession.getPhone();
 
         if (phone != null) {
             view.setPhoneMessage(phone);
         }
-
-        // Verify OTP
-        view.getVerifyCodeButton().addActionListener(e -> verifyCode());
-
-        // Resend OTP
-        view.getResendCodeButton().addActionListener(e -> resendCode());
-
-        // Change phone number
-        view.getChangePhoneButton().addActionListener(e -> {
-            new Forgetpasswordwithphonenumberfram().setVisible(true);
-            view.dispose();
-        });
-
-        // Back to login
-        view.getLoginButton().addActionListener(e -> {
-            PasswordResetSession.clear();
-            new LoginFram().setVisible(true);
-            view.dispose();
-        });
     }
 
-    // OTP field validation and navigation
+    // Configure OTP fields
     private void setupOTPFields() {
 
         JTextField[] fields = view.getOTPFields();
@@ -100,7 +81,7 @@ public class VerifyPhoneOTPController {
                 }
             });
 
-            // Select digit when clicking a box
+            // Select the digit when the field receives focus
             field.addFocusListener(new FocusAdapter() {
                 @Override
                 public void focusGained(FocusEvent e) {
@@ -108,6 +89,7 @@ public class VerifyPhoneOTPController {
                 }
             });
 
+            // Move between OTP fields
             field.addKeyListener(new KeyAdapter() {
 
                 @Override
@@ -137,7 +119,7 @@ public class VerifyPhoneOTPController {
     }
 
     // Verify OTP
-    private void verifyCode() {
+    public void verifyCode() {
 
         String enteredOTP = view.getEnteredOTP();
 
@@ -163,7 +145,7 @@ public class VerifyPhoneOTPController {
     }
 
     // Resend demo OTP
-    private void resendCode() {
+    public void resendCode() {
 
         String phone = PasswordResetSession.getPhone();
 
@@ -180,5 +162,21 @@ public class VerifyPhoneOTPController {
         JOptionPane.showMessageDialog(view,
                 "Your new demo OTP is: " + otp
                 + "\nThis code expires in 5 minutes.");
+    }
+
+    // Change phone number
+    public void changePhoneNumber() {
+
+        new Forgetpasswordwithphonenumberfram().setVisible(true);
+        view.dispose();
+    }
+
+    // Return to Login
+    public void openLogin() {
+
+        PasswordResetSession.clear();
+
+        new LoginFram().setVisible(true);
+        view.dispose();
     }
 }

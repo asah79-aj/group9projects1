@@ -1,7 +1,7 @@
 
 package controller;
 
-import dao.UserDAO;
+import model.ForgotPasswordModel;
 import view.Createnewpasswordfram;
 import view.LoginFram;
 
@@ -10,25 +10,16 @@ import javax.swing.JOptionPane;
 public class CreateNewPasswordController {
 
     private final Createnewpasswordfram view;
-    private final UserDAO userDAO;
+    private final ForgotPasswordModel forgotPasswordModel;
 
     public CreateNewPasswordController(Createnewpasswordfram view) {
 
         this.view = view;
-        this.userDAO = new UserDAO();
-
-        // Reset password button
-        view.getResetPasswordButton().addActionListener(e -> resetPassword());
-
-        // Back to login button
-        view.getLoginButton().addActionListener(e -> {
-            PasswordResetSession.clear();
-            new LoginFram().setVisible(true);
-            view.dispose();
-        });
+        this.forgotPasswordModel = new ForgotPasswordModel();
     }
 
-    private void resetPassword() {
+    // Reset password
+    public void resetPassword() {
 
         // Check OTP verification
         if (!PasswordResetSession.isVerified()) {
@@ -47,15 +38,9 @@ public class CreateNewPasswordController {
             return;
         }
 
-        // Get passwords
+        // Get passwords from View
         String newPassword = view.getNewPassword();
         String confirmPassword = view.getConfirmPassword();
-
-        // Debugging (does not display actual passwords)
-        System.out.println("New password length: " + newPassword.length());
-        System.out.println("Confirm password length: " + confirmPassword.length());
-        System.out.println("New password empty: " + newPassword.isEmpty());
-        System.out.println("Passwords equal: " + newPassword.equals(confirmPassword));
 
         // Check empty fields
         if (newPassword.isEmpty() || confirmPassword.isEmpty()) {
@@ -84,8 +69,8 @@ public class CreateNewPasswordController {
             return;
         }
 
-        // Prevent reuse of old passwords
-        if (userDAO.isPasswordPreviouslyUsed(
+        // Prevent password reuse
+        if (forgotPasswordModel.isPasswordPreviouslyUsed(
                 email, phone, newPassword)) {
 
             JOptionPane.showMessageDialog(view,
@@ -93,8 +78,8 @@ public class CreateNewPasswordController {
             return;
         }
 
-        // Update password in MySQL
-        boolean updated = userDAO.updatePassword(
+        // Update password in database
+        boolean updated = forgotPasswordModel.updatePassword(
                 email, phone, newPassword);
 
         if (updated) {
@@ -112,5 +97,14 @@ public class CreateNewPasswordController {
             JOptionPane.showMessageDialog(view,
                     "Password update failed. Please try again!");
         }
+    }
+
+    // Return to Login
+    public void openLogin() {
+
+        PasswordResetSession.clear();
+
+        new LoginFram().setVisible(true);
+        view.dispose();
     }
 }
