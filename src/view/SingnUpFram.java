@@ -134,7 +134,7 @@ public class SingnUpFram extends javax.swing.JFrame {
     }//GEN-LAST:event_FullNameFieldActionPerformed
 
     private void SignUpButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SignUpButtonActionPerformed
-           // Registration is handled by SignUpController
+          controller.registerUser();  // Registration is handled by SignUpController
     }//GEN-LAST:event_SignUpButtonActionPerformed
 
     /**
