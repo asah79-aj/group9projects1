@@ -46,6 +46,17 @@ public class Dashboardforuser extends javax.swing.JFrame {
         notificationButton1 = new javax.swing.JButton();
         AccountButton1 = new javax.swing.JButton();
         jButton3 = new javax.swing.JButton();
+        dhasboardPanel1 = new javax.swing.JPanel();
+        headLabel2 = new javax.swing.JLabel();
+        MyordersButton1 = new javax.swing.JButton();
+        WhislistButton2 = new javax.swing.JButton();
+        CouponsButton3 = new javax.swing.JButton();
+        CategoriesButton4 = new javax.swing.JButton();
+        PopularProductsLabel2 = new javax.swing.JLabel();
+        popularproductsPanel1 = new javax.swing.JPanel();
+        popularproductsPanel2 = new javax.swing.JPanel();
+        popularproductsPanel3 = new javax.swing.JPanel();
+        offersbannerLabel = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(810, 730));
@@ -123,7 +134,7 @@ public class Dashboardforuser extends javax.swing.JFrame {
         Logoutbutton1.setBorder(javax.swing.BorderFactory.createEtchedBorder(new java.awt.Color(255, 102, 0), null));
         sidepanel1.add(Logoutbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 591, 150, 48));
 
-        getContentPane().add(sidepanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 60, 160, 639));
+        getContentPane().add(sidepanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 60, 150, 639));
 
         headPanel4.setBackground(new java.awt.Color(255, 255, 255));
         headPanel4.setBorder(javax.swing.BorderFactory.createEtchedBorder());
@@ -155,6 +166,55 @@ public class Dashboardforuser extends javax.swing.JFrame {
         headPanel4.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 10, 35, 35));
 
         getContentPane().add(headPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 800, 60));
+
+        dhasboardPanel1.setBackground(new java.awt.Color(205, 225, 245));
+        dhasboardPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        headLabel2.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        headLabel2.setText("Welcome to NexaCart!");
+        dhasboardPanel1.add(headLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, -1, -1));
+
+        MyordersButton1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        MyordersButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/cart_icon_40x40.png"))); // NOI18N
+        MyordersButton1.setText("My orders");
+        MyordersButton1.addActionListener(this::MyordersButton1ActionPerformed);
+        dhasboardPanel1.add(MyordersButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 70, 150, 100));
+
+        WhislistButton2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        WhislistButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/wishlist_icon_40x40.png"))); // NOI18N
+        WhislistButton2.setText("Whislist");
+        WhislistButton2.addActionListener(this::WhislistButton2ActionPerformed);
+        dhasboardPanel1.add(WhislistButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 70, 150, 100));
+
+        CouponsButton3.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        CouponsButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/coupons_icon_40x40.png"))); // NOI18N
+        CouponsButton3.setText("Coupons");
+        CouponsButton3.addActionListener(this::CouponsButton3ActionPerformed);
+        dhasboardPanel1.add(CouponsButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 70, 150, 100));
+
+        CategoriesButton4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        CategoriesButton4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/categories_icon_40x40.png"))); // NOI18N
+        CategoriesButton4.setText("Categories");
+        CategoriesButton4.addActionListener(this::CategoriesButton4ActionPerformed);
+        dhasboardPanel1.add(CategoriesButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 70, 150, 100));
+
+        PopularProductsLabel2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        PopularProductsLabel2.setText("Popular Products");
+        dhasboardPanel1.add(PopularProductsLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 180, -1, 20));
+
+        popularproductsPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        dhasboardPanel1.add(popularproductsPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 210, 200, 170));
+
+        popularproductsPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        dhasboardPanel1.add(popularproductsPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(430, 210, 200, 170));
+
+        popularproductsPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        dhasboardPanel1.add(popularproductsPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 210, 200, 170));
+
+        offersbannerLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/nexacart_offer_580x130.png banner.png"))); // NOI18N
+        dhasboardPanel1.add(offersbannerLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 410, 580, 120));
+
+        getContentPane().add(dhasboardPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 60, 650, 640));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -191,6 +251,22 @@ public class Dashboardforuser extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton3ActionPerformed
 
+    private void MyordersButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MyordersButton1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_MyordersButton1ActionPerformed
+
+    private void WhislistButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_WhislistButton2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_WhislistButton2ActionPerformed
+
+    private void CouponsButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CouponsButton3ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_CouponsButton3ActionPerformed
+
+    private void CategoriesButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CategoriesButton4ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_CategoriesButton4ActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -218,20 +294,31 @@ public class Dashboardforuser extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton AccountButton1;
+    private javax.swing.JButton CategoriesButton4;
+    private javax.swing.JButton CouponsButton3;
     private javax.swing.JButton Couponsbutton1;
     private javax.swing.JButton Dashboardbutton1;
     private javax.swing.JButton Logoutbutton1;
     private javax.swing.JButton Mycartbutton1;
+    private javax.swing.JButton MyordersButton1;
     private javax.swing.JButton Ordersbutton1;
+    private javax.swing.JLabel PopularProductsLabel2;
     private javax.swing.JButton Profilebutton1;
     private javax.swing.JButton Settingsbutton1;
+    private javax.swing.JButton WhislistButton2;
     private javax.swing.JButton Wishlistbutton1;
+    private javax.swing.JPanel dhasboardPanel1;
+    private javax.swing.JLabel headLabel2;
     private javax.swing.JPanel headPanel4;
     private javax.swing.JButton jButton3;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel logoLabel4;
     private javax.swing.JButton notificationButton1;
+    private javax.swing.JLabel offersbannerLabel;
+    private javax.swing.JPanel popularproductsPanel1;
+    private javax.swing.JPanel popularproductsPanel2;
+    private javax.swing.JPanel popularproductsPanel3;
     private javax.swing.JButton productbutton1;
     private javax.swing.JTextField searchField4;
     private javax.swing.JPanel sidepanel1;
