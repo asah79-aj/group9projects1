@@ -6,106 +6,110 @@ import view.Forgetpasswordwithphonenumberfram;
 import view.ForgotpasswordwithemailFram;
 import view.LoginFram;
 import view.Verifycodewithphonenumberfram;
+
+import javax.swing.JOptionPane;
+import javax.swing.JTextField;
 import javax.swing.text.AbstractDocument;
 import javax.swing.text.AttributeSet;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.DocumentFilter;
-
-import javax.swing.JOptionPane;
 
 public class ForgotPasswordPhoneController {
 
     private final Forgetpasswordwithphonenumberfram view;
     private final UserDAO userDAO;
 
+    private static final String PREFIX = "+977 ";
+
     public ForgotPasswordPhoneController(
             Forgetpasswordwithphonenumberfram view) {
 
         this.view = view;
-        setupPhoneNumberValidation();
         this.userDAO = new UserDAO();
 
-        // Login button
-        view.getLoginButton().addActionListener(e -> {
-            new LoginFram().setVisible(true);
-            view.dispose();
-        });
-
-        // Email button
-        view.getEmailButton().addActionListener(e -> {
-            new ForgotpasswordwithemailFram().setVisible(true);
-            view.dispose();
-        });
-
-        // Phone number button
-        view.getPhoneNumberButton().addActionListener(e -> {
-    view.getPhoneNumberField().setEditable(true);
-    view.getPhoneNumberField().setText("+977 ");
-    view.getPhoneNumberField().setCaretPosition(5);
-    view.getPhoneNumberField().requestFocusInWindow();
-});
-
-        // Send code button
-        view.getSendCodeButton().addActionListener(e -> sendCode());
+        setupPhoneNumberValidation();
     }
-private void setupPhoneNumberValidation() {
 
-    javax.swing.JTextField field = view.getPhoneNumberField();
+    // Open Login page
+    public void openLogin() {
+        new LoginFram().setVisible(true);
+        view.dispose();
+    }
 
-    ((javax.swing.text.AbstractDocument) field.getDocument())
-            .setDocumentFilter(new javax.swing.text.DocumentFilter() {
+    // Open Email recovery page
+    public void openEmailRecovery() {
+        new ForgotpasswordwithemailFram().setVisible(true);
+        view.dispose();
+    }
 
-        private final String PREFIX = "+977 ";
+    // Select Phone recovery
+    public void selectPhoneRecovery() {
 
-        @Override
-        public void replace(FilterBypass fb, int offset, int length,
-                String text, javax.swing.text.AttributeSet attr)
-                throws javax.swing.text.BadLocationException {
+        view.getPhoneNumberField().setEditable(true);
+        view.getPhoneNumberField().setText(PREFIX);
+        view.getPhoneNumberField().setCaretPosition(PREFIX.length());
+        view.getPhoneNumberField().requestFocusInWindow();
+    }
 
-            String current = fb.getDocument().getText(
-                    0, fb.getDocument().getLength());
+    // Phone number validation
+    private void setupPhoneNumberValidation() {
 
-            String newText = new StringBuilder(current)
-                    .replace(offset, offset + length,
-                            text == null ? "" : text)
-                    .toString();
+        JTextField field = view.getPhoneNumberField();
 
-            if (!newText.startsWith(PREFIX)) {
-                return;
+        ((AbstractDocument) field.getDocument())
+                .setDocumentFilter(new DocumentFilter() {
+
+            @Override
+            public void replace(FilterBypass fb, int offset,
+                    int length, String text, AttributeSet attr)
+                    throws BadLocationException {
+
+                String current = fb.getDocument().getText(
+                        0, fb.getDocument().getLength());
+
+                String newText = new StringBuilder(current)
+                        .replace(offset, offset + length,
+                                text == null ? "" : text)
+                        .toString();
+
+                if (!newText.startsWith(PREFIX)) {
+                    return;
+                }
+
+                String digits = newText.substring(PREFIX.length());
+
+                if (digits.matches("[0-9]{0,10}")) {
+                    fb.replace(0, fb.getDocument().getLength(),
+                            newText, attr);
+                }
             }
 
-            String digits = newText.substring(PREFIX.length());
+            @Override
+            public void insertString(FilterBypass fb, int offset,
+                    String text, AttributeSet attr)
+                    throws BadLocationException {
 
-            if (digits.matches("[0-9]{0,10}")) {
-                fb.replace(0, fb.getDocument().getLength(),
-                        newText, attr);
-            }
-        }
-
-        @Override
-        public void insertString(FilterBypass fb, int offset,
-                String text, javax.swing.text.AttributeSet attr)
-                throws javax.swing.text.BadLocationException {
-
-            replace(fb, offset, 0, text, attr);
-        }
-
-        @Override
-        public void remove(FilterBypass fb, int offset, int length)
-                throws javax.swing.text.BadLocationException {
-
-            if (offset < PREFIX.length()) {
-                return;
+                replace(fb, offset, 0, text, attr);
             }
 
-            fb.remove(offset, length);
-        }
-    });
+            @Override
+            public void remove(FilterBypass fb, int offset, int length)
+                    throws BadLocationException {
 
-    field.setText("+977 ");
-    field.setCaretPosition(5);
-}
-    private void sendCode() {
+                if (offset < PREFIX.length()) {
+                    return;
+                }
+
+                fb.remove(offset, length);
+            }
+        });
+
+        field.setText(PREFIX);
+        field.setCaretPosition(PREFIX.length());
+    }
+
+    // Send phone OTP
+    public void sendCode() {
 
         String phone = view.getPhoneNumberField().getText()
                 .replace("+977", "")
