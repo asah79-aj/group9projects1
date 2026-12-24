@@ -3,7 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
-
+import javax.swing.JScrollPane;
+import java.awt.Dimension;
 /**
  *
  * @author gauravdangol
@@ -15,9 +16,11 @@ public class ProductFeatureNew extends javax.swing.JFrame {
     /**
      * Creates new form ProductFeatureNew
      */
-    public ProductFeatureNew() {
-        initComponents();
-    }
+   public ProductFeatureNew() {
+    initComponents();
+    makeProductScrollable();
+    setLocationRelativeTo(null);
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -28,13 +31,6 @@ public class ProductFeatureNew extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        headPanel4 = new javax.swing.JPanel();
-        logoLabel4 = new javax.swing.JLabel();
-        searchField4 = new javax.swing.JTextField();
-        jLabel3 = new javax.swing.JLabel();
-        notificationButton1 = new javax.swing.JButton();
-        AccountButton1 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
         productLabel1 = new javax.swing.JLabel();
         filterandsortsLabel1 = new javax.swing.JLabel();
         sortbyLabel1 = new javax.swing.JLabel();
@@ -45,11 +41,6 @@ public class ProductFeatureNew extends javax.swing.JFrame {
         categoryComboBox1 = new javax.swing.JComboBox<>();
         brandComboBox1 = new javax.swing.JComboBox<>();
         pricerangeSlider1 = new javax.swing.JSlider();
-        PanelProduct2 = new javax.swing.JPanel();
-        btnWishlist2 = new javax.swing.JButton();
-        lblPPImage1 = new javax.swing.JLabel();
-        lblProduct1 = new javax.swing.JLabel();
-        btnPhonePrice = new javax.swing.JButton();
         sidepanel1 = new javax.swing.JPanel();
         Dashboardbutton1 = new javax.swing.JButton();
         productbutton1 = new javax.swing.JButton();
@@ -62,69 +53,19 @@ public class ProductFeatureNew extends javax.swing.JFrame {
         Logoutbutton1 = new javax.swing.JButton();
         jCategoriesButton1 = new javax.swing.JButton();
         ReturnandrefundsButton1 = new javax.swing.JButton();
+        headPanel4 = new javax.swing.JPanel();
+        logoLabel4 = new javax.swing.JLabel();
+        jLabel1 = new javax.swing.JLabel();
+        searchField4 = new javax.swing.JTextField();
+        jLabel3 = new javax.swing.JLabel();
+        notificationButton1 = new javax.swing.JButton();
+        AccountButton1 = new javax.swing.JButton();
+        jButton3 = new javax.swing.JButton();
+        jPanel1 = new javax.swing.JPanel();
+        productsPanel2 = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        headPanel4.setBackground(new java.awt.Color(255, 255, 255));
-        headPanel4.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-
-        logoLabel4.setRequestFocusEnabled(false);
-
-        searchField4.setText("Search for products,brands and more");
-        searchField4.addActionListener(this::searchField4ActionPerformed);
-
-        notificationButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/WhatsApp Image 2026-12-15 at 8.03.33 PM.jpeg"))); // NOI18N
-        notificationButton1.addActionListener(this::notificationButton1ActionPerformed);
-
-        AccountButton1.addActionListener(this::AccountButton1ActionPerformed);
-
-        jButton3.addActionListener(this::jButton3ActionPerformed);
-
-        javax.swing.GroupLayout headPanel4Layout = new javax.swing.GroupLayout(headPanel4);
-        headPanel4.setLayout(headPanel4Layout);
-        headPanel4Layout.setHorizontalGroup(
-            headPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(headPanel4Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(logoLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(searchField4, javax.swing.GroupLayout.PREFERRED_SIZE, 333, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 130, Short.MAX_VALUE)
-                .addComponent(notificationButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jButton3)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(AccountButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(62, 62, 62)
-                .addComponent(jLabel3)
-                .addGap(0, 0, Short.MAX_VALUE))
-        );
-        headPanel4Layout.setVerticalGroup(
-            headPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(headPanel4Layout.createSequentialGroup()
-                .addComponent(logoLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 6, Short.MAX_VALUE))
-            .addGroup(headPanel4Layout.createSequentialGroup()
-                .addContainerGap(33, Short.MAX_VALUE)
-                .addComponent(jLabel3)
-                .addGap(23, 23, 23))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, headPanel4Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(headPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, headPanel4Layout.createSequentialGroup()
-                        .addGap(9, 9, 9)
-                        .addComponent(searchField4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(AccountButton1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
-                    .addGroup(headPanel4Layout.createSequentialGroup()
-                        .addGroup(headPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(notificationButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(6, 6, 6)))
-                .addContainerGap())
-        );
-
-        getContentPane().add(headPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 860, 60));
 
         productLabel1.setFont(new java.awt.Font("Georgia", 0, 32)); // NOI18N
         productLabel1.setText("Products");
@@ -146,39 +87,13 @@ public class ProductFeatureNew extends javax.swing.JFrame {
         pricerangeLabel1.setText("Price Range");
         getContentPane().add(pricerangeLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 120, -1, -1));
 
-        sortbyComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
         sortbyComboBox1.addActionListener(this::sortbyComboBox1ActionPerformed);
         getContentPane().add(sortbyComboBox1, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 140, 180, 20));
 
-        categoryComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
         getContentPane().add(categoryComboBox1, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 140, 150, 20));
 
-        brandComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
         getContentPane().add(brandComboBox1, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 140, 120, 20));
-        getContentPane().add(pricerangeSlider1, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 140, 140, -1));
-
-        PanelProduct2.setBackground(new java.awt.Color(255, 255, 255));
-        PanelProduct2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        btnWishlist2.setFont(new java.awt.Font("Arial", 0, 22)); // NOI18N
-        btnWishlist2.setForeground(new java.awt.Color(235, 135, 110));
-        btnWishlist2.setText("♡");
-        btnWishlist2.addActionListener(this::btnWishlist2ActionPerformed);
-        PanelProduct2.add(btnWishlist2, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 10, -1, -1));
-        PanelProduct2.add(lblPPImage1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 190, 120));
-
-        lblProduct1.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        lblProduct1.setForeground(new java.awt.Color(55, 125, 195));
-        lblProduct1.setText("Apple iPhone 15");
-        PanelProduct2.add(lblProduct1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 130, -1, -1));
-
-        btnPhonePrice.setBackground(new java.awt.Color(25, 65, 115));
-        btnPhonePrice.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
-        btnPhonePrice.setForeground(new java.awt.Color(255, 255, 255));
-        btnPhonePrice.setText("$799");
-        PanelProduct2.add(btnPhonePrice, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 120, 60, 30));
-
-        getContentPane().add(PanelProduct2, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 170, 200, 160));
+        getContentPane().add(pricerangeSlider1, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 140, 140, -1));
 
         sidepanel1.setBackground(new java.awt.Color(255, 255, 255));
         sidepanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
@@ -269,32 +184,51 @@ public class ProductFeatureNew extends javax.swing.JFrame {
 
         getContentPane().add(sidepanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 60, 160, 639));
 
+        headPanel4.setBackground(new java.awt.Color(255, 255, 255));
+        headPanel4.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        headPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        logoLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/logo_154x50.png"))); // NOI18N
+        logoLabel4.setRequestFocusEnabled(false);
+        headPanel4.add(logoLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(8, 2, -1, -1));
+
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of search.jpeg"))); // NOI18N
+        jLabel1.setVerticalAlignment(javax.swing.SwingConstants.TOP);
+        headPanel4.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 20, 37, -1));
+
+        searchField4.setText("             Search for products,brands and more");
+        searchField4.addActionListener(this::searchField4ActionPerformed);
+        headPanel4.add(searchField4, new org.netbeans.lib.awtextra.AbsoluteConstraints(216, 8, 333, 40));
+        headPanel4.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(798, 43, -1, -1));
+
+        notificationButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/WhatsApp Image 2026-12-15 at 8.03.33 PM.jpeg"))); // NOI18N
+        notificationButton1.addActionListener(this::notificationButton1ActionPerformed);
+        headPanel4.add(notificationButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 10, 38, 32));
+
+        AccountButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/account_icon_20x20.png"))); // NOI18N
+        AccountButton1.addActionListener(this::AccountButton1ActionPerformed);
+        headPanel4.add(AccountButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(740, 10, 35, 35));
+
+        jButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of cart.jpeg"))); // NOI18N
+        jButton3.addActionListener(this::jButton3ActionPerformed);
+        headPanel4.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 10, 35, 35));
+
+        getContentPane().add(headPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 800, 60));
+
+        jPanel1.setBackground(new java.awt.Color(178, 224, 248));
+        jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        productsPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        jPanel1.add(productsPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 120, 160, 150));
+
+        getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 60, 640, 640));
+
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
-    private void searchField4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchField4ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_searchField4ActionPerformed
-
-    private void notificationButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_notificationButton1ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_notificationButton1ActionPerformed
-
-    private void AccountButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AccountButton1ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_AccountButton1ActionPerformed
-
-    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton3ActionPerformed
 
     private void sortbyComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sortbyComboBox1ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_sortbyComboBox1ActionPerformed
-
-    private void btnWishlist2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnWishlist2ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnWishlist2ActionPerformed
 
     private void productbutton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_productbutton1ActionPerformed
         // TODO add your handling code here:
@@ -315,6 +249,22 @@ public class ProductFeatureNew extends javax.swing.JFrame {
     private void Settingsbutton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Settingsbutton1ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_Settingsbutton1ActionPerformed
+
+    private void searchField4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchField4ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_searchField4ActionPerformed
+
+    private void notificationButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_notificationButton1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_notificationButton1ActionPerformed
+
+    private void AccountButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AccountButton1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_AccountButton1ActionPerformed
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton3ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -348,33 +298,66 @@ public class ProductFeatureNew extends javax.swing.JFrame {
     private javax.swing.JButton Logoutbutton1;
     private javax.swing.JButton Mycartbutton1;
     private javax.swing.JButton Ordersbutton1;
-    private javax.swing.JPanel PanelProduct2;
     private javax.swing.JButton Profilebutton1;
     private javax.swing.JButton ReturnandrefundsButton1;
     private javax.swing.JButton Settingsbutton1;
     private javax.swing.JButton Wishlistbutton1;
     private javax.swing.JComboBox<String> brandComboBox1;
     private javax.swing.JLabel brandLabel1;
-    private javax.swing.JButton btnPhonePrice;
-    private javax.swing.JButton btnWishlist2;
     private javax.swing.JComboBox<String> categoryComboBox1;
     private javax.swing.JLabel categoryLabel1;
     private javax.swing.JLabel filterandsortsLabel1;
     private javax.swing.JPanel headPanel4;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jCategoriesButton1;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel lblPPImage1;
-    private javax.swing.JLabel lblProduct1;
+    private javax.swing.JPanel jPanel1;
     private javax.swing.JLabel logoLabel4;
     private javax.swing.JButton notificationButton1;
     private javax.swing.JLabel pricerangeLabel1;
     private javax.swing.JSlider pricerangeSlider1;
     private javax.swing.JLabel productLabel1;
     private javax.swing.JButton productbutton1;
+    private javax.swing.JPanel productsPanel2;
     private javax.swing.JTextField searchField4;
     private javax.swing.JPanel sidepanel1;
     private javax.swing.JComboBox<String> sortbyComboBox1;
     private javax.swing.JLabel sortbyLabel1;
     // End of variables declaration//GEN-END:variables
+private void makeProductScrollable() {
+
+    // Give product panel extra height
+    productsPanel2.setPreferredSize(new Dimension(600, 1000));
+
+    // Remove original product panel
+    jPanel1.remove(productsPanel2);
+
+    // Create scroll pane
+    JScrollPane productScroll = new JScrollPane(productsPanel2);
+
+    productScroll.setVerticalScrollBarPolicy(
+            JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED
+    );
+
+    productScroll.setHorizontalScrollBarPolicy(
+            JScrollPane.HORIZONTAL_SCROLLBAR_NEVER
+    );
+
+    productScroll.getVerticalScrollBar().setUnitIncrement(20);
+
+    // Add scroll pane to main panel
+    jPanel1.add(
+            productScroll,
+            new org.netbeans.lib.awtextra.AbsoluteConstraints(
+                    10, 120, 610, 500
+            )
+    );
+
+    jPanel1.revalidate();
+    jPanel1.repaint();
+}
+
+
+
 }

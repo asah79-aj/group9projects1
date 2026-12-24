@@ -3,7 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
-
+import javax.swing.JScrollPane;
+import java.awt.Dimension;
 /**
  *
  * @author ASUS
@@ -15,9 +16,11 @@ public class Categoriesforusers extends javax.swing.JFrame {
     /**
      * Creates new form Categoriesforusers
      */
-    public Categoriesforusers() {
-        initComponents();
-    }
+  public Categoriesforusers() {
+    initComponents();
+    makeCategoriesScrollable();
+    setLocationRelativeTo(null);
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -303,4 +306,41 @@ public class Categoriesforusers extends javax.swing.JFrame {
     private javax.swing.JTextField searchField4;
     private javax.swing.JPanel sidepanel1;
     // End of variables declaration//GEN-END:variables
+
+private void makeCategoriesScrollable() {
+
+    // Set the scrollable panel size
+    CategoriesPanel1.setPreferredSize(new Dimension(650, 900));
+
+    // Remove the original panel from the frame
+    getContentPane().remove(CategoriesPanel1);
+
+    // Create scroll pane
+    JScrollPane scrollPane = new JScrollPane(CategoriesPanel1);
+
+    // Vertical scrolling enabled
+    scrollPane.setVerticalScrollBarPolicy(
+            JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED
+    );
+
+    // Horizontal scrolling disabled
+    scrollPane.setHorizontalScrollBarPolicy(
+            JScrollPane.HORIZONTAL_SCROLLBAR_NEVER
+    );
+
+    // Smooth scrolling
+    scrollPane.getVerticalScrollBar().setUnitIncrement(20);
+
+    // Add scroll pane to the frame
+    getContentPane().add(
+            scrollPane,
+            new org.netbeans.lib.awtextra.AbsoluteConstraints(
+                    150, 60, 650, 640
+            )
+    );
+
+    getContentPane().revalidate();
+    getContentPane().repaint();
+}
+
 }
