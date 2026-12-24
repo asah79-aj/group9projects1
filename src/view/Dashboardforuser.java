@@ -3,21 +3,49 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
-
+import javax.swing.JScrollPane;
 /**
  *
  * @author ASUS
  */
 public class Dashboardforuser extends javax.swing.JFrame {
-    
+    private JScrollPane dashboardScroll;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Dashboardforuser.class.getName());
 
     /**
      * Creates new form Dashboardforuser
      */
-    public Dashboardforuser() {
-        initComponents();
-    }
+   public Dashboardforuser() {
+    initComponents();
+
+    dashboardScroll = new JScrollPane(dhasboardPanel1);
+
+    dashboardScroll.setBounds(150, 60, 650, 640);
+
+    dashboardScroll.setVerticalScrollBarPolicy(
+        JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED
+    );
+
+    dashboardScroll.setHorizontalScrollBarPolicy(
+        JScrollPane.HORIZONTAL_SCROLLBAR_NEVER
+    );
+
+    dashboardScroll.getVerticalScrollBar().setUnitIncrement(20);
+
+    getContentPane().remove(dhasboardPanel1);
+
+    getContentPane().add(dashboardScroll,
+        new org.netbeans.lib.awtextra.AbsoluteConstraints(
+            150, 60, 650, 640
+        ));
+    
+    dhasboardPanel1.setPreferredSize(
+    new java.awt.Dimension(650, 750)
+    );
+
+    revalidate();
+    repaint();
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -38,6 +66,8 @@ public class Dashboardforuser extends javax.swing.JFrame {
         Profilebutton1 = new javax.swing.JButton();
         Settingsbutton1 = new javax.swing.JButton();
         Logoutbutton1 = new javax.swing.JButton();
+        jCategoriesButton1 = new javax.swing.JButton();
+        ReturnandrefundsButton1 = new javax.swing.JButton();
         headPanel4 = new javax.swing.JPanel();
         logoLabel4 = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
@@ -80,14 +110,14 @@ public class Dashboardforuser extends javax.swing.JFrame {
         productbutton1.setBorder(null);
         productbutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         productbutton1.addActionListener(this::productbutton1ActionPerformed);
-        sidepanel1.add(productbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 39, 150, 39));
+        sidepanel1.add(productbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 80, 150, 39));
 
         Mycartbutton1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
         Mycartbutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of cart.jpeg"))); // NOI18N
         Mycartbutton1.setText("My cart");
         Mycartbutton1.setBorder(null);
         Mycartbutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        sidepanel1.add(Mycartbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 77, 150, 39));
+        sidepanel1.add(Mycartbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 120, 150, 39));
 
         Wishlistbutton1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
         Wishlistbutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of wishlist.jpeg"))); // NOI18N
@@ -95,21 +125,22 @@ public class Dashboardforuser extends javax.swing.JFrame {
         Wishlistbutton1.setBorder(null);
         Wishlistbutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         Wishlistbutton1.addActionListener(this::Wishlistbutton1ActionPerformed);
-        sidepanel1.add(Wishlistbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 116, 150, 39));
+        sidepanel1.add(Wishlistbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 160, 150, 39));
 
         Ordersbutton1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
         Ordersbutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of orders.jpeg"))); // NOI18N
         Ordersbutton1.setText("Orders");
         Ordersbutton1.setBorder(null);
         Ordersbutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        sidepanel1.add(Ordersbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 155, 150, 39));
+        sidepanel1.add(Ordersbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 200, 150, 39));
 
         Couponsbutton1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
         Couponsbutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of coupons.jpeg"))); // NOI18N
         Couponsbutton1.setText("Coupons");
         Couponsbutton1.setBorder(null);
         Couponsbutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        sidepanel1.add(Couponsbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 194, 150, 39));
+        Couponsbutton1.addActionListener(this::Couponsbutton1ActionPerformed);
+        sidepanel1.add(Couponsbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 240, 150, 39));
 
         Profilebutton1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
         Profilebutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/account_icon_20x20.png"))); // NOI18N
@@ -117,7 +148,7 @@ public class Dashboardforuser extends javax.swing.JFrame {
         Profilebutton1.setBorder(null);
         Profilebutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         Profilebutton1.addActionListener(this::Profilebutton1ActionPerformed);
-        sidepanel1.add(Profilebutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 232, 150, 40));
+        sidepanel1.add(Profilebutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 310, 150, 40));
 
         Settingsbutton1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
         Settingsbutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of setting.jpeg"))); // NOI18N
@@ -125,7 +156,7 @@ public class Dashboardforuser extends javax.swing.JFrame {
         Settingsbutton1.setBorder(null);
         Settingsbutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         Settingsbutton1.addActionListener(this::Settingsbutton1ActionPerformed);
-        sidepanel1.add(Settingsbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 270, 150, 39));
+        sidepanel1.add(Settingsbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 350, 150, 39));
 
         Logoutbutton1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         Logoutbutton1.setForeground(new java.awt.Color(255, 102, 0));
@@ -133,6 +164,20 @@ public class Dashboardforuser extends javax.swing.JFrame {
         Logoutbutton1.setText("Logout");
         Logoutbutton1.setBorder(javax.swing.BorderFactory.createEtchedBorder(new java.awt.Color(255, 102, 0), null));
         sidepanel1.add(Logoutbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 591, 150, 48));
+
+        jCategoriesButton1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jCategoriesButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/Categories.png"))); // NOI18N
+        jCategoriesButton1.setText("Categories");
+        jCategoriesButton1.setBorder(null);
+        jCategoriesButton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        sidepanel1.add(jCategoriesButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 40, 150, 39));
+
+        ReturnandrefundsButton1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        ReturnandrefundsButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/returns_refunds_icon_15x15.png"))); // NOI18N
+        ReturnandrefundsButton1.setText("Return and refunds");
+        ReturnandrefundsButton1.setBorder(null);
+        ReturnandrefundsButton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        sidepanel1.add(ReturnandrefundsButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 270, 150, 39));
 
         getContentPane().add(sidepanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 60, 150, 639));
 
@@ -195,7 +240,6 @@ public class Dashboardforuser extends javax.swing.JFrame {
         CategoriesButton4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         CategoriesButton4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/categories_icon_40x40.png"))); // NOI18N
         CategoriesButton4.setText("Categories");
-        CategoriesButton4.addActionListener(this::CategoriesButton4ActionPerformed);
         dhasboardPanel1.add(CategoriesButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 70, 150, 100));
 
         PopularProductsLabel2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -263,9 +307,9 @@ public class Dashboardforuser extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_CouponsButton3ActionPerformed
 
-    private void CategoriesButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CategoriesButton4ActionPerformed
+    private void Couponsbutton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Couponsbutton1ActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_CategoriesButton4ActionPerformed
+    }//GEN-LAST:event_Couponsbutton1ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -304,6 +348,7 @@ public class Dashboardforuser extends javax.swing.JFrame {
     private javax.swing.JButton Ordersbutton1;
     private javax.swing.JLabel PopularProductsLabel2;
     private javax.swing.JButton Profilebutton1;
+    private javax.swing.JButton ReturnandrefundsButton1;
     private javax.swing.JButton Settingsbutton1;
     private javax.swing.JButton WhislistButton2;
     private javax.swing.JButton Wishlistbutton1;
@@ -311,6 +356,7 @@ public class Dashboardforuser extends javax.swing.JFrame {
     private javax.swing.JLabel headLabel2;
     private javax.swing.JPanel headPanel4;
     private javax.swing.JButton jButton3;
+    private javax.swing.JButton jCategoriesButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel logoLabel4;

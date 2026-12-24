@@ -485,34 +485,6 @@ public class UserprofileFrame extends javax.swing.JFrame {
         ordernumberlabel3 = new javax.swing.JLabel();
         pricelabel3 = new javax.swing.JLabel();
         statuslabel3 = new javax.swing.JLabel();
-        sidepanel = new javax.swing.JPanel();
-        profilepanel = new javax.swing.JPanel();
-        Profilebutton = new javax.swing.JButton();
-        profileicon = new javax.swing.JLabel();
-        orderspanel = new javax.swing.JPanel();
-        Ordersbutton = new javax.swing.JButton();
-        ordersicon = new javax.swing.JLabel();
-        couponspanel = new javax.swing.JPanel();
-        Couponsbutton = new javax.swing.JButton();
-        couponsicon = new javax.swing.JLabel();
-        mycartpanel = new javax.swing.JPanel();
-        Mycartbutton = new javax.swing.JButton();
-        mycarticon = new javax.swing.JLabel();
-        productpanel = new javax.swing.JPanel();
-        productbutton = new javax.swing.JButton();
-        producticon = new javax.swing.JLabel();
-        dashboardpanel = new javax.swing.JPanel();
-        Dashboardbutton = new javax.swing.JButton();
-        dashboardicon = new javax.swing.JLabel();
-        settingspanel = new javax.swing.JPanel();
-        Settingsbutton = new javax.swing.JButton();
-        settingsicon = new javax.swing.JLabel();
-        wishlistpanel = new javax.swing.JPanel();
-        Wishlistbutton = new javax.swing.JButton();
-        wishlisticon = new javax.swing.JLabel();
-        logoutpanel = new javax.swing.JPanel();
-        Logoutbutton = new javax.swing.JButton();
-        logouticon = new javax.swing.JLabel();
         topsearchpanel = new javax.swing.JPanel();
         logolabel = new javax.swing.JLabel();
         notificationbutton = new javax.swing.JButton();
@@ -521,6 +493,18 @@ public class UserprofileFrame extends javax.swing.JFrame {
         profileiconbutton = new javax.swing.JButton();
         jButton1 = new javax.swing.JButton();
         jLabel42 = new javax.swing.JLabel();
+        sidepanel1 = new javax.swing.JPanel();
+        Dashboardbutton1 = new javax.swing.JButton();
+        productbutton1 = new javax.swing.JButton();
+        Mycartbutton1 = new javax.swing.JButton();
+        Wishlistbutton1 = new javax.swing.JButton();
+        Ordersbutton1 = new javax.swing.JButton();
+        Couponsbutton1 = new javax.swing.JButton();
+        Profilebutton1 = new javax.swing.JButton();
+        Settingsbutton1 = new javax.swing.JButton();
+        Logoutbutton1 = new javax.swing.JButton();
+        jCategoriesButton1 = new javax.swing.JButton();
+        ReturnandrefundsButton1 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -704,153 +688,13 @@ public class UserprofileFrame extends javax.swing.JFrame {
 
         getContentPane().add(jPanelcenter, new org.netbeans.lib.awtextra.AbsoluteConstraints(149, 60, 650, 639));
 
-        sidepanel.setBackground(new java.awt.Color(255, 255, 255));
-        sidepanel.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
-        sidepanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        profilepanel.setBackground(new java.awt.Color(204, 204, 204));
-        profilepanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        Profilebutton.setBackground(new java.awt.Color(204, 204, 204));
-        Profilebutton.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
-        Profilebutton.setText("Profile");
-        Profilebutton.setBorder(null);
-        Profilebutton.addActionListener(this::ProfilebuttonActionPerformed);
-        profilepanel.add(Profilebutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 0, 110, 39));
-
-        profileicon.setBackground(new java.awt.Color(204, 204, 204));
-        profileicon.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\OneDrive\\Desktop\\customer-user-22x28.png")); // NOI18N
-        profileicon.setOpaque(true);
-        profilepanel.add(profileicon, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 30, 30));
-
-        sidepanel.add(profilepanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 310, 150, 39));
-
-        orderspanel.setBackground(new java.awt.Color(255, 255, 255));
-        orderspanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        Ordersbutton.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
-        Ordersbutton.setText("Orders");
-        Ordersbutton.setBorder(null);
-        orderspanel.add(Ordersbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 0, 110, 39));
-
-        ordersicon.setBackground(new java.awt.Color(255, 255, 255));
-        ordersicon.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\OneDrive\\Desktop\\nav-orders-20x20.png")); // NOI18N
-        ordersicon.setOpaque(true);
-        orderspanel.add(ordersicon, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, 30, 30));
-
-        sidepanel.add(orderspanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 210, 150, 39));
-
-        couponspanel.setBackground(new java.awt.Color(255, 255, 255));
-        couponspanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        Couponsbutton.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
-        Couponsbutton.setText("Coupons");
-        Couponsbutton.setBorder(null);
-        couponspanel.add(Couponsbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 0, 110, 39));
-
-        couponsicon.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\OneDrive\\Desktop\\nav-coupons-20x20.png")); // NOI18N
-        couponspanel.add(couponsicon, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, 30, 30));
-
-        sidepanel.add(couponspanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 160, 150, 39));
-
-        mycartpanel.setBackground(new java.awt.Color(255, 255, 255));
-        mycartpanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        Mycartbutton.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
-        Mycartbutton.setForeground(new java.awt.Color(18, 48, 90));
-        Mycartbutton.setText("My cart");
-        Mycartbutton.setBorder(null);
-        mycartpanel.add(Mycartbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 0, 110, 39));
-
-        mycarticon.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\OneDrive\\Desktop\\nav-cart-20x20.png")); // NOI18N
-        mycartpanel.add(mycarticon, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, 30, 30));
-
-        sidepanel.add(mycartpanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 110, 150, 39));
-
-        productpanel.setBackground(new java.awt.Color(255, 255, 255));
-        productpanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        productbutton.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
-        productbutton.setForeground(new java.awt.Color(18, 48, 90));
-        productbutton.setText("Product");
-        productbutton.setBorder(null);
-        productbutton.addActionListener(this::productbuttonActionPerformed);
-        productpanel.add(productbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 0, 110, 39));
-
-        producticon.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\OneDrive\\Desktop\\nav-product-20x20.png")); // NOI18N
-        productpanel.add(producticon, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, 30, 30));
-
-        sidepanel.add(productpanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 60, 150, 39));
-
-        dashboardpanel.setBackground(new java.awt.Color(255, 255, 255));
-        dashboardpanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        Dashboardbutton.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
-        Dashboardbutton.setForeground(new java.awt.Color(18, 48, 90));
-        Dashboardbutton.setText("Dashboard");
-        Dashboardbutton.setBorder(null);
-        dashboardpanel.add(Dashboardbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 0, 120, 39));
-
-        dashboardicon.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\OneDrive\\Desktop\\nav-home-20x20.png")); // NOI18N
-        dashboardpanel.add(dashboardicon, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 20, 30));
-
-        sidepanel.add(dashboardpanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 10, 150, 39));
-
-        settingspanel.setBackground(new java.awt.Color(255, 255, 255));
-        settingspanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        Settingsbutton.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
-        Settingsbutton.setForeground(new java.awt.Color(18, 48, 90));
-        Settingsbutton.setText("Settings");
-        Settingsbutton.setBorder(null);
-        Settingsbutton.addActionListener(this::SettingsbuttonActionPerformed);
-        settingspanel.add(Settingsbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 0, 110, 39));
-
-        settingsicon.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\OneDrive\\Desktop\\nav-settings-20x20.png")); // NOI18N
-        settingspanel.add(settingsicon, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, 30, 40));
-
-        sidepanel.add(settingspanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 360, 150, 39));
-
-        wishlistpanel.setBackground(new java.awt.Color(255, 255, 255));
-        wishlistpanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        Wishlistbutton.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
-        Wishlistbutton.setText("Wishlist");
-        Wishlistbutton.setBorder(null);
-        Wishlistbutton.addActionListener(this::WishlistbuttonActionPerformed);
-        wishlistpanel.add(Wishlistbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 0, 110, 39));
-
-        wishlisticon.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\OneDrive\\Desktop\\nav-wishlist-20x20.png")); // NOI18N
-        wishlistpanel.add(wishlisticon, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, 30, 40));
-
-        sidepanel.add(wishlistpanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 260, 150, 39));
-
-        logoutpanel.setBackground(new java.awt.Color(255, 255, 255));
-        logoutpanel.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 0, 0), 2));
-        logoutpanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        Logoutbutton.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        Logoutbutton.setForeground(new java.awt.Color(255, 102, 0));
-        Logoutbutton.setText("Logout");
-        Logoutbutton.setBorder(null);
-        logoutpanel.add(Logoutbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 10, 100, 30));
-
-        logouticon.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\OneDrive\\Desktop\\nav-logout-20x20.png")); // NOI18N
-        logoutpanel.add(logouticon, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 40, 30));
-
-        sidepanel.add(logoutpanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 590, 150, 48));
-
-        getContentPane().add(sidepanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 60, 150, 639));
-
         topsearchpanel.setBackground(new java.awt.Color(255, 255, 255));
         topsearchpanel.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
         topsearchpanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        logolabel.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\Downloads\\NexaCart-logo-medium.png")); // NOI18N
         logolabel.setText("jLabel2");
         topsearchpanel.add(logolabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 180, 60));
 
-        notificationbutton.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\Downloads\\bell-icon-medium.png")); // NOI18N
         notificationbutton.setBorder(null);
         topsearchpanel.add(notificationbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 0, 31, 50));
         topsearchpanel.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(194, 20, 23, 20));
@@ -862,19 +706,105 @@ public class UserprofileFrame extends javax.swing.JFrame {
         searchtextfield.addActionListener(this::searchtextfieldActionPerformed);
         topsearchpanel.add(searchtextfield, new org.netbeans.lib.awtextra.AbsoluteConstraints(310, 10, 248, 40));
 
-        profileiconbutton.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\Downloads\\account-profile-icon-medium.png")); // NOI18N
         profileiconbutton.setBorder(null);
         topsearchpanel.add(profileiconbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(727, 0, 60, 50));
 
-        jButton1.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\Downloads\\cart-icon-medium.png")); // NOI18N
         jButton1.setBorder(null);
         topsearchpanel.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(690, 0, 30, 50));
 
-        jLabel42.setIcon(new javax.swing.ImageIcon("C:\\Users\\rosha\\OneDrive\\Desktop\\search-magnifier-20x17.png")); // NOI18N
         jLabel42.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 153), 2));
         topsearchpanel.add(jLabel42, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 10, 30, 40));
 
         getContentPane().add(topsearchpanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 799, 60));
+
+        sidepanel1.setBackground(new java.awt.Color(255, 255, 255));
+        sidepanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
+        sidepanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        Dashboardbutton1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
+        Dashboardbutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of dashoard or house.jpeg"))); // NOI18N
+        Dashboardbutton1.setText("Dashboard");
+        Dashboardbutton1.setBorder(null);
+        Dashboardbutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        sidepanel1.add(Dashboardbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 150, 39));
+
+        productbutton1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
+        productbutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of products.jpeg"))); // NOI18N
+        productbutton1.setText("Product");
+        productbutton1.setBorder(null);
+        productbutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        productbutton1.addActionListener(this::productbutton1ActionPerformed);
+        sidepanel1.add(productbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 80, 150, 39));
+
+        Mycartbutton1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
+        Mycartbutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of cart.jpeg"))); // NOI18N
+        Mycartbutton1.setText("My cart");
+        Mycartbutton1.setBorder(null);
+        Mycartbutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        sidepanel1.add(Mycartbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 120, 150, 39));
+
+        Wishlistbutton1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
+        Wishlistbutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of wishlist.jpeg"))); // NOI18N
+        Wishlistbutton1.setText("Wishlist");
+        Wishlistbutton1.setBorder(null);
+        Wishlistbutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        Wishlistbutton1.addActionListener(this::Wishlistbutton1ActionPerformed);
+        sidepanel1.add(Wishlistbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 160, 150, 39));
+
+        Ordersbutton1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
+        Ordersbutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of orders.jpeg"))); // NOI18N
+        Ordersbutton1.setText("Orders");
+        Ordersbutton1.setBorder(null);
+        Ordersbutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        sidepanel1.add(Ordersbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 190, 150, 39));
+
+        Couponsbutton1.setBackground(new java.awt.Color(102, 204, 255));
+        Couponsbutton1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
+        Couponsbutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of coupons.jpeg"))); // NOI18N
+        Couponsbutton1.setText("Coupons");
+        Couponsbutton1.setBorder(null);
+        Couponsbutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        Couponsbutton1.addActionListener(this::Couponsbutton1ActionPerformed);
+        sidepanel1.add(Couponsbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 230, 150, 39));
+
+        Profilebutton1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
+        Profilebutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/account_icon_20x20.png"))); // NOI18N
+        Profilebutton1.setText("Profile");
+        Profilebutton1.setBorder(null);
+        Profilebutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        Profilebutton1.addActionListener(this::Profilebutton1ActionPerformed);
+        sidepanel1.add(Profilebutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 310, 150, 40));
+
+        Settingsbutton1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
+        Settingsbutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of setting.jpeg"))); // NOI18N
+        Settingsbutton1.setText("Settings");
+        Settingsbutton1.setBorder(null);
+        Settingsbutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        Settingsbutton1.addActionListener(this::Settingsbutton1ActionPerformed);
+        sidepanel1.add(Settingsbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 350, 150, 39));
+
+        Logoutbutton1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        Logoutbutton1.setForeground(new java.awt.Color(255, 102, 0));
+        Logoutbutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of logout.jpeg"))); // NOI18N
+        Logoutbutton1.setText("Logout");
+        Logoutbutton1.setBorder(javax.swing.BorderFactory.createEtchedBorder(new java.awt.Color(255, 102, 0), null));
+        sidepanel1.add(Logoutbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 591, 150, 48));
+
+        jCategoriesButton1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jCategoriesButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/Categories.png"))); // NOI18N
+        jCategoriesButton1.setText("Categories");
+        jCategoriesButton1.setBorder(null);
+        jCategoriesButton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        sidepanel1.add(jCategoriesButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 40, 150, 39));
+
+        ReturnandrefundsButton1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        ReturnandrefundsButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/returns_refunds_icon_15x15.png"))); // NOI18N
+        ReturnandrefundsButton1.setText("Return and refunds");
+        ReturnandrefundsButton1.setBorder(null);
+        ReturnandrefundsButton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        sidepanel1.add(ReturnandrefundsButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 270, 150, 39));
+
+        getContentPane().add(sidepanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 60, 160, 639));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -893,25 +823,29 @@ public class UserprofileFrame extends javax.swing.JFrame {
         if (confirmDiscard()) restoreProfile();
     }//GEN-LAST:event_cancelbuttonActionPerformed
 
-    private void ProfilebuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ProfilebuttonActionPerformed
-        fullnametextfield.requestFocusInWindow();
-    }//GEN-LAST:event_ProfilebuttonActionPerformed
-
-    private void productbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_productbuttonActionPerformed
-        pendingPage("Product");
-    }//GEN-LAST:event_productbuttonActionPerformed
-
-    private void SettingsbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SettingsbuttonActionPerformed
-        pendingPage("Settings");
-    }//GEN-LAST:event_SettingsbuttonActionPerformed
-
-    private void WishlistbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_WishlistbuttonActionPerformed
-        pendingPage("Wishlist");
-    }//GEN-LAST:event_WishlistbuttonActionPerformed
-
     private void searchtextfieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchtextfieldActionPerformed
         filterOrders();
     }//GEN-LAST:event_searchtextfieldActionPerformed
+
+    private void productbutton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_productbutton1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_productbutton1ActionPerformed
+
+    private void Wishlistbutton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Wishlistbutton1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_Wishlistbutton1ActionPerformed
+
+    private void Couponsbutton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Couponsbutton1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_Couponsbutton1ActionPerformed
+
+    private void Profilebutton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Profilebutton1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_Profilebutton1ActionPerformed
+
+    private void Settingsbutton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Settingsbutton1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_Settingsbutton1ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -939,36 +873,30 @@ public class UserprofileFrame extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton Couponsbutton;
-    private javax.swing.JButton Dashboardbutton;
-    private javax.swing.JButton Logoutbutton;
-    private javax.swing.JButton Mycartbutton;
-    private javax.swing.JButton Ordersbutton;
-    private javax.swing.JButton Profilebutton;
-    private javax.swing.JButton Settingsbutton;
-    private javax.swing.JButton Wishlistbutton;
+    private javax.swing.JButton Couponsbutton1;
+    private javax.swing.JButton Dashboardbutton1;
+    private javax.swing.JButton Logoutbutton1;
+    private javax.swing.JButton Mycartbutton1;
+    private javax.swing.JButton Ordersbutton1;
+    private javax.swing.JButton Profilebutton1;
+    private javax.swing.JButton ReturnandrefundsButton1;
+    private javax.swing.JButton Settingsbutton1;
+    private javax.swing.JButton Wishlistbutton1;
     private javax.swing.JButton cancelbutton;
     private javax.swing.JButton changephotobutton;
-    private javax.swing.JLabel couponsicon;
-    private javax.swing.JPanel couponspanel;
-    private javax.swing.JLabel dashboardicon;
-    private javax.swing.JPanel dashboardpanel;
     private javax.swing.JLabel deliveryaaddresslabel;
     private javax.swing.JLabel emailaddresslabel;
     private javax.swing.JTextField emailaddresstextfield;
     private javax.swing.JLabel fullnamelabel;
     private javax.swing.JTextField fullnametextfield;
     private javax.swing.JButton jButton1;
+    private javax.swing.JButton jCategoriesButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel42;
     private javax.swing.JPanel jPanelcenter;
     private javax.swing.JTextField jTextField1;
     private javax.swing.JLabel logolabel;
-    private javax.swing.JLabel logouticon;
-    private javax.swing.JPanel logoutpanel;
-    private javax.swing.JLabel mycarticon;
-    private javax.swing.JPanel mycartpanel;
     private javax.swing.JLabel myprofilelabel;
     private javax.swing.JButton notificationbutton;
     private javax.swing.JLabel ordername1label;
@@ -980,32 +908,22 @@ public class UserprofileFrame extends javax.swing.JFrame {
     private javax.swing.JPanel orderpanel;
     private javax.swing.JPanel orderpanel2;
     private javax.swing.JPanel orderpanel3;
-    private javax.swing.JLabel ordersicon;
-    private javax.swing.JPanel orderspanel;
     private javax.swing.JLabel phonenumberlabel;
     private javax.swing.JTextField phonenumbertextfield;
     private javax.swing.JLabel pricelabel1;
     private javax.swing.JLabel pricelabel2;
     private javax.swing.JLabel pricelabel3;
-    private javax.swing.JButton productbutton;
-    private javax.swing.JLabel producticon;
-    private javax.swing.JPanel productpanel;
-    private javax.swing.JLabel profileicon;
+    private javax.swing.JButton productbutton1;
     private javax.swing.JButton profileiconbutton;
-    private javax.swing.JPanel profilepanel;
     private javax.swing.JLabel recentorderslabel;
     private javax.swing.JButton savechangesbutton;
     private javax.swing.JTextField searchtextfield;
-    private javax.swing.JLabel settingsicon;
-    private javax.swing.JPanel settingspanel;
-    private javax.swing.JPanel sidepanel;
+    private javax.swing.JPanel sidepanel1;
     private javax.swing.JLabel statuslabel1;
     private javax.swing.JLabel statuslabel2;
     private javax.swing.JLabel statuslabel3;
     private javax.swing.JPanel topsearchpanel;
     private javax.swing.JPanel userdetailspaanel;
-    private javax.swing.JLabel wishlisticon;
-    private javax.swing.JPanel wishlistpanel;
     private javax.swing.JLabel yournamelabel;
     // End of variables declaration//GEN-END:variables
 }
