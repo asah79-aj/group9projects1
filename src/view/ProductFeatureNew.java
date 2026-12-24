@@ -106,6 +106,7 @@ public class ProductFeatureNew extends javax.swing.JFrame {
         Dashboardbutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         sidepanel1.add(Dashboardbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 150, 39));
 
+        productbutton1.setBackground(new java.awt.Color(102, 204, 255));
         productbutton1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
         productbutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of products.jpeg"))); // NOI18N
         productbutton1.setText("Product");
@@ -136,7 +137,6 @@ public class ProductFeatureNew extends javax.swing.JFrame {
         Ordersbutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         sidepanel1.add(Ordersbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 190, 150, 39));
 
-        Couponsbutton1.setBackground(new java.awt.Color(102, 204, 255));
         Couponsbutton1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
         Couponsbutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of coupons.jpeg"))); // NOI18N
         Couponsbutton1.setText("Coupons");
