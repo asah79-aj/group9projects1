@@ -3,7 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
-
+import javax.swing.JScrollPane;
+import java.awt.Dimension;
 /**
  *
  * @author ASUS
@@ -15,9 +16,11 @@ public class Couponsforuser_usedbutton extends javax.swing.JFrame {
     /**
      * Creates new form Couponsforuser_usedbutton
      */
-    public Couponsforuser_usedbutton() {
-        initComponents();
-    }
+ public Couponsforuser_usedbutton() {
+    initComponents();
+    makeCouponScrollable();
+    setLocationRelativeTo(null);
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -336,4 +339,30 @@ public class Couponsforuser_usedbutton extends javax.swing.JFrame {
     private javax.swing.JTextField searchField4;
     private javax.swing.JPanel sidepanel1;
     // End of variables declaration//GEN-END:variables
+private void makeCouponScrollable() {
+
+    couponpagePanel.setPreferredSize(new Dimension(640, 850));
+
+    getContentPane().remove(couponpagePanel);
+
+    JScrollPane couponScroll = new JScrollPane(couponpagePanel);
+
+    couponScroll.setVerticalScrollBarPolicy(
+        JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED
+    );
+
+    couponScroll.setHorizontalScrollBarPolicy(
+        JScrollPane.HORIZONTAL_SCROLLBAR_NEVER
+    );
+
+    couponScroll.getVerticalScrollBar().setUnitIncrement(20);
+
+    getContentPane().add(
+        couponScroll,
+        new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 60, 640, 640)
+    );
+
+    getContentPane().revalidate();
+    getContentPane().repaint();
+}
 }
