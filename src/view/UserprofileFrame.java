@@ -27,428 +27,10 @@ public class UserprofileFrame extends javax.swing.JFrame {
     private javax.swing.Icon originalAvatar;
 
     public UserprofileFrame() {
-        initComponents();
-        setTitle("NexaCart - My Profile");
-        setLocationRelativeTo(null);
-        setResizable(false);
-        originalAvatar = profileiconbutton.getIcon();
-        // Reserve space for the existing photo label, which has no initial width.
-        userdetailspaanel.remove(jLabel1);
-        userdetailspaanel.add(jLabel1,
-                new org.netbeans.lib.awtextra.AbsoluteConstraints(8, 19, 48, 58));
-        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        yournamelabel.setToolTipText("Saved profile name");
-        installHint(fullnametextfield, "Full Name");
-        installHint(emailaddresstextfield, "Email Address");
-        installHint(phonenumbertextfield, "Phone Number");
-        installHint(jTextField1, "Delivery Address");
-        installHint(searchtextfield, "Search for products, brands and more");
-        restoreProfile();
-        setupProfileButtons();
-        setupNepalPhone();
-        setupLiveName();
-        javax.swing.SwingUtilities.invokeLater(() -> Profilebutton.requestFocusInWindow());
-    }
-
-    private void installHint(javax.swing.JTextField field, String hint) {
-        field.putClientProperty("profile.hint", hint);
-        setValue(field, "");
-        field.addFocusListener(new java.awt.event.FocusAdapter() {
-            @Override public void focusGained(java.awt.event.FocusEvent e) {
-                if (Boolean.TRUE.equals(field.getClientProperty("profile.showingHint"))) {
-                    field.setText("");
-                    field.setForeground(inputColor);
-                    field.putClientProperty("profile.showingHint", false);
-                }
-            }
-            @Override public void focusLost(java.awt.event.FocusEvent e) {
-                if (field.getText().trim().isEmpty()) setValue(field, "");
-            }
-        });
-    }
-
-    private void setValue(javax.swing.JTextField field, String value) {
-        boolean empty = value == null || value.isEmpty();
-        field.putClientProperty("profile.showingHint", empty);
-        field.setForeground(empty ? hintColor : inputColor);
-        field.setText(empty ? (String) field.getClientProperty("profile.hint") : value);
-    }
-
-    private String value(javax.swing.JTextField field) {
-        return Boolean.TRUE.equals(field.getClientProperty("profile.showingHint"))
-                ? "" : field.getText().trim();
-    }
-
-    private void restoreProfile() {
-        setValue(fullnametextfield, store.get("name", ""));
-        setValue(emailaddresstextfield, store.get("email", ""));
-        setValue(phonenumbertextfield, localPhone(store.get("phone", "")));
-        setValue(jTextField1, store.get("address", ""));
-        updateName(store.get("name", ""));
-        photoPath = store.get("photo", "");
-        displayPhoto(photoPath);
-    }
-
-    private void updateName(String name) {
-        String display = name.isEmpty() ? "Your Name" : name;
-        yournamelabel.setText(display);
-        yournamelabel.setToolTipText(display);
-        yournamelabel.setBounds(61, 29, 250, 25);
-    }
-
-    private void warnField(javax.swing.JTextField field, String message) {
-        javax.swing.JOptionPane.showMessageDialog(this, message,
-                "Invalid information", javax.swing.JOptionPane.WARNING_MESSAGE);
-        field.requestFocusInWindow();
-    }
-
-    private void saveProfile() {
-        String name = value(fullnametextfield);
-        String email = value(emailaddresstextfield);
-        String phone = value(phonenumbertextfield);
-        String address = value(jTextField1);
-        if (name.length() > 100 || !name.matches("[\\p{L}][\\p{L}\\p{M} .â€™'-]*")) {
-            warnField(fullnametextfield, "Enter a valid full name."); return;
-        }
-        if (email.length() > 254 || !email.matches("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")) {
-            warnField(emailaddresstextfield, "Enter a valid email address."); return;
-        }
-        if (!phone.matches("[0-9]{10}")) {
-            warnField(phonenumbertextfield, "Enter exactly 10 digits after +977."); return;
-        }
-        if (address.length() < 5 || address.length() > 500 || !address.matches(".*\\p{L}.*")) {
-            warnField(jTextField1, "Enter a delivery address of 5â€“500 characters."); return;
-        }
-        if (!supportedArea(address)) {
-            warnField(jTextField1, "Location not found in our demo delivery areas.\nEnter a supported city or locality in Nepal."); return;
-        }
-        if (!verifyEmailForSave(email)) return;
-        try {
-            store.put("name", name);
-            store.put("email", email);
-            if (email.equals(verifiedEmail)) store.put("verifiedEmail", email);
-            else store.remove("verifiedEmail");
-            store.put("phone", "+977" + phone);
-            store.put("address", address);
-            store.put("photo", photoPath);
-            store.flush();
-            restoreProfile();
-            javax.swing.JOptionPane.showMessageDialog(this, "Profile saved successfully!" + (email.equals(verifiedEmail) ? "" : "\nDemo only: email ownership not verified."));
-        } catch (java.util.prefs.BackingStoreException | RuntimeException ex) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Could not save your profile.",
-                    "Save error", javax.swing.JOptionPane.ERROR_MESSAGE);
-        }
-    }
-
-    private boolean hasChanges() {
-        return !value(fullnametextfield).equals(store.get("name", ""))
-                || !value(emailaddresstextfield).equals(store.get("email", ""))
-                || !value(phonenumbertextfield).equals(localPhone(store.get("phone", "")))
-                || !value(jTextField1).equals(store.get("address", ""))
-                || !photoPath.equals(store.get("photo", ""));
-    }
-
-    private boolean confirmDiscard() {
-        return !hasChanges() || javax.swing.JOptionPane.showConfirmDialog(this,
-                "Discard unsaved profile changes?", "Unsaved changes",
-                javax.swing.JOptionPane.YES_NO_OPTION) == javax.swing.JOptionPane.YES_OPTION;
-    }
-
-    private void choosePhoto() {
-        javax.swing.JFileChooser chooser = new javax.swing.JFileChooser();
-        chooser.setAcceptAllFileFilterUsed(false);
-        chooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter(
-                "Image files", "jpg", "jpeg", "png"));
-        if (chooser.showOpenDialog(this) != javax.swing.JFileChooser.APPROVE_OPTION) return;
-        java.io.File file = chooser.getSelectedFile();
-        if (file.length() > 10L * 1024 * 1024) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Choose an image under 10 MB."); return;
-        }
-        if (displayPhoto(file.getAbsolutePath())) {
-            photoPath = file.getAbsolutePath();
-            javax.swing.JOptionPane.showMessageDialog(this, "Photo selected. Click Save Changes.");
-        } else {
-            displayPhoto(photoPath);
-            javax.swing.JOptionPane.showMessageDialog(this, "Could not read this image.");
-        }
-    }
-
-    private javax.swing.Icon scaledIcon(java.awt.image.BufferedImage image, int size) {
-        double scale = Math.min((double) size / image.getWidth(), (double) size / image.getHeight());
-        return new javax.swing.ImageIcon(image.getScaledInstance(
-                Math.max(1, (int)(image.getWidth() * scale)),
-                Math.max(1, (int)(image.getHeight() * scale)), java.awt.Image.SCALE_SMOOTH));
-    }
-
-    private boolean displayPhoto(String path) {
-        jLabel1.setIcon(null);
-        profileiconbutton.setIcon(originalAvatar);
-        if (path == null || path.isEmpty()) return true;
-        try {
-            java.awt.image.BufferedImage image = javax.imageio.ImageIO.read(new java.io.File(path));
-            if (image == null) return false;
-            jLabel1.setIcon(scaledIcon(image, 48));
-            profileiconbutton.setIcon(scaledIcon(image, 32));
-            return true;
-        } catch (java.io.IOException | RuntimeException ex) { return false; }
-    }
-
-    private String orderText(javax.swing.JLabel... labels) {
-        StringBuilder result = new StringBuilder();
-        for (javax.swing.JLabel label : labels) result.append(label.getText().trim()).append(" ");
-        return result.toString();
-    }
-
-    private void filterOrders() {
-        String query = value(searchtextfield).toLowerCase(java.util.Locale.ROOT);
-        orderpanel.setVisible(orderText(ordername1label, ordernumberlabel1, pricelabel1, statuslabel1).toLowerCase(java.util.Locale.ROOT).contains(query));
-        orderpanel2.setVisible(orderText(ordername2label, ordernumberlabel2, pricelabel2, statuslabel2).toLowerCase(java.util.Locale.ROOT).contains(query));
-        orderpanel3.setVisible(orderText(ordername3label, ordernumberlabel3, pricelabel3, statuslabel3).toLowerCase(java.util.Locale.ROOT).contains(query));
-        recentorderslabel.setText(orderpanel.isVisible() || orderpanel2.isVisible() || orderpanel3.isVisible() ? "Recent orders" : "No matching orders");
-        recentorderslabel.setBounds(359, 87, 280, 25);
-        jPanelcenter.repaint();
-    }
-
-    private void showNotifications() {
-        javax.swing.JOptionPane.showMessageDialog(this,
-                orderText(ordername1label, statuslabel1) + "\n"
-                + orderText(ordername2label, statuslabel2) + "\n"
-                + orderText(ordername3label, statuslabel3), "Order updates",
-                javax.swing.JOptionPane.INFORMATION_MESSAGE);
-    }
-
-    private void showAccountMenu() {
-        javax.swing.JPopupMenu menu = new javax.swing.JPopupMenu();
-        javax.swing.JMenuItem profile = new javax.swing.JMenuItem("My Profile");
-        profile.addActionListener(e -> fullnametextfield.requestFocusInWindow());
-        javax.swing.JMenuItem photo = new javax.swing.JMenuItem("Change Photo");
-        photo.addActionListener(e -> choosePhoto());
-        javax.swing.JMenuItem logout = new javax.swing.JMenuItem("Logout");
-        logout.addActionListener(e -> logoutProfile());
-        menu.add(profile); menu.add(photo); menu.addSeparator(); menu.add(logout);
-        menu.show(profileiconbutton, 0, profileiconbutton.getHeight());
-    }
-
-    private void logoutProfile() {
-        if (javax.swing.JOptionPane.showConfirmDialog(this, "Close this profile session?",
-                "Logout", javax.swing.JOptionPane.YES_NO_OPTION) == javax.swing.JOptionPane.YES_OPTION
-                && confirmDiscard()) dispose();
-    }
-
-    private void pendingPage(String page) {
-        javax.swing.JOptionPane.showMessageDialog(this, page + " page is not connected yet.");
-    }
-
-    private void setupProfileButtons() {
-        changephotobutton.addActionListener(e -> choosePhoto());
-        notificationbutton.addActionListener(e -> showNotifications());
-        profileiconbutton.addActionListener(e -> showAccountMenu());
-        Logoutbutton.addActionListener(e -> logoutProfile());
-        Dashboardbutton.addActionListener(e -> showDemoPage("Dashboard", "Welcome to NexaCart", "Browse your profile and recent orders."));
-        logolabel.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
-        logolabel.setToolTipText("Dashboard");
-        logolabel.addMouseListener(new java.awt.event.MouseAdapter() {
-            @Override public void mouseClicked(java.awt.event.MouseEvent e) { Dashboardbutton.doClick(); }
-        });
-        Mycartbutton.addActionListener(e -> showDemoPage("My Cart", "Your cart", "No cart data is connected. Recent orders are not cart items."));
-        jButton1.addActionListener(e -> Mycartbutton.doClick());
-        Couponsbutton.addActionListener(e -> pendingPage("Coupons"));
-        Ordersbutton.addActionListener(e -> { setValue(searchtextfield, ""); filterOrders(); showNotifications(); });
-        emailaddresstextfield.addActionListener(e -> phonenumbertextfield.requestFocusInWindow());
-        phonenumbertextfield.addActionListener(e -> jTextField1.requestFocusInWindow());
-        jTextField1.addActionListener(e -> savechangesbutton.doClick());
-        javax.swing.JButton[] buttons = {Dashboardbutton, productbutton, Mycartbutton,
-            Wishlistbutton, Ordersbutton, Couponsbutton, Profilebutton, Settingsbutton,
-            Logoutbutton, savechangesbutton, cancelbutton, changephotobutton,
-            notificationbutton, profileiconbutton, jButton1};
-        for (javax.swing.JButton button : buttons)
-            button.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
-        notificationbutton.setToolTipText("View order updates");
-        profileiconbutton.setToolTipText("Account menu");
-        jButton1.setToolTipText("My Cart");
-        searchtextfield.setToolTipText("Search recent orders and press Enter");
-        setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
-        addWindowListener(new java.awt.event.WindowAdapter() {
-            @Override public void windowClosing(java.awt.event.WindowEvent e) {
-                if (confirmDiscard()) dispose();
-            }
-        });
-        // Use bundled resources when available; otherwise show readable fallback text.
-        loadResource(logolabel, "/image/logo.png", "NexaCart", 170, 55);
-        loadResource(notificationbutton, "/image/bell.jpg", "Bell", 28, 28);
-        loadResource(jButton1, "/image/shopping_cart.jpg", "Cart", 28, 28);
-        loadResource(profileiconbutton, "/image/user.jpg", "Account", 32, 32);
-        originalAvatar = profileiconbutton.getIcon();
-        displayPhoto(photoPath);
-    }
-
-    private void loadResource(javax.swing.JComponent component, String path, String fallback, int w, int h) {
-        java.net.URL url = getClass().getResource(path);
-        javax.swing.Icon icon = null;
-        if (url != null) {
-            try {
-                java.awt.image.BufferedImage img = javax.imageio.ImageIO.read(url);
-                if (img != null) {
-                    double scale = Math.min((double) w / img.getWidth(), (double) h / img.getHeight());
-                    icon = new javax.swing.ImageIcon(img.getScaledInstance(Math.max(1,(int)(img.getWidth()*scale)), Math.max(1,(int)(img.getHeight()*scale)), java.awt.Image.SCALE_SMOOTH));
-                }
-            } catch (java.io.IOException ex) { /* Use fallback. */ }
-        }
-        if (component instanceof javax.swing.JLabel) {
-            javax.swing.JLabel label = (javax.swing.JLabel) component;
-            if (icon == null && validIcon(label.getIcon())) icon = label.getIcon();
-            label.setIcon(icon == null ? drawnIcon(fallback, w, h) : icon); label.setText("");
-        } else if (component instanceof javax.swing.AbstractButton) {
-            javax.swing.AbstractButton button = (javax.swing.AbstractButton) component;
-            if (icon == null && validIcon(button.getIcon())) icon = button.getIcon();
-            button.setIcon(icon == null ? drawnIcon(fallback, w, h) : icon); button.setText("");
-            button.setMargin(new java.awt.Insets(0,0,0,0));
-            button.setContentAreaFilled(false); button.setBorderPainted(false);
-        }
-    }
-
-    private boolean validIcon(javax.swing.Icon icon) {
-        return icon != null && icon.getIconWidth() > 0 && icon.getIconHeight() > 0;
-    }
-
-    // Draw built-in icons if the original image files cannot be found.
-    private javax.swing.Icon drawnIcon(String type, int w, int h) {
-        java.awt.image.BufferedImage image = new java.awt.image.BufferedImage(w,h,java.awt.image.BufferedImage.TYPE_INT_ARGB);
-        java.awt.Graphics2D g = image.createGraphics();
-        g.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING, java.awt.RenderingHints.VALUE_ANTIALIAS_ON);
-        g.setColor(inputColor);
-        if (type.equals("NexaCart")) {
-            g.translate(5, (h-30)/2); g.setStroke(new java.awt.BasicStroke(2));
-            g.drawLine(0,3,6,3); g.drawLine(6,3,11,20); g.drawLine(11,20,27,20);
-            g.drawLine(9,7,30,7); g.drawLine(30,7,27,20); g.fillOval(11,23,5,5); g.fillOval(23,23,5,5);
-            g.setFont(new java.awt.Font("SansSerif", java.awt.Font.BOLD, 21));
-            g.drawString("Nexa", 36, 23); int x=36+g.getFontMetrics().stringWidth("Nexa");
-            g.setColor(new java.awt.Color(34,181,255)); g.drawString("Cart",x,23);
-        } else {
-            g.scale(w/32.0,h/32.0); g.setStroke(new java.awt.BasicStroke(2,1,1));
-            if (type.equals("Bell")) {
-                java.awt.geom.Path2D path=new java.awt.geom.Path2D.Double();
-                path.moveTo(6,23);path.lineTo(9,19);path.lineTo(9,12);path.quadTo(9,5,16,5);path.quadTo(23,5,23,12);path.lineTo(23,19);path.lineTo(26,23);path.closePath();g.draw(path);g.drawArc(12,23,8,6,180,180);g.drawLine(16,3,16,5);
-            } else if (type.equals("Cart")) {
-                g.drawLine(2,5,7,5);g.drawLine(7,5,11,22);g.drawLine(11,22,27,22);g.drawLine(9,9,30,9);g.drawLine(30,9,27,22);g.fillOval(11,25,5,5);g.fillOval(23,25,5,5);
-            } else { g.drawOval(3,3,26,26);g.drawOval(12,7,8,8);g.drawArc(8,16,16,13,0,180); }
-        }
-        g.dispose(); return new javax.swing.ImageIcon(image);
-    }
-
-    private String localPhone(String number) {
-        return number.startsWith("+977") ? number.substring(4) : number;
-    }
-
-    private void setupNepalPhone() {
-        javax.swing.JLabel code = new javax.swing.JLabel("+977", javax.swing.SwingConstants.CENTER);
-        code.setFont(phonenumbertextfield.getFont()); code.setForeground(inputColor);
-        code.setOpaque(true); code.setBackground(new java.awt.Color(227,244,255));
-        code.setBorder(javax.swing.BorderFactory.createLineBorder(java.awt.Color.LIGHT_GRAY));
-        userdetailspaanel.remove(phonenumbertextfield);
-        userdetailspaanel.add(code,new org.netbeans.lib.awtextra.AbsoluteConstraints(15,261,55,39));
-        userdetailspaanel.add(phonenumbertextfield,new org.netbeans.lib.awtextra.AbsoluteConstraints(70,261,220,39));
-        phonenumbertextfield.setToolTipText("Enter 10 digits without +977");
-        userdetailspaanel.revalidate(); userdetailspaanel.repaint();
-    }
-
-    private void setupLiveName() {
-        javax.swing.border.Border normal = fullnametextfield.getBorder();
-        fullnametextfield.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
-            private void check() {
-                javax.swing.SwingUtilities.invokeLater(() -> {
-                    String n=value(fullnametextfield);
-                    boolean bad=!n.isEmpty() && (n.length()>100 || !n.matches("[\\p{L}][\\p{L}\\p{M} .â€™'-]*"));
-                    fullnametextfield.setBorder(bad ? javax.swing.BorderFactory.createLineBorder(java.awt.Color.RED,2) : normal);
-                    fullnametextfield.setToolTipText(bad ? "Invalid name: numbers are not allowed" : "Enter your full name");
-                });
-            }
-            public void insertUpdate(javax.swing.event.DocumentEvent e){check();}
-            public void removeUpdate(javax.swing.event.DocumentEvent e){check();}
-            public void changedUpdate(javax.swing.event.DocumentEvent e){check();}
-        });
-    }
-
-    // Demo coverage list: validates the final locality/city component, not a street or house.
-    private boolean supportedArea(String address) {
-        String[] parts=address.toLowerCase(java.util.Locale.ROOT).trim().split("\\s*,\\s*");
-        int i=parts.length-1;
-        if (parts[i].equals("nepal")) i--;
-        if (i<0) return false;
-        return java.util.Arrays.asList("kathmandu","lalitpur","patan","bhaktapur","pokhara","bharatpur","biratnagar","birgunj","butwal","dharan","hetauda","janakpur","nepalgunj","dhangadhi","thamel","kirtipur","banepa","itahari","damak","boudha","balaju","gongabu").contains(parts[i].trim());
-    }
-
-    private void showDemoPage(String title, String heading, String body) {
-        javax.swing.JOptionPane.showMessageDialog(this, heading+"\n\n"+body,title,javax.swing.JOptionPane.INFORMATION_MESSAGE);
-    }
-
-    private String verifiedEmail = "";
-    private long lastOtpRequest = 0;
-
-    private boolean verifyEmailForSave(String email) {
-        if (email.equals(verifiedEmail) || email.equals(store.get("verifiedEmail", ""))) {
-            verifiedEmail=email; return true;
-        }
-        String sender=System.getenv("NEXACART_SMTP_EMAIL");
-        String password=System.getenv("NEXACART_SMTP_PASSWORD");
-        if (sender==null || password==null || sender.isEmpty() || password.isEmpty()) {
-            return javax.swing.JOptionPane.showConfirmDialog(this,
-                "Email verification is not configured.\nSave an UNVERIFIED local demo profile only?\nThis does not create an account.",
-                "Demo mode",javax.swing.JOptionPane.YES_NO_OPTION)==javax.swing.JOptionPane.YES_OPTION;
-        }
-        if (System.currentTimeMillis()-lastOtpRequest<60000) {
-            warnField(emailaddresstextfield,"Wait 60 seconds before requesting another code."); return false;
-        }
-        lastOtpRequest=System.currentTimeMillis();
-        String otp=String.format(java.util.Locale.ROOT,"%06d",new java.security.SecureRandom().nextInt(1000000));
-        javax.swing.JDialog progress=new javax.swing.JDialog(this,"Sending verification code",true);
-        progress.setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
-        progress.add(new javax.swing.JLabel("   Sending email, please wait...   "));
-        progress.setSize(310,100);progress.setLocationRelativeTo(this);
-        javax.swing.SwingWorker<Void,Void> worker=new javax.swing.SwingWorker<Void,Void>() {
-            protected Void doInBackground() throws Exception { sendOtp(sender,password,email,otp); return null; }
-            protected void done(){progress.dispose();}
-        };
-        worker.execute();progress.setVisible(true);
-        try {worker.get();} catch(Exception e) {warnField(emailaddresstextfield,"Verification email could not be sent. Check email and SMTP settings.");return false;}
-        long expires=System.currentTimeMillis()+300000;
-        for(int i=0;i<3;i++) {
-            String entered=javax.swing.JOptionPane.showInputDialog(this,"Enter the six-digit code sent to "+email+" (expires in 5 minutes):");
-            if(entered==null) return false;
-            if(System.currentTimeMillis()>expires) break;
-            if(otp.equals(entered.trim())) {verifiedEmail=email;return true;}
-            javax.swing.JOptionPane.showMessageDialog(this,"Incorrect verification code.");
-        }
-        warnField(emailaddresstextfield,"Email not verified. Profile was not saved.");return false;
-    }
-
-    private void sendOtp(String sender,String password,String recipient,String otp) throws java.io.IOException {
-        String safe="^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$";
-        if(!sender.matches(safe)||!recipient.matches(safe)) throw new java.io.IOException("Unsupported email format");
-        javax.net.ssl.SSLSocketFactory factory=(javax.net.ssl.SSLSocketFactory)javax.net.ssl.SSLSocketFactory.getDefault();
-        try(java.net.Socket raw=new java.net.Socket()) {
-            raw.connect(new java.net.InetSocketAddress("smtp.gmail.com",465),10000);raw.setSoTimeout(10000);
-            try(javax.net.ssl.SSLSocket socket=(javax.net.ssl.SSLSocket)factory.createSocket(raw,"smtp.gmail.com",465,true)) {
-            socket.setSoTimeout(10000);
-            javax.net.ssl.SSLParameters params=socket.getSSLParameters();params.setEndpointIdentificationAlgorithm("HTTPS");socket.setSSLParameters(params);socket.startHandshake();
-            java.io.BufferedReader in=new java.io.BufferedReader(new java.io.InputStreamReader(socket.getInputStream(),java.nio.charset.StandardCharsets.US_ASCII));
-            java.io.BufferedWriter out=new java.io.BufferedWriter(new java.io.OutputStreamWriter(socket.getOutputStream(),java.nio.charset.StandardCharsets.US_ASCII));
-            smtpReply(in,220);smtpCommand(in,out,"EHLO nexacart.local",250);smtpCommand(in,out,"AUTH LOGIN",334);
-            smtpCommand(in,out,java.util.Base64.getEncoder().encodeToString(sender.getBytes(java.nio.charset.StandardCharsets.UTF_8)),334);
-            smtpCommand(in,out,java.util.Base64.getEncoder().encodeToString(password.getBytes(java.nio.charset.StandardCharsets.UTF_8)),235);
-            smtpCommand(in,out,"MAIL FROM:<"+sender+">",250);smtpCommand(in,out,"RCPT TO:<"+recipient+">",250);smtpCommand(in,out,"DATA",354);
-            out.write("From: "+sender+"\r\nTo: "+recipient+"\r\nSubject: NexaCart verification code\r\n\r\nYour verification code is "+otp+". It expires in 5 minutes.\r\n.\r\n");out.flush();smtpReply(in,250);
-            try {smtpCommand(in,out,"QUIT",221);} catch(java.io.IOException ignored){}
-            }
-        }
-    }
-    private void smtpCommand(java.io.BufferedReader in,java.io.BufferedWriter out,String command,int expected) throws java.io.IOException {
-        out.write(command+"\r\n");out.flush();smtpReply(in,expected);
-    }
-    private void smtpReply(java.io.BufferedReader in,int expected) throws java.io.IOException {
-        String line; do {line=in.readLine();if(line==null||line.length()<4)throw new java.io.IOException("SMTP response invalid");} while(line.charAt(3)=='-');
-        if(!line.startsWith(Integer.toString(expected)+" "))throw new java.io.IOException("SMTP request failed");
-    }
+    initComponents();
+    setLocationRelativeTo(null);
+}
+  
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -468,31 +50,8 @@ public class UserprofileFrame extends javax.swing.JFrame {
         jTextField1 = new javax.swing.JTextField();
         savechangesbutton = new javax.swing.JButton();
         cancelbutton = new javax.swing.JButton();
+        photofuserLabel4 = new javax.swing.JLabel();
         myprofilelabel = new javax.swing.JLabel();
-        recentorderslabel = new javax.swing.JLabel();
-        orderpanel = new javax.swing.JPanel();
-        ordername1label = new javax.swing.JLabel();
-        ordernumberlabel1 = new javax.swing.JLabel();
-        pricelabel1 = new javax.swing.JLabel();
-        statuslabel1 = new javax.swing.JLabel();
-        orderpanel2 = new javax.swing.JPanel();
-        ordername2label = new javax.swing.JLabel();
-        ordernumberlabel2 = new javax.swing.JLabel();
-        pricelabel2 = new javax.swing.JLabel();
-        statuslabel2 = new javax.swing.JLabel();
-        orderpanel3 = new javax.swing.JPanel();
-        ordername3label = new javax.swing.JLabel();
-        ordernumberlabel3 = new javax.swing.JLabel();
-        pricelabel3 = new javax.swing.JLabel();
-        statuslabel3 = new javax.swing.JLabel();
-        topsearchpanel = new javax.swing.JPanel();
-        logolabel = new javax.swing.JLabel();
-        notificationbutton = new javax.swing.JButton();
-        jLabel3 = new javax.swing.JLabel();
-        searchtextfield = new javax.swing.JTextField();
-        profileiconbutton = new javax.swing.JButton();
-        jButton1 = new javax.swing.JButton();
-        jLabel42 = new javax.swing.JLabel();
         sidepanel1 = new javax.swing.JPanel();
         Dashboardbutton1 = new javax.swing.JButton();
         productbutton1 = new javax.swing.JButton();
@@ -505,6 +64,14 @@ public class UserprofileFrame extends javax.swing.JFrame {
         Logoutbutton1 = new javax.swing.JButton();
         jCategoriesButton1 = new javax.swing.JButton();
         ReturnandrefundsButton1 = new javax.swing.JButton();
+        headPanel4 = new javax.swing.JPanel();
+        logoLabel4 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        searchField4 = new javax.swing.JTextField();
+        jLabel3 = new javax.swing.JLabel();
+        notificationButton1 = new javax.swing.JButton();
+        AccountButton1 = new javax.swing.JButton();
+        jButton3 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -522,14 +89,14 @@ public class UserprofileFrame extends javax.swing.JFrame {
         yournamelabel.setFont(new java.awt.Font("Segoe UI Semibold", 1, 18)); // NOI18N
         yournamelabel.setForeground(new java.awt.Color(18, 48, 90));
         yournamelabel.setText("Your Name");
-        userdetailspaanel.add(yournamelabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(61, 29, -1, -1));
+        userdetailspaanel.add(yournamelabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 20, -1, -1));
 
         changephotobutton.setFont(new java.awt.Font("Segoe UI Semibold", 0, 12)); // NOI18N
         changephotobutton.setForeground(new java.awt.Color(11, 111, 214));
         changephotobutton.setText("Change photo");
         changephotobutton.setBorderPainted(false);
         changephotobutton.setContentAreaFilled(false);
-        userdetailspaanel.add(changephotobutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(53, 48, -1, -1));
+        userdetailspaanel.add(changephotobutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 50, -1, -1));
 
         fullnamelabel.setFont(new java.awt.Font("Segoe UI Semibold", 0, 14)); // NOI18N
         fullnamelabel.setForeground(new java.awt.Color(18, 48, 90));
@@ -592,130 +159,17 @@ public class UserprofileFrame extends javax.swing.JFrame {
         cancelbutton.addActionListener(this::cancelbuttonActionPerformed);
         userdetailspaanel.add(cancelbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(122, 380, 69, 39));
 
-        jPanelcenter.add(userdetailspaanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(23, 87, 321, 436));
+        photofuserLabel4.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        userdetailspaanel.add(photofuserLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 100, 80));
+
+        jPanelcenter.add(userdetailspaanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(23, 87, 590, 480));
 
         myprofilelabel.setFont(new java.awt.Font("Segoe UI Semibold", 1, 24)); // NOI18N
         myprofilelabel.setForeground(new java.awt.Color(18, 48, 90));
         myprofilelabel.setText("My Profile");
         jPanelcenter.add(myprofilelabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(23, 39, 150, 39));
 
-        recentorderslabel.setFont(new java.awt.Font("Segoe UI Semibold", 1, 18)); // NOI18N
-        recentorderslabel.setForeground(new java.awt.Color(18, 48, 90));
-        recentorderslabel.setText("Recent orders");
-        jPanelcenter.add(recentorderslabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(359, 87, -1, -1));
-
-        orderpanel.setBackground(new java.awt.Color(255, 255, 255));
-        orderpanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        ordername1label.setFont(new java.awt.Font("Segoe UI Semibold", 0, 14)); // NOI18N
-        ordername1label.setForeground(new java.awt.Color(18, 48, 90));
-        ordername1label.setText("Apple iPhone 15");
-        orderpanel.add(ordername1label, new org.netbeans.lib.awtextra.AbsoluteConstraints(8, 10, 130, -1));
-
-        ordernumberlabel1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        ordernumberlabel1.setForeground(new java.awt.Color(74, 98, 131));
-        ordernumberlabel1.setText("Order#1048");
-        orderpanel.add(ordernumberlabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(8, 29, 84, -1));
-
-        pricelabel1.setFont(new java.awt.Font("Segoe UI Semibold", 0, 14)); // NOI18N
-        pricelabel1.setText("$799");
-        orderpanel.add(pricelabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 20, 40, 29));
-
-        statuslabel1.setBackground(new java.awt.Color(188, 229, 255));
-        statuslabel1.setFont(new java.awt.Font("Segoe UI Semibold", 0, 14)); // NOI18N
-        statuslabel1.setForeground(new java.awt.Color(18, 48, 90));
-        statuslabel1.setText("   Delivered");
-        statuslabel1.setOpaque(true);
-        orderpanel.add(statuslabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 20, 80, 29));
-
-        jPanelcenter.add(orderpanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(351, 116, 290, 58));
-
-        orderpanel2.setBackground(new java.awt.Color(255, 255, 255));
-        orderpanel2.setPreferredSize(new java.awt.Dimension(290, 58));
-        orderpanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        ordername2label.setFont(new java.awt.Font("Segoe UI Semibold", 0, 14)); // NOI18N
-        ordername2label.setForeground(new java.awt.Color(18, 48, 90));
-        ordername2label.setText("Wireless Earbuds");
-        orderpanel2.add(ordername2label, new org.netbeans.lib.awtextra.AbsoluteConstraints(8, 10, 120, -1));
-
-        ordernumberlabel2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        ordernumberlabel2.setForeground(new java.awt.Color(74, 98, 131));
-        ordernumberlabel2.setText("Order#1047");
-        orderpanel2.add(ordernumberlabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(8, 29, -1, -1));
-
-        pricelabel2.setFont(new java.awt.Font("Segoe UI Semibold", 0, 14)); // NOI18N
-        pricelabel2.setText("$129");
-        orderpanel2.add(pricelabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 20, 40, 29));
-
-        statuslabel2.setBackground(new java.awt.Color(34, 181, 255));
-        statuslabel2.setFont(new java.awt.Font("Segoe UI Semibold", 0, 14)); // NOI18N
-        statuslabel2.setForeground(new java.awt.Color(18, 48, 90));
-        statuslabel2.setText("    Shipped");
-        statuslabel2.setOpaque(true);
-        statuslabel2.setPreferredSize(new java.awt.Dimension(35, 15));
-        orderpanel2.add(statuslabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 20, 80, 29));
-
-        jPanelcenter.add(orderpanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(353, 182, -1, -1));
-
-        orderpanel3.setBackground(new java.awt.Color(255, 255, 255));
-        orderpanel3.setPreferredSize(new java.awt.Dimension(290, 58));
-        orderpanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        ordername3label.setFont(new java.awt.Font("Segoe UI Semibold", 0, 14)); // NOI18N
-        ordername3label.setForeground(new java.awt.Color(18, 48, 90));
-        ordername3label.setText("Smart Watch ");
-        orderpanel3.add(ordername3label, new org.netbeans.lib.awtextra.AbsoluteConstraints(8, 10, -1, -1));
-
-        ordernumberlabel3.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        ordernumberlabel3.setForeground(new java.awt.Color(74, 98, 131));
-        ordernumberlabel3.setText("Order#1046");
-        orderpanel3.add(ordernumberlabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(8, 29, -1, -1));
-
-        pricelabel3.setFont(new java.awt.Font("Segoe UI Semibold", 0, 14)); // NOI18N
-        pricelabel3.setText("$249");
-        orderpanel3.add(pricelabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 10, 40, 39));
-
-        statuslabel3.setBackground(new java.awt.Color(255, 255, 255));
-        statuslabel3.setFont(new java.awt.Font("Segoe UI Semibold", 0, 14)); // NOI18N
-        statuslabel3.setForeground(new java.awt.Color(18, 48, 90));
-        statuslabel3.setText("    Pending");
-        statuslabel3.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(74, 98, 131), 1, true));
-        statuslabel3.setOpaque(true);
-        orderpanel3.add(statuslabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 20, 80, 29));
-
-        jPanelcenter.add(orderpanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(353, 249, -1, -1));
-
-        getContentPane().add(jPanelcenter, new org.netbeans.lib.awtextra.AbsoluteConstraints(149, 60, 650, 639));
-
-        topsearchpanel.setBackground(new java.awt.Color(255, 255, 255));
-        topsearchpanel.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
-        topsearchpanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        logolabel.setText("jLabel2");
-        topsearchpanel.add(logolabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 180, 60));
-
-        notificationbutton.setBorder(null);
-        topsearchpanel.add(notificationbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 0, 31, 50));
-        topsearchpanel.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(194, 20, 23, 20));
-
-        searchtextfield.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        searchtextfield.setForeground(new java.awt.Color(74, 98, 131));
-        searchtextfield.setText("           Search for products,brands and more");
-        searchtextfield.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(74, 98, 131), 1, true));
-        searchtextfield.addActionListener(this::searchtextfieldActionPerformed);
-        topsearchpanel.add(searchtextfield, new org.netbeans.lib.awtextra.AbsoluteConstraints(310, 10, 248, 40));
-
-        profileiconbutton.setBorder(null);
-        topsearchpanel.add(profileiconbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(727, 0, 60, 50));
-
-        jButton1.setBorder(null);
-        topsearchpanel.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(690, 0, 30, 50));
-
-        jLabel42.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 153), 2));
-        topsearchpanel.add(jLabel42, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 10, 30, 40));
-
-        getContentPane().add(topsearchpanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 799, 60));
+        getContentPane().add(jPanelcenter, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 60, 650, 639));
 
         sidepanel1.setBackground(new java.awt.Color(255, 255, 255));
         sidepanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
@@ -758,7 +212,6 @@ public class UserprofileFrame extends javax.swing.JFrame {
         Ordersbutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         sidepanel1.add(Ordersbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 190, 150, 39));
 
-        Couponsbutton1.setBackground(new java.awt.Color(102, 204, 255));
         Couponsbutton1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
         Couponsbutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of coupons.jpeg"))); // NOI18N
         Couponsbutton1.setText("Coupons");
@@ -767,6 +220,7 @@ public class UserprofileFrame extends javax.swing.JFrame {
         Couponsbutton1.addActionListener(this::Couponsbutton1ActionPerformed);
         sidepanel1.add(Couponsbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 230, 150, 39));
 
+        Profilebutton1.setBackground(new java.awt.Color(51, 204, 255));
         Profilebutton1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
         Profilebutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/account_icon_20x20.png"))); // NOI18N
         Profilebutton1.setText("Profile");
@@ -806,6 +260,37 @@ public class UserprofileFrame extends javax.swing.JFrame {
 
         getContentPane().add(sidepanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 60, 160, 639));
 
+        headPanel4.setBackground(new java.awt.Color(255, 255, 255));
+        headPanel4.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        headPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        logoLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/logo_154x50.png"))); // NOI18N
+        logoLabel4.setRequestFocusEnabled(false);
+        headPanel4.add(logoLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(8, 2, -1, -1));
+
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of search.jpeg"))); // NOI18N
+        jLabel2.setVerticalAlignment(javax.swing.SwingConstants.TOP);
+        headPanel4.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 20, 37, -1));
+
+        searchField4.setText("             Search for products,brands and more");
+        searchField4.addActionListener(this::searchField4ActionPerformed);
+        headPanel4.add(searchField4, new org.netbeans.lib.awtextra.AbsoluteConstraints(216, 8, 333, 40));
+        headPanel4.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(798, 43, -1, -1));
+
+        notificationButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/WhatsApp Image 2026-12-15 at 8.03.33 PM.jpeg"))); // NOI18N
+        notificationButton1.addActionListener(this::notificationButton1ActionPerformed);
+        headPanel4.add(notificationButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 10, 38, 32));
+
+        AccountButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/account_icon_20x20.png"))); // NOI18N
+        AccountButton1.addActionListener(this::AccountButton1ActionPerformed);
+        headPanel4.add(AccountButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(740, 10, 35, 35));
+
+        jButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of cart.jpeg"))); // NOI18N
+        jButton3.addActionListener(this::jButton3ActionPerformed);
+        headPanel4.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 10, 35, 35));
+
+        getContentPane().add(headPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 800, 60));
+
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
@@ -815,17 +300,11 @@ public class UserprofileFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_fullnametextfieldActionPerformed
 
     private void savechangesbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_savechangesbuttonActionPerformed
-        saveProfile();
 
     }//GEN-LAST:event_savechangesbuttonActionPerformed
 
     private void cancelbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cancelbuttonActionPerformed
-        if (confirmDiscard()) restoreProfile();
     }//GEN-LAST:event_cancelbuttonActionPerformed
-
-    private void searchtextfieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchtextfieldActionPerformed
-        filterOrders();
-    }//GEN-LAST:event_searchtextfieldActionPerformed
 
     private void productbutton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_productbutton1ActionPerformed
         // TODO add your handling code here:
@@ -846,6 +325,22 @@ public class UserprofileFrame extends javax.swing.JFrame {
     private void Settingsbutton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Settingsbutton1ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_Settingsbutton1ActionPerformed
+
+    private void searchField4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchField4ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_searchField4ActionPerformed
+
+    private void notificationButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_notificationButton1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_notificationButton1ActionPerformed
+
+    private void AccountButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AccountButton1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_AccountButton1ActionPerformed
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton3ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -873,6 +368,7 @@ public class UserprofileFrame extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton AccountButton1;
     private javax.swing.JButton Couponsbutton1;
     private javax.swing.JButton Dashboardbutton1;
     private javax.swing.JButton Logoutbutton1;
@@ -889,40 +385,24 @@ public class UserprofileFrame extends javax.swing.JFrame {
     private javax.swing.JTextField emailaddresstextfield;
     private javax.swing.JLabel fullnamelabel;
     private javax.swing.JTextField fullnametextfield;
-    private javax.swing.JButton jButton1;
+    private javax.swing.JPanel headPanel4;
+    private javax.swing.JButton jButton3;
     private javax.swing.JButton jCategoriesButton1;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel42;
     private javax.swing.JPanel jPanelcenter;
     private javax.swing.JTextField jTextField1;
-    private javax.swing.JLabel logolabel;
+    private javax.swing.JLabel logoLabel4;
     private javax.swing.JLabel myprofilelabel;
-    private javax.swing.JButton notificationbutton;
-    private javax.swing.JLabel ordername1label;
-    private javax.swing.JLabel ordername2label;
-    private javax.swing.JLabel ordername3label;
-    private javax.swing.JLabel ordernumberlabel1;
-    private javax.swing.JLabel ordernumberlabel2;
-    private javax.swing.JLabel ordernumberlabel3;
-    private javax.swing.JPanel orderpanel;
-    private javax.swing.JPanel orderpanel2;
-    private javax.swing.JPanel orderpanel3;
+    private javax.swing.JButton notificationButton1;
     private javax.swing.JLabel phonenumberlabel;
     private javax.swing.JTextField phonenumbertextfield;
-    private javax.swing.JLabel pricelabel1;
-    private javax.swing.JLabel pricelabel2;
-    private javax.swing.JLabel pricelabel3;
+    private javax.swing.JLabel photofuserLabel4;
     private javax.swing.JButton productbutton1;
-    private javax.swing.JButton profileiconbutton;
-    private javax.swing.JLabel recentorderslabel;
     private javax.swing.JButton savechangesbutton;
-    private javax.swing.JTextField searchtextfield;
+    private javax.swing.JTextField searchField4;
     private javax.swing.JPanel sidepanel1;
-    private javax.swing.JLabel statuslabel1;
-    private javax.swing.JLabel statuslabel2;
-    private javax.swing.JLabel statuslabel3;
-    private javax.swing.JPanel topsearchpanel;
     private javax.swing.JPanel userdetailspaanel;
     private javax.swing.JLabel yournamelabel;
     // End of variables declaration//GEN-END:variables

@@ -4,7 +4,6 @@
  */
 package view;
  
-import javax.swing.JButton;
 
 
 /**
@@ -18,35 +17,11 @@ public class ProductDetails extends javax.swing.JFrame {
     /**
      * Creates new form ProductDetails
      */
-    public ProductDetails() {
-        initComponents();
-        btnStar1.addActionListener(e -> updateStars(1));
-        btnStar2.addActionListener(e -> updateStars(2));
-        btnStar3.addActionListener(e -> updateStars(3));
-        btnStar4.addActionListener(e -> updateStars(4));
-        btnStar5.addActionListener(e -> updateStars(5));
-    }
-private void updateStars(int rating) {
-
-    JButton[] stars = {
-        btnStar1, btnStar2, btnStar3, btnStar4, btnStar5
-    };
-
-    for (int i = 0; i < 5; i++) {
-
-        stars[i].setIcon(null);
-
-        if (i < rating) {
-            stars[i].setText("★");
-            stars[i].setForeground(new java.awt.Color(255, 165, 0));
-        } else {
-            stars[i].setText("☆");
-            stars[i].setForeground(java.awt.Color.GRAY);
-        }
-
-        stars[i].setFont(new java.awt.Font("Arial", java.awt.Font.PLAIN, 22));
-    }
+ public ProductDetails() {
+    initComponents();
+    setLocationRelativeTo(null);
 }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -66,21 +41,12 @@ private void updateStars(int rating) {
         Iphoneimage = new javax.swing.JLabel();
         Dashboard = new javax.swing.JLabel();
         Product = new javax.swing.JLabel();
+        imageofproductLabel1 = new javax.swing.JLabel();
         productinformation = new javax.swing.JPanel();
         Productbutton = new javax.swing.JButton();
-        btnStar1 = new javax.swing.JButton();
-        btnStar2 = new javax.swing.JButton();
-        btnStar3 = new javax.swing.JButton();
-        btnStar4 = new javax.swing.JButton();
-        btnStar5 = new javax.swing.JButton();
-        Reviews = new javax.swing.JLabel();
-        Appleiphone15 = new javax.swing.JLabel();
-        smartphone = new javax.swing.JLabel();
-        $799 = new javax.swing.JLabel();
-        $899 = new javax.swing.JLabel();
-        Orginalcut = new javax.swing.JSeparator();
-        off = new javax.swing.JButton();
-        Instock = new javax.swing.JButton();
+        productnamefiled = new javax.swing.JLabel();
+        whichtypeproductdescribe = new javax.swing.JLabel();
+        stockORnotstock = new javax.swing.JButton();
         Colour = new javax.swing.JLabel();
         black = new javax.swing.JButton();
         White = new javax.swing.JButton();
@@ -89,14 +55,11 @@ private void updateStars(int rating) {
         plus = new javax.swing.JButton();
         number = new javax.swing.JLabel();
         Productdescription = new javax.swing.JPanel();
-        Prodctiondes = new javax.swing.JLabel();
-        dot1 = new javax.swing.JLabel();
-        dot2 = new javax.swing.JLabel();
-        display = new javax.swing.JLabel();
-        storage = new javax.swing.JLabel();
         btnWishlist = new javax.swing.JButton();
         btnAddCart = new javax.swing.JButton();
         btnBuyNow = new javax.swing.JButton();
+        autogentrestarsTextField1 = new javax.swing.JTextField();
+        priceanddiccountallTextField1 = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -119,7 +82,7 @@ private void updateStars(int rating) {
 
         getContentPane().add(topsearchpanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 799, 60));
 
-        lblProductImage.setBackground(new java.awt.Color(255, 255, 255));
+        lblProductImage.setBackground(new java.awt.Color(221, 237, 253));
         lblProductImage.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
         lblProductImage.add(Iphoneimage, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 60, -1, 460));
 
@@ -132,6 +95,9 @@ private void updateStars(int rating) {
         Product.setForeground(new java.awt.Color(18, 48, 90));
         Product.setText("Product");
         lblProductImage.add(Product, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 20, 70, -1));
+
+        imageofproductLabel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        lblProductImage.add(imageofproductLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 80, 290, 440));
 
         getContentPane().add(lblProductImage, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 60, 380, 640));
 
@@ -146,65 +112,19 @@ private void updateStars(int rating) {
         Productbutton.addActionListener(this::ProductbuttonActionPerformed);
         productinformation.add(Productbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 100, 30));
 
-        btnStar1.setText("jButton1");
-        btnStar1.setPreferredSize(new java.awt.Dimension(38, 38));
-        productinformation.add(btnStar1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 50, 30, 30));
+        productnamefiled.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        productnamefiled.setForeground(new java.awt.Color(18, 48, 90));
+        productnamefiled.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        productinformation.add(productnamefiled, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 90, 340, 35));
 
-        btnStar2.setText("jButton1");
-        btnStar2.setPreferredSize(new java.awt.Dimension(38, 38));
-        productinformation.add(btnStar2, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 50, 30, 30));
+        whichtypeproductdescribe.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        whichtypeproductdescribe.setForeground(new java.awt.Color(74, 98, 131));
+        whichtypeproductdescribe.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        productinformation.add(whichtypeproductdescribe, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 140, 100, 20));
 
-        btnStar3.setText("V");
-        btnStar3.setPreferredSize(new java.awt.Dimension(38, 38));
-        productinformation.add(btnStar3, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 50, 30, 30));
-
-        btnStar4.setText("jButton1");
-        btnStar4.setPreferredSize(new java.awt.Dimension(38, 38));
-        productinformation.add(btnStar4, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 50, 30, 30));
-
-        btnStar5.setPreferredSize(new java.awt.Dimension(38, 38));
-        btnStar5.addActionListener(this::btnStar5ActionPerformed);
-        productinformation.add(btnStar5, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 50, 30, 30));
-
-        Reviews.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        Reviews.setForeground(new java.awt.Color(74, 98, 131));
-        Reviews.setText("(128 reviews)");
-        productinformation.add(Reviews, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 50, -1, -1));
-
-        Appleiphone15.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
-        Appleiphone15.setForeground(new java.awt.Color(18, 48, 90));
-        Appleiphone15.setText("Apple iPhone 15");
-        productinformation.add(Appleiphone15, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 90, 340, -1));
-
-        smartphone.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        smartphone.setForeground(new java.awt.Color(74, 98, 131));
-        smartphone.setText("Latest Apple smartphone");
-        productinformation.add(smartphone, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 140, -1, -1));
-
-        $799.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        $799.setForeground(new java.awt.Color(18, 48, 90));
-        $799.setText("$799");
-        productinformation.add($799, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 170, -1, -1));
-
-        $899.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        $899.setForeground(new java.awt.Color(74, 98, 131));
-        $899.setText("$899");
-        productinformation.add($899, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 180, -1, -1));
-
-        Orginalcut.setForeground(new java.awt.Color(74, 98, 131));
-        productinformation.add(Orginalcut, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 193, 40, 10));
-
-        off.setBackground(new java.awt.Color(34, 181, 255));
-        off.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        off.setForeground(new java.awt.Color(11, 36, 71));
-        off.setText("11% OFF");
-        off.addActionListener(this::offActionPerformed);
-        productinformation.add(off, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 170, -1, 30));
-
-        Instock.setForeground(new java.awt.Color(11, 111, 214));
-        Instock.setText("In Stock");
-        Instock.addActionListener(this::InstockActionPerformed);
-        productinformation.add(Instock, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 220, 130, 20));
+        stockORnotstock.setForeground(new java.awt.Color(11, 111, 214));
+        stockORnotstock.addActionListener(this::stockORnotstockActionPerformed);
+        productinformation.add(stockORnotstock, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 220, 130, 20));
 
         Colour.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         Colour.setForeground(new java.awt.Color(18, 48, 90));
@@ -246,32 +166,6 @@ private void updateStars(int rating) {
 
         Productdescription.setBackground(new java.awt.Color(227, 244, 255));
         Productdescription.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        Prodctiondes.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        Prodctiondes.setForeground(new java.awt.Color(18, 48, 90));
-        Prodctiondes.setText("Product Description");
-        Productdescription.add(Prodctiondes, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 170, -1));
-
-        dot1.setFont(new java.awt.Font("Segoe UI", 1, 48)); // NOI18N
-        dot1.setForeground(new java.awt.Color(18, 48, 90));
-        dot1.setText(".");
-        Productdescription.add(dot1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 0, -1, -1));
-
-        dot2.setFont(new java.awt.Font("Segoe UI", 1, 48)); // NOI18N
-        dot2.setForeground(new java.awt.Color(18, 48, 90));
-        dot2.setText(".");
-        Productdescription.add(dot2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 30, -1, -1));
-
-        display.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
-        display.setForeground(new java.awt.Color(74, 98, 131));
-        display.setText("6.1 inch display");
-        Productdescription.add(display, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 35, 190, 20));
-
-        storage.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
-        storage.setForeground(new java.awt.Color(74, 98, 131));
-        storage.setText("128 GB storage");
-        Productdescription.add(storage, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 60, 140, 30));
-
         productinformation.add(Productdescription, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 350, 360, 110));
 
         btnWishlist.setForeground(new java.awt.Color(18, 48, 90));
@@ -290,6 +184,8 @@ private void updateStars(int rating) {
         btnBuyNow.setText("Buy Now");
         btnBuyNow.addActionListener(this::btnBuyNowActionPerformed);
         productinformation.add(btnBuyNow, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 470, 90, 40));
+        productinformation.add(autogentrestarsTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 50, 120, 30));
+        productinformation.add(priceanddiccountallTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 170, 200, 40));
 
         getContentPane().add(productinformation, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 60, 420, 640));
 
@@ -311,185 +207,79 @@ private void updateStars(int rating) {
         // TODO add your handling code here:
     }//GEN-LAST:event_ProductbuttonActionPerformed
 
-    private void btnStar5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnStar5ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnStar5ActionPerformed
-
-    private void offActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_offActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_offActionPerformed
-
-    private void InstockActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_InstockActionPerformed
+    private void stockORnotstockActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_stockORnotstockActionPerformed
 
 
-    if (Instock.getText().equals("In Stock")) {
-
-        Instock.setText("Out of Stock");
-        Instock.setForeground(java.awt.Color.RED);
-
-    } else {
-
-        Instock.setText("In Stock");
-        Instock.setForeground(new java.awt.Color(11, 111, 214));
-
-    }
      
-    }//GEN-LAST:event_InstockActionPerformed
+    }//GEN-LAST:event_stockORnotstockActionPerformed
 
     private void blackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_blackActionPerformed
-      black.setBackground(new java.awt.Color(74, 144, 226));
-black.setForeground(java.awt.Color.WHITE);
-
-White.setBackground(java.awt.Color.WHITE);
-White.setForeground(java.awt.Color.BLACK);
+   
     }//GEN-LAST:event_blackActionPerformed
 
     private void WhiteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_WhiteActionPerformed
-        White.setBackground(new java.awt.Color(74, 144, 226));
-White.setForeground(java.awt.Color.WHITE);
-
-black.setBackground(java.awt.Color.WHITE);
-black.setForeground(java.awt.Color.BLACK);
+    
     }//GEN-LAST:event_WhiteActionPerformed
 
     private void minusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_minusActionPerformed
 
-int quantity = Integer.parseInt(number.getText());
 
-if (quantity > 1) {
-    quantity--;
-    number.setText(String.valueOf(quantity));
-}
 
     }//GEN-LAST:event_minusActionPerformed
 
     private void plusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_plusActionPerformed
   
-int quantity = Integer.parseInt(number.getText());
-
-quantity++;
-
-number.setText(String.valueOf(quantity));
-
     }//GEN-LAST:event_plusActionPerformed
 
     private void btnWishlistActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnWishlistActionPerformed
-      
-javax.swing.JOptionPane.showMessageDialog(
-    this,
-    "Apple iPhone 15 added to your Wishlist!",
-    "NexaCart Wishlist",
-    javax.swing.JOptionPane.INFORMATION_MESSAGE
-);
+ 
 
     }//GEN-LAST:event_btnWishlistActionPerformed
 
     private void btnBuyNowActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuyNowActionPerformed
-      
-int quantity = Integer.parseInt(number.getText());
 
-int choice = javax.swing.JOptionPane.showConfirmDialog(
-    this,
-    "Product: Apple iPhone 15\n"
-    + "Quantity: " + quantity
-    + "\nTotal Price: $" + (799 * quantity)
-    + "\n\nDo you want to proceed with your order?",
-    "NexaCart - Buy Now",
-    javax.swing.JOptionPane.YES_NO_OPTION
-);
-
-if (choice == javax.swing.JOptionPane.YES_OPTION) {
-    javax.swing.JOptionPane.showMessageDialog(
-        this,
-        "Your order has been confirmed!",
-        "Order Successful",
-        javax.swing.JOptionPane.INFORMATION_MESSAGE
-    );
-}
 
     }//GEN-LAST:event_btnBuyNowActionPerformed
 
     private void btnAddCartActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddCartActionPerformed
        
-int quantity = Integer.parseInt(number.getText());
 
-javax.swing.JOptionPane.showMessageDialog(
-    this,
-    "Apple iPhone 15 added to your cart!\n"
-    + "Quantity: " + quantity
-    + "\nTotal: $" + (799 * quantity),
-    "NexaCart Shopping Cart",
-    javax.swing.JOptionPane.INFORMATION_MESSAGE
-);
 
     }//GEN-LAST:event_btnAddCartActionPerformed
 
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new ProductDetails().setVisible(true));
-    }
-
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLabel $799;
-    private javax.swing.JLabel $899;
-    private javax.swing.JLabel Appleiphone15;
     private javax.swing.JLabel Colour;
     private javax.swing.JLabel Dashboard;
-    private javax.swing.JButton Instock;
     private javax.swing.JLabel Iphoneimage;
-    private javax.swing.JSeparator Orginalcut;
-    private javax.swing.JLabel Prodctiondes;
     private javax.swing.JLabel Product;
     private javax.swing.JButton Productbutton;
     private javax.swing.JPanel Productdescription;
     private javax.swing.JButton Profile;
     private javax.swing.JLabel Quantity;
-    private javax.swing.JLabel Reviews;
     private javax.swing.JButton White;
     private javax.swing.JButton Wishlist;
+    private javax.swing.JTextField autogentrestarsTextField1;
     private javax.swing.JButton black;
     private javax.swing.JButton btnAddCart;
     private javax.swing.JButton btnBuyNow;
-    private javax.swing.JButton btnStar1;
-    private javax.swing.JButton btnStar2;
-    private javax.swing.JButton btnStar3;
-    private javax.swing.JButton btnStar4;
-    private javax.swing.JButton btnStar5;
     private javax.swing.JButton btnWishlist;
-    private javax.swing.JLabel display;
-    private javax.swing.JLabel dot1;
-    private javax.swing.JLabel dot2;
+    private javax.swing.JLabel imageofproductLabel1;
     private javax.swing.JLayeredPane jLayeredPane1;
     private javax.swing.JSpinner jSpinner1;
     private javax.swing.JPanel lblProductImage;
     private javax.swing.JLabel logo;
     private javax.swing.JButton minus;
     private javax.swing.JLabel number;
-    private javax.swing.JButton off;
     private javax.swing.JButton plus;
+    private javax.swing.JTextField priceanddiccountallTextField1;
     private javax.swing.JPanel productinformation;
-    private javax.swing.JLabel smartphone;
-    private javax.swing.JLabel storage;
+    private javax.swing.JLabel productnamefiled;
+    private javax.swing.JButton stockORnotstock;
     private javax.swing.JPanel topsearchpanel;
+    private javax.swing.JLabel whichtypeproductdescribe;
     // End of variables declaration//GEN-END:variables
 }
