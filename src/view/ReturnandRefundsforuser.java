@@ -56,6 +56,7 @@ public class ReturnandRefundsforuser extends javax.swing.JFrame {
         afterdeliveryshowthercomfirmofPanel1 = new javax.swing.JPanel();
         ReturnButton1 = new javax.swing.JButton();
         ComfirmButton2 = new javax.swing.JButton();
+        isuess = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(810, 730));
@@ -196,6 +197,9 @@ public class ReturnandRefundsforuser extends javax.swing.JFrame {
         ComfirmButton2.setText("Comfirm");
         afterdeliveryshowthercomfirmofPanel1.add(ComfirmButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 30, -1, -1));
 
+        isuess.setText("isuess discribe");
+        afterdeliveryshowthercomfirmofPanel1.add(isuess, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 30, -1, -1));
+
         returnandrefundPanel1.add(afterdeliveryshowthercomfirmofPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 70, 600, 80));
 
         getContentPane().add(returnandrefundPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 60, 650, 640));
@@ -279,6 +283,7 @@ public class ReturnandRefundsforuser extends javax.swing.JFrame {
     private javax.swing.JButton Wishlistbutton1;
     private javax.swing.JPanel afterdeliveryshowthercomfirmofPanel1;
     private javax.swing.JPanel headPanel4;
+    private javax.swing.JTextField isuess;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jCategoriesButton1;
     private javax.swing.JLabel jLabel1;

@@ -40,6 +40,10 @@ public class OrderTrackingFrameforUSER extends javax.swing.JFrame {
         mapPanel1 = new javax.swing.JPanel();
         orderidPanel1 = new javax.swing.JPanel();
         CancelButton2 = new javax.swing.JButton();
+        oderdate = new javax.swing.JTextField();
+        deliverydate = new javax.swing.JTextField();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(810, 730));
@@ -89,6 +93,18 @@ public class OrderTrackingFrameforUSER extends javax.swing.JFrame {
         CancelButton2.setText("Back");
         getContentPane().add(CancelButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 640, 200, 35));
 
+        oderdate.setText("oder date");
+        getContentPane().add(oderdate, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 130, 120, -1));
+
+        deliverydate.setText("delivery date");
+        getContentPane().add(deliverydate, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 200, 150, -1));
+
+        jLabel2.setText("delivery date");
+        getContentPane().add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 180, -1, -1));
+
+        jLabel3.setText("oder date");
+        getContentPane().add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 110, -1, -1));
+
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
@@ -131,8 +147,12 @@ public class OrderTrackingFrameforUSER extends javax.swing.JFrame {
     private javax.swing.JPanel ProgressjPanel4;
     private javax.swing.JRadioButton Ready_to_shippingRadioButton2;
     private javax.swing.JRadioButton ReciveRadioButton1;
+    private javax.swing.JTextField deliverydate;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
     private javax.swing.JPanel mapPanel1;
+    private javax.swing.JTextField oderdate;
     private javax.swing.JPanel orderidPanel1;
     // End of variables declaration//GEN-END:variables
 }

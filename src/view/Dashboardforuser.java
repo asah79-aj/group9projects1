@@ -104,7 +104,7 @@ public class Dashboardforuser extends javax.swing.JFrame {
         Dashboardbutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         sidepanel1.add(Dashboardbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 150, 39));
 
-        productbutton1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
+        productbutton1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         productbutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of products.jpeg"))); // NOI18N
         productbutton1.setText("Product");
         productbutton1.setBorder(null);

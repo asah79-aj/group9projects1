@@ -31,8 +31,8 @@ public class SecurityForUser_S extends javax.swing.JFrame {
         mainLabel = new javax.swing.JLabel();
         securityPanel = new javax.swing.JPanel();
         promoLabel = new javax.swing.JLabel();
-        ChangepasswordLabel = new javax.swing.JLabel();
         promo2Label = new javax.swing.JLabel();
+        ChangepasswordLabel = new javax.swing.JLabel();
         ChnagepasswordPanel = new javax.swing.JPanel();
         icon = new javax.swing.JLabel();
         hnagepasswordLabel = new javax.swing.JLabel();
@@ -65,12 +65,12 @@ public class SecurityForUser_S extends javax.swing.JFrame {
         promoLabel.setText("Secure your account by managing consents, sessions, and security settings.");
         securityPanel.add(promoLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 40, -1, -1));
 
+        promo2Label.setText("Update your password regu;ar;y and make sure it's unique from other passwords you user.");
+        securityPanel.add(promo2Label, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 110, -1, -1));
+
         ChangepasswordLabel.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         ChangepasswordLabel.setText("Chnage Password");
         securityPanel.add(ChangepasswordLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 90, -1, -1));
-
-        promo2Label.setText("Update your password regu;ar;y and make sure it's unique from other passwords you user.");
-        securityPanel.add(promo2Label, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 110, -1, -1));
 
         ChnagepasswordPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
@@ -87,6 +87,8 @@ public class SecurityForUser_S extends javax.swing.JFrame {
         NewPasswordLabel.setText("New Password");
         securityPanel.add(NewPasswordLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 270, -1, -1));
         securityPanel.add(NewPasswordField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 290, 190, 40));
+
+        autoclickButton1.addActionListener(this::autoclickButton1ActionPerformed);
         securityPanel.add(autoclickButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 350, 20, 20));
         securityPanel.add(autoclickButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 380, 20, 20));
         securityPanel.add(autoclickButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 410, 20, 20));
@@ -102,7 +104,7 @@ public class SecurityForUser_S extends javax.swing.JFrame {
         securityPanel.add(passwordrequrimentLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 380, -1, -1));
 
         passwordrequrimentLabel3.setText("Must be between 8 and 30 characters");
-        securityPanel.add(passwordrequrimentLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 350, -1, -1));
+        securityPanel.add(passwordrequrimentLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 356, -1, 10));
 
         SumbitButton.setBackground(new java.awt.Color(51, 153, 255));
         SumbitButton.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -117,6 +119,7 @@ public class SecurityForUser_S extends javax.swing.JFrame {
         BackButton1.setBackground(new java.awt.Color(51, 153, 255));
         BackButton1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         BackButton1.setText("Back");
+        BackButton1.addActionListener(this::BackButton1ActionPerformed);
         securityPanel.add(BackButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 530, 170, -1));
 
         getContentPane().add(securityPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 795, 695));
@@ -127,6 +130,14 @@ public class SecurityForUser_S extends javax.swing.JFrame {
     private void cancelButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cancelButtonActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_cancelButtonActionPerformed
+
+    private void autoclickButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_autoclickButton1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_autoclickButton1ActionPerformed
+
+    private void BackButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BackButton1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_BackButton1ActionPerformed
 
     /**
      * @param args the command line arguments
