@@ -190,7 +190,7 @@ public class UserDAO {
                 return false;
             }
 
-            // Check current password
+            // CHECK CURRENT PASSWORD
             try (PreparedStatement pst =
                     con.prepareStatement(currentSql)) {
 
@@ -204,7 +204,7 @@ public class UserDAO {
                 }
             }
 
-            // Check previous passwords
+            // CHECK PREVIOUS PASSWORDS
             try (PreparedStatement pst =
                     con.prepareStatement(historySql)) {
 
@@ -248,7 +248,6 @@ public class UserDAO {
 
             con.setAutoCommit(false);
 
-            // Find the correct user
             int userId = getUserId(con, email, phone);
 
             if (userId == -1) {
@@ -279,7 +278,7 @@ public class UserDAO {
                 return false;
             }
 
-            // Save old password
+            // SAVE OLD PASSWORD
             try (PreparedStatement pst =
                     con.prepareStatement(historySql)) {
 
@@ -288,7 +287,7 @@ public class UserDAO {
                 pst.executeUpdate();
             }
 
-            // Update new password
+            // UPDATE NEW PASSWORD
             try (PreparedStatement pst =
                     con.prepareStatement(updateSql)) {
 
@@ -338,4 +337,185 @@ public class UserDAO {
             }
         }
     }
+
+    // LOAD USER PROFILE
+    public User getUserProfile(int userId) {
+
+        String sql = "SELECT id, full_name, email, phone, "
+                + "delivery_address FROM users WHERE id = ?";
+
+        try (Connection con = DataConnection.getConnection()) {
+
+            if (con == null) {
+                return null;
+            }
+
+            try (PreparedStatement pst = con.prepareStatement(sql)) {
+
+                pst.setInt(1, userId);
+
+                try (ResultSet rs = pst.executeQuery()) {
+
+                    if (rs.next()) {
+
+                        User user = new User();
+
+                        user.setId(rs.getInt("id"));
+                        user.setFullName(rs.getString("full_name"));
+                        user.setEmail(rs.getString("email"));
+                        user.setPhone(rs.getString("phone"));
+                        user.setDeliveryAddress(
+                                rs.getString("delivery_address"));
+
+                        return user;
+                    }
+                }
+            }
+
+        } catch (SQLException e) {
+            System.out.println("Load Profile Error: " + e.getMessage());
+        }
+
+        return null;
+    }
+
+    // UPDATE USER PROFILE
+    public boolean updateUserProfile(
+            int userId,
+            String fullName,
+            String email,
+            String phone,
+            String deliveryAddress) {
+
+        String sql = "UPDATE users SET full_name = ?, "
+                + "email = ?, phone = ?, delivery_address = ? "
+                + "WHERE id = ?";
+
+        try (Connection con = DataConnection.getConnection()) {
+
+            if (con == null) {
+                return false;
+            }
+
+            try (PreparedStatement pst = con.prepareStatement(sql)) {
+
+                pst.setString(1, fullName);
+                pst.setString(2, email);
+                pst.setString(3, phone);
+                pst.setString(4, deliveryAddress);
+                pst.setInt(5, userId);
+
+                return pst.executeUpdate() > 0;
+            }
+
+        } catch (SQLException e) {
+            System.out.println("Update Profile Error: " + e.getMessage());
+            return false;
+        }
+    }
+
+    // SAVE PROFILE PHOTO IN DATABASE
+    public boolean saveProfilePicture(int userId, byte[] imageData) {
+
+        String sql = "UPDATE users SET profile_picture = ? WHERE id = ?";
+
+        try (Connection con = DataConnection.getConnection()) {
+
+            if (con == null) {
+                return false;
+            }
+
+            try (PreparedStatement pst = con.prepareStatement(sql)) {
+
+                pst.setBytes(1, imageData);
+                pst.setInt(2, userId);
+
+                return pst.executeUpdate() > 0;
+            }
+
+        } catch (SQLException e) {
+            System.out.println("Save Profile Picture Error: " + e.getMessage());
+            return false;
+        }
+    }
+
+    // LOAD PROFILE PHOTO FROM DATABASE
+    public byte[] getProfilePicture(int userId) {
+
+        String sql = "SELECT profile_picture FROM users WHERE id = ?";
+
+        try (Connection con = DataConnection.getConnection()) {
+
+            if (con == null) {
+                return null;
+            }
+
+            try (PreparedStatement pst = con.prepareStatement(sql)) {
+
+                pst.setInt(1, userId);
+
+                try (ResultSet rs = pst.executeQuery()) {
+
+                    if (rs.next()) {
+                        return rs.getBytes("profile_picture");
+                    }
+                }
+            }
+
+        } catch (SQLException e) {
+            System.out.println("Load Profile Picture Error: " + e.getMessage());
+        }
+
+        return null;
+    }
+// REMOVE PROFILE PHOTO FROM DATABASE
+public boolean removeProfilePicture(int userId) {
+
+    String sql = "UPDATE users SET profile_picture = NULL WHERE id = ?";
+
+    try (Connection con = DataConnection.getConnection()) {
+
+        if (con == null) {
+            return false;
+        }
+
+        try (PreparedStatement pst = con.prepareStatement(sql)) {
+
+            pst.setInt(1, userId);
+
+            return pst.executeUpdate() > 0;
+        }
+
+    } catch (SQLException e) {
+        System.out.println("Remove Profile Picture Error: " + e.getMessage());
+        return false;
+    }
+}
+// VERIFY CURRENT PASSWORD FOR LOGGED-IN USER
+public boolean verifyCurrentPassword(int userId, String currentPassword) {
+
+    String sql = "SELECT id FROM users WHERE id = ? AND password = ?";
+
+    try (Connection con = DataConnection.getConnection()) {
+
+        if (con == null) {
+            return false;
+        }
+
+        try (PreparedStatement pst = con.prepareStatement(sql)) {
+
+            pst.setInt(1, userId);
+            pst.setString(2, currentPassword);
+
+            try (ResultSet rs = pst.executeQuery()) {
+                return rs.next();
+            }
+        }
+
+    } catch (SQLException e) {
+        System.out.println("Verify Password Error: " + e.getMessage());
+        return false;
+    }
+}
+
 }

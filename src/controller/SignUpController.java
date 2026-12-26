@@ -2,6 +2,7 @@
 package controller;
 
 import model.SignUpModel;
+
 import view.SingnUpFram;
 import view.LoginFram;
 import view.ContinuewithGooglefram;
@@ -16,6 +17,7 @@ public class SignUpController {
 
     private final SingnUpFram view;
     private final SignUpModel signUpModel;
+
     private boolean termsAccepted = false;
 
     public SignUpController(SingnUpFram view) {
@@ -23,15 +25,16 @@ public class SignUpController {
         this.view = view;
         this.signUpModel = new SignUpModel();
 
-        // Set phone number prefix
+        // PHONE NUMBER PREFIX
         view.getPhoneNumberField().setText("+977 ");
         setPhoneNumberValidation();
 
-        // Full name validation
+        // FULL NAME VALIDATION
         setFullNameValidation();
 
-        // Terms and conditions
+        // TERMS AND CONDITIONS
         view.getTermsButton().addActionListener(e -> {
+
             termsAccepted = !termsAccepted;
 
             view.getTermsButton().setText(
@@ -66,6 +69,7 @@ public class SignUpController {
                 view.getConfirmPasswordField().getPassword()
         );
 
+        // CALL SIGNUP MODEL
         String result = signUpModel.register(
                 name,
                 email,
@@ -75,6 +79,7 @@ public class SignUpController {
                 termsAccepted
         );
 
+        // REGISTRATION SUCCESS
         if ("SUCCESS".equals(result)) {
 
             JOptionPane.showMessageDialog(
@@ -87,6 +92,7 @@ public class SignUpController {
 
         } else {
 
+            // REGISTRATION FAILED
             JOptionPane.showMessageDialog(
                     view,
                     result,
@@ -97,7 +103,7 @@ public class SignUpController {
     }
 
     // =====================================
-    // NAVIGATION
+    // GOOGLE LOGIN NAVIGATION
     // =====================================
 
     public void openGoogleLogin() {
@@ -106,6 +112,10 @@ public class SignUpController {
         view.dispose();
     }
 
+    // =====================================
+    // LOGIN NAVIGATION
+    // =====================================
+
     public void openLogin() {
 
         new LoginFram().setVisible(true);
@@ -113,7 +123,8 @@ public class SignUpController {
     }
 
     // =====================================
-    // FULL NAME FILTER
+    // FULL NAME VALIDATION
+    // ONLY LETTERS AND SPACES
     // =====================================
 
     private void setFullNameValidation() {
@@ -131,6 +142,7 @@ public class SignUpController {
                     throws BadLocationException {
 
                 if (text != null && text.matches("[a-zA-Z ]+")) {
+
                     fb.insertString(offset, text, attr);
                 }
             }
@@ -154,8 +166,9 @@ public class SignUpController {
     }
 
     // =====================================
-    // PHONE NUMBER FILTER
-    // FIXED +977 PREFIX, MAXIMUM 10 DIGITS
+    // PHONE NUMBER VALIDATION
+    // FIXED +977 PREFIX
+    // MAXIMUM 10 DIGITS
     // =====================================
 
     private void setPhoneNumberValidation() {
@@ -178,6 +191,7 @@ public class SignUpController {
                     return;
                 }
 
+                // PROTECT PREFIX
                 if (offset < PREFIX.length()) {
                     return;
                 }
@@ -186,7 +200,9 @@ public class SignUpController {
                         fb.getDocument().getLength()
                         - PREFIX.length();
 
+                // MAXIMUM 10 DIGITS
                 if (currentDigits + text.length() <= 10) {
+
                     fb.insertString(offset, text, attr);
                 }
             }
@@ -200,6 +216,7 @@ public class SignUpController {
                     AttributeSet attr)
                     throws BadLocationException {
 
+                // PROTECT PREFIX
                 if (offset < PREFIX.length()) {
                     return;
                 }
@@ -208,6 +225,7 @@ public class SignUpController {
                     text = "";
                 }
 
+                // ONLY NUMBERS ALLOWED
                 if (!text.matches("[0-9]*")) {
                     return;
                 }
@@ -225,6 +243,7 @@ public class SignUpController {
                         )
                 );
 
+                // MAXIMUM 10 DIGITS
                 if (currentDigits - selectedDigits
                         + text.length() <= 10) {
 
@@ -239,7 +258,9 @@ public class SignUpController {
                     int length)
                     throws BadLocationException {
 
+                // PREFIX CANNOT BE DELETED
                 if (offset >= PREFIX.length()) {
+
                     fb.remove(offset, length);
                 }
             }

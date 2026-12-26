@@ -15,9 +15,13 @@ public class Livechat_S extends javax.swing.JFrame {
     /**
      * Creates new form Livechat_S
      */
-    public Livechat_S() {
-        initComponents();
-    }
+   public Livechat_S() {
+    initComponents();
+    setLocationRelativeTo(null);
+    setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+
+    new controller.LiveChatController(this);
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -36,19 +40,13 @@ public class Livechat_S extends javax.swing.JFrame {
         jButton3 = new javax.swing.JButton();
         chatwithaiPanel1 = new javax.swing.JPanel();
         wlecomeLabel1 = new javax.swing.JLabel();
-        customerquestion2TextField1 = new javax.swing.JTextField();
-        customerquestion3TextField2 = new javax.swing.JTextField();
-        customerquestion4TextField3 = new javax.swing.JTextField();
-        customerquestion1TextField4 = new javax.swing.JTextField();
+        messageInputField = new javax.swing.JTextField();
         answerbyAiquestion1TextField = new javax.swing.JTextField();
-        answerbyAiquestion2TextField = new javax.swing.JTextField();
-        answerbyAiquestion3TextField = new javax.swing.JTextField();
-        answerbyAiquestion4TextField4 = new javax.swing.JTextField();
         WlcomeTextField5 = new javax.swing.JTextField();
+        sendMessageButton = new javax.swing.JButton();
         backButton1 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(810, 730));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         headPanel4.setBackground(new java.awt.Color(255, 255, 255));
@@ -87,32 +85,18 @@ public class Livechat_S extends javax.swing.JFrame {
         wlecomeLabel1.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
         chatwithaiPanel1.add(wlecomeLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 470, 40));
 
-        customerquestion2TextField1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        chatwithaiPanel1.add(customerquestion2TextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 240, 160, 40));
-
-        customerquestion3TextField2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        chatwithaiPanel1.add(customerquestion3TextField2, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 370, 160, 40));
-
-        customerquestion4TextField3.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        chatwithaiPanel1.add(customerquestion4TextField3, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 510, 160, 40));
-
-        customerquestion1TextField4.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        chatwithaiPanel1.add(customerquestion1TextField4, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 120, 160, 40));
+        messageInputField.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        chatwithaiPanel1.add(messageInputField, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 120, 160, 40));
 
         answerbyAiquestion1TextField.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         chatwithaiPanel1.add(answerbyAiquestion1TextField, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 180, 120, 30));
 
-        answerbyAiquestion2TextField.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        chatwithaiPanel1.add(answerbyAiquestion2TextField, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 310, 120, 30));
-
-        answerbyAiquestion3TextField.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        chatwithaiPanel1.add(answerbyAiquestion3TextField, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 440, 120, 30));
-
-        answerbyAiquestion4TextField4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        chatwithaiPanel1.add(answerbyAiquestion4TextField4, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 580, 120, 30));
-
         WlcomeTextField5.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         chatwithaiPanel1.add(WlcomeTextField5, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 50, 120, 30));
+
+        sendMessageButton.setBackground(new java.awt.Color(102, 204, 255));
+        sendMessageButton.setText("Send");
+        chatwithaiPanel1.add(sendMessageButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 170, -1, -1));
 
         getContentPane().add(chatwithaiPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 60, 470, 640));
 
@@ -133,7 +117,8 @@ public class Livechat_S extends javax.swing.JFrame {
     }//GEN-LAST:event_AccountButton1ActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-        // TODO add your handling code here:
+    
+ // TODO add your handling code here:
     }//GEN-LAST:event_jButton3ActionPerformed
 
     /**
@@ -165,20 +150,44 @@ public class Livechat_S extends javax.swing.JFrame {
     private javax.swing.JButton AccountButton1;
     private javax.swing.JTextField WlcomeTextField5;
     private javax.swing.JTextField answerbyAiquestion1TextField;
-    private javax.swing.JTextField answerbyAiquestion2TextField;
-    private javax.swing.JTextField answerbyAiquestion3TextField;
-    private javax.swing.JTextField answerbyAiquestion4TextField4;
     private javax.swing.JButton backButton1;
     private javax.swing.JPanel chatwithaiPanel1;
-    private javax.swing.JTextField customerquestion1TextField4;
-    private javax.swing.JTextField customerquestion2TextField1;
-    private javax.swing.JTextField customerquestion3TextField2;
-    private javax.swing.JTextField customerquestion4TextField3;
     private javax.swing.JPanel headPanel4;
     private javax.swing.JButton jButton3;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel logoLabel4;
+    private javax.swing.JTextField messageInputField;
     private javax.swing.JButton notificationButton1;
+    private javax.swing.JButton sendMessageButton;
     private javax.swing.JLabel wlecomeLabel1;
     // End of variables declaration//GEN-END:variables
+public String getMessage() {
+    return messageInputField.getText().trim();
+}
+
+public void clearMessage() {
+    messageInputField.setText("");
+}
+
+public void displayAnswer(String answer) {
+    answerbyAiquestion1TextField.setText(answer);
+}
+
+public void displayWelcome(String name) {
+    wlecomeLabel1.setText("Welcome, " + name);
+}
+
+public javax.swing.JButton getSendButton() {
+    return sendMessageButton;
+}
+
+public javax.swing.JButton getBackButton() {
+    return backButton1;
+}
+
+public javax.swing.JTextField getMessageInputField() {
+    return messageInputField;
+}
+
+
 }

@@ -16,9 +16,17 @@ public class Settingforuser extends javax.swing.JFrame {
      * Creates new form Settingforuser
      */
     public Settingforuser() {
-        initComponents();
-    }
-
+    initComponents();
+    setLocationRelativeTo(null);
+    new controller.UserSettingsController(this);
+}
+    
+    public javax.swing.JButton getLivechatButton() {
+    return livechatButton;
+}
+    public javax.swing.JButton getFeedbackSuggestionButton() {
+    return Feedback_suggestionButton;
+}
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -353,4 +361,27 @@ public class Settingforuser extends javax.swing.JFrame {
     private javax.swing.JPanel settingsmainPanel;
     private javax.swing.JPanel sidepanel1;
     // End of variables declaration//GEN-END:variables
+public javax.swing.JButton getSecurityButton() {
+    return SecurityButton;
+}
+public javax.swing.JButton getAccountSettingsButton() {
+    return Accountsettingsbutton;
+}
+public javax.swing.JButton getAddressButton() {
+    return AddressButton;
+}
+public javax.swing.JButton getNotificationButton() {
+    return notificationButton1;
+}
+
+public javax.swing.JButton getNotificationsSettingsButton() {
+    return NotificationsButton;
+}
+public javax.swing.JButton getPaymentMethodsButton() {
+    return paymentmethondsButton;
+}
+public javax.swing.JButton getHelpButton() {
+    return helpButton;
+}
+
 }

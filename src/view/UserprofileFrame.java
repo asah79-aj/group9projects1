@@ -26,9 +26,15 @@ public class UserprofileFrame extends javax.swing.JFrame {
     private String photoPath = "";
     private javax.swing.Icon originalAvatar;
 
-    public UserprofileFrame() {
+  public UserprofileFrame() {
     initComponents();
+
+    // Keep the original default profile picture
+    originalAvatar = photofuserLabel4.getIcon();
+
     setLocationRelativeTo(null);
+
+    new controller.UserProfileController(this);
 }
   
     @SuppressWarnings("unchecked")
@@ -51,6 +57,7 @@ public class UserprofileFrame extends javax.swing.JFrame {
         savechangesbutton = new javax.swing.JButton();
         cancelbutton = new javax.swing.JButton();
         photofuserLabel4 = new javax.swing.JLabel();
+        removephotobutton = new javax.swing.JButton();
         myprofilelabel = new javax.swing.JLabel();
         sidepanel1 = new javax.swing.JPanel();
         Dashboardbutton1 = new javax.swing.JButton();
@@ -161,6 +168,10 @@ public class UserprofileFrame extends javax.swing.JFrame {
 
         photofuserLabel4.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         userdetailspaanel.add(photofuserLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 100, 80));
+
+        removephotobutton.setText("Remove photo");
+        removephotobutton.setBorder(null);
+        userdetailspaanel.add(removephotobutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 80, -1, -1));
 
         jPanelcenter.add(userdetailspaanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(23, 87, 590, 480));
 
@@ -400,10 +411,64 @@ public class UserprofileFrame extends javax.swing.JFrame {
     private javax.swing.JTextField phonenumbertextfield;
     private javax.swing.JLabel photofuserLabel4;
     private javax.swing.JButton productbutton1;
+    private javax.swing.JButton removephotobutton;
     private javax.swing.JButton savechangesbutton;
     private javax.swing.JTextField searchField4;
     private javax.swing.JPanel sidepanel1;
     private javax.swing.JPanel userdetailspaanel;
     private javax.swing.JLabel yournamelabel;
     // End of variables declaration//GEN-END:variables
+// DISPLAY LOGGED-IN USER DETAILS
+public void displayUserDetails(model.User user) {
+
+    if (user == null) {
+        return;
+    }
+
+    fullnametextfield.setText(user.getFullName());
+    emailaddresstextfield.setText(user.getEmail());
+    phonenumbertextfield.setText(user.getPhone());
+
+    jTextField1.setText(
+            user.getDeliveryAddress() == null
+            ? ""
+            : user.getDeliveryAddress()
+    );
+
+    yournamelabel.setText(user.getFullName());
+
+    // UPDATE PROFILE HEADING
+    myprofilelabel.setText("My Profile");
+}
+
+// GET CHANGE PHOTO BUTTON
+public javax.swing.JButton getChangePhotoButton() {
+    return changephotobutton;
+}
+
+// GET PROFILE PHOTO WIDTH
+public int getProfilePhotoWidth() {
+    return photofuserLabel4.getWidth();
+}
+
+// GET PROFILE PHOTO HEIGHT
+public int getProfilePhotoHeight() {
+    return photofuserLabel4.getHeight();
+}
+// DISPLAY PROFILE PHOTO
+public void displayProfilePhoto(javax.swing.Icon image) {
+    photofuserLabel4.setText("");
+    photofuserLabel4.setIcon(image);
+}
+
+// GET REMOVE PHOTO BUTTON
+public javax.swing.JButton getRemovePhotoButton() {
+    return removephotobutton;
+}
+
+// GET DEFAULT PROFILE PHOTO
+public javax.swing.Icon getDefaultProfilePhoto() {
+    return originalAvatar;
+}
+
 }

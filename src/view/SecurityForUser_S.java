@@ -15,10 +15,11 @@ public class SecurityForUser_S extends javax.swing.JFrame {
     /**
      * Creates new form SecurityForUser_S
      */
-    public SecurityForUser_S() {
-        initComponents();
-    }
-
+  public SecurityForUser_S() {
+    initComponents();
+    setLocationRelativeTo(null);
+    new controller.SecurityController(this);
+}
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -188,4 +189,25 @@ public class SecurityForUser_S extends javax.swing.JFrame {
     private javax.swing.JLabel promoLabel;
     private javax.swing.JPanel securityPanel;
     // End of variables declaration//GEN-END:variables
+public javax.swing.JPasswordField getCurrentPasswordField() {
+    return currentPasswordField1;
+}
+
+public javax.swing.JPasswordField getNewPasswordField() {
+    return NewPasswordField1;
+}
+
+public javax.swing.JButton getSubmitButton() {
+    return SumbitButton;
+}
+
+public javax.swing.JButton getCancelButton() {
+    return cancelButton;
+}
+
+public javax.swing.JButton getBackButton() {
+    return BackButton1;
+}
+
+
 }

@@ -2,6 +2,7 @@
 package controller;
 
 import model.ForgotPasswordModel;
+
 import view.Createnewpasswordfram;
 import view.LoginFram;
 
@@ -12,20 +13,23 @@ public class CreateNewPasswordController {
     private final Createnewpasswordfram view;
     private final ForgotPasswordModel forgotPasswordModel;
 
-    public CreateNewPasswordController(Createnewpasswordfram view) {
+    public CreateNewPasswordController(
+            Createnewpasswordfram view) {
 
         this.view = view;
         this.forgotPasswordModel = new ForgotPasswordModel();
     }
 
+    // =====================================
     // RESET PASSWORD
+    // =====================================
+
     public void resetPassword() {
 
         // CHECK OTP VERIFICATION
         if (!forgotPasswordModel.isOTPVerified()) {
 
-            JOptionPane.showMessageDialog(view,
-                    "Please verify your OTP first!");
+            showError("Please verify your OTP first!");
             return;
         }
 
@@ -33,10 +37,10 @@ public class CreateNewPasswordController {
         String email = forgotPasswordModel.getResetEmail();
         String phone = forgotPasswordModel.getResetPhone();
 
-        if (email == null && phone == null) {
+        if ((email == null || email.isEmpty())
+                && (phone == null || phone.isEmpty())) {
 
-            JOptionPane.showMessageDialog(view,
-                    "User information not found!");
+            showError("User information not found!");
             return;
         }
 
@@ -48,20 +52,21 @@ public class CreateNewPasswordController {
         if (!forgotPasswordModel.arePasswordsFilled(
                 newPassword, confirmPassword)) {
 
-            JOptionPane.showMessageDialog(view,
-                    "Please fill in both password fields!");
+            showError("Please fill in both password fields!");
             return;
         }
 
         // VALIDATE PASSWORD STRENGTH
         if (!forgotPasswordModel.isValidPassword(newPassword)) {
 
-            JOptionPane.showMessageDialog(view,
+            showError(
                     "Password must contain:\n"
                     + "- At least 8 characters\n"
                     + "- One uppercase letter\n"
                     + "- One lowercase letter\n"
-                    + "- At least one number");
+                    + "- At least one number"
+            );
+
             return;
         }
 
@@ -69,8 +74,7 @@ public class CreateNewPasswordController {
         if (!forgotPasswordModel.passwordsMatch(
                 newPassword, confirmPassword)) {
 
-            JOptionPane.showMessageDialog(view,
-                    "Passwords do not match!");
+            showError("Passwords do not match!");
             return;
         }
 
@@ -78,38 +82,65 @@ public class CreateNewPasswordController {
         if (forgotPasswordModel.isPasswordPreviouslyUsed(
                 email, phone, newPassword)) {
 
-            JOptionPane.showMessageDialog(view,
-                    "You cannot reuse your current or previous password!");
+            showError(
+                    "You cannot reuse your current or previous password!"
+            );
+
             return;
         }
 
         // UPDATE PASSWORD IN DATABASE
         boolean updated = forgotPasswordModel.updatePassword(
-                email, phone, newPassword);
+                email, phone, newPassword
+        );
 
         if (updated) {
 
+            // CLEAR RESET SESSION
             forgotPasswordModel.clearResetSession();
 
-            JOptionPane.showMessageDialog(view,
-                    "Password changed successfully!");
+            JOptionPane.showMessageDialog(
+                    view,
+                    "Password changed successfully!"
+            );
 
+            // OPEN LOGIN PAGE
             new LoginFram().setVisible(true);
+
             view.dispose();
 
         } else {
 
-            JOptionPane.showMessageDialog(view,
-                    "Password update failed. Please try again!");
+            showError(
+                    "Password update failed. Please try again!"
+            );
         }
     }
 
+    // =====================================
     // RETURN TO LOGIN
+    // =====================================
+
     public void openLogin() {
 
         forgotPasswordModel.clearResetSession();
 
         new LoginFram().setVisible(true);
+
         view.dispose();
+    }
+
+    // =====================================
+    // ERROR MESSAGE
+    // =====================================
+
+    private void showError(String message) {
+
+        JOptionPane.showMessageDialog(
+                view,
+                message,
+                "Password Reset",
+                JOptionPane.ERROR_MESSAGE
+        );
     }
 }
