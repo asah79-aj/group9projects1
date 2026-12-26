@@ -1,6 +1,6 @@
 
 package controller;
-
+import view.HelpSupportforuser_s;
 import view.Settingforuser;
 import view.SecurityForUser_S;
 import view.Livechat_S;
@@ -87,26 +87,8 @@ public class UserSettingsController {
     }
 
     // HELP AND SUPPORT POPUP
-    private void openHelpSupport() {
-
-        JOptionPane.showMessageDialog(
-                view,
-                "NEXACART - HELP & SUPPORT\n\n"
-                + "Welcome to NexaCart Customer Support!\n\n"
-                + "1. Live Chat\n"
-                + "   Chat with NexaCart support.\n\n"
-                + "2. Feedback & Suggestions\n"
-                + "   Send your feedback and suggestions.\n\n"
-                + "3. Orders\n"
-                + "   Check your order history.\n\n"
-                + "4. Delivery\n"
-                + "   Get help with delivery information.\n\n"
-                + "5. Payment Methods\n"
-                + "   View available payment methods.\n\n"
-                + "6. Returns & Refunds\n"
-                + "   Get assistance with returns and refunds.",
-                "Help & Support",
-                JOptionPane.INFORMATION_MESSAGE
-        );
-    }
+   private void openHelpSupport() {
+    new HelpSupportforuser_s().setVisible(true);
+    view.dispose();
+}
 }
