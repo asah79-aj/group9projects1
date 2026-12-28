@@ -3,11 +3,14 @@ package controller;
 
 import model.LoginModel;
 import model.User;
+import model.UserSession;
 
 import view.LoginFram;
 import view.SingnUpFram;
 import view.ContinuewithGooglefram;
 import view.ForgotpasswordwithemailFram;
+import view.Dashboardforadmin;
+import view.Dashboardforuser;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -39,18 +42,14 @@ public class LoginController implements ActionListener {
         String email = view.getEmail();
         String password = view.getPassword();
 
-        // CHECK EMPTY FIELDS
         if (!loginModel.areFieldsFilled(email, password)) {
-
             showMessage("Please enter email and password!");
             return;
         }
 
         email = email.trim();
 
-        // VALIDATE EMAIL
         if (!loginModel.isValidEmail(email)) {
-
             showError("Please enter a valid email!");
             return;
         }
@@ -60,7 +59,12 @@ public class LoginController implements ActionListener {
 
             if (loginModel.isAdmin(email, password)) {
 
+                UserSession.clearSession();
+
                 showMessage("Hello Chief, Welcome to NexaCart!");
+
+                new Dashboardforadmin().setVisible(true);
+                view.dispose();
 
             } else {
 
@@ -75,7 +79,13 @@ public class LoginController implements ActionListener {
 
         if (user != null) {
 
+            // STORE LOGGED-IN USER
+            UserSession.setCurrentUser(user);
+
             showMessage("Welcome to NexaCart!");
+
+            new Dashboardforuser().setVisible(true);
+            view.dispose();
 
         } else {
 
@@ -106,7 +116,6 @@ public class LoginController implements ActionListener {
 
     // SUCCESS MESSAGE
     private void showMessage(String message) {
-
         JOptionPane.showMessageDialog(view, message);
     }
 

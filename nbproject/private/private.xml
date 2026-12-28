@@ -3,32 +3,31 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/ContinueWithGoogleController.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/model/ForgotPasswordModel.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/ForgotPasswordEmailController.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/ForgotPasswordPhoneController.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/CreateNewPasswordController.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/LoginController.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/model/LoginModel.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/SignUpController.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/model/SignUpModel.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/VerifyEmailOTPController.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/VerifyPhoneOTPController.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/Dashboardforuser.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/Dashboardforadmin.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/UserProfileController.java</file>
             <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/dao/UserDAO.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/database/DataConnection.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/group9projects1/Group9_OnlineApplication.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/TestEmail.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/PasswordResetSession.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/model/User.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/model/VerifyEmailOTPModel.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/model/VerifyPhoneOTPModel.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/model/ContinueWithGoogleModel.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/model/EmailService.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/model/PasswordResetSession.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/LoginFram.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/SingnUpFram.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/ForgotpasswordwithemailFram.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/Forgetpasswordwithphonenumberfram.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/UserprofileFrame.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/Settingforuser.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/Createnewpasswordfram.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/Accountsettingforuserbutton_S.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/SecurityForUser_S.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/UserSettingsController.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/SecurityController.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/model/UserSession.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/model/ChangePasswordModel.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/HelpSupportforuser_s.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/Livechat_S.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/FeedbackFrame.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/model/LiveChatModel.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/LiveChatController.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/dao/FeedbackDAO.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/model/FeedbackModel.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/FeedbackController.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/DashboardforuserController.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/PaymentMethodsPopup.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/NotificationPopup.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/HelpSupportController.java</file>
         </group>
     </open-files>
 </project-private>

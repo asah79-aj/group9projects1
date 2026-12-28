@@ -33,6 +33,7 @@ public class VerifyEmailOTPController {
 
         setupOTPFields();
 
+        // DISPLAY REGISTERED EMAIL
         String email = model.getEmail();
 
         if (email != null) {
@@ -40,7 +41,11 @@ public class VerifyEmailOTPController {
         }
     }
 
+    // =====================================
     // OTP FIELD SETUP
+    // SIX DIGITS
+    // =====================================
+
     private void setupOTPFields() {
 
         JTextField[] fields = view.getOTPFields();
@@ -50,15 +55,20 @@ public class VerifyEmailOTPController {
             final int index = i;
             JTextField field = fields[i];
 
+            // ALLOW ONLY ONE DIGIT
             ((AbstractDocument) field.getDocument())
                     .setDocumentFilter(new DocumentFilter() {
 
                 @Override
-                public void insertString(FilterBypass fb, int offset,
-                        String text, AttributeSet attr)
+                public void insertString(
+                        FilterBypass fb,
+                        int offset,
+                        String text,
+                        AttributeSet attr)
                         throws BadLocationException {
 
-                    if (text != null && text.matches("[0-9]")
+                    if (text != null
+                            && text.matches("[0-9]")
                             && fb.getDocument().getLength() == 0) {
 
                         fb.insertString(offset, text, attr);
@@ -66,11 +76,16 @@ public class VerifyEmailOTPController {
                 }
 
                 @Override
-                public void replace(FilterBypass fb, int offset,
-                        int length, String text, AttributeSet attr)
+                public void replace(
+                        FilterBypass fb,
+                        int offset,
+                        int length,
+                        String text,
+                        AttributeSet attr)
                         throws BadLocationException {
 
                     if (text == null || text.isEmpty()) {
+
                         fb.replace(offset, length, text, attr);
                         return;
                     }
@@ -83,13 +98,17 @@ public class VerifyEmailOTPController {
                 }
             });
 
+            // SELECT DIGIT WHEN FIELD GETS FOCUS
             field.addFocusListener(new FocusAdapter() {
+
                 @Override
                 public void focusGained(FocusEvent e) {
+
                     field.selectAll();
                 }
             });
 
+            // AUTOMATIC FIELD NAVIGATION
             field.addKeyListener(new KeyAdapter() {
 
                 @Override
@@ -115,46 +134,69 @@ public class VerifyEmailOTPController {
             });
         }
 
+        // FIRST OTP FIELD FOCUS
         if (fields.length > 0) {
+
             fields[0].requestFocusInWindow();
         }
     }
 
+    // =====================================
     // VERIFY OTP
+    // =====================================
+
     public void verifyCode() {
 
         String enteredOTP = view.getEnteredOTP();
 
+        // CHECK SIX DIGITS
         if (enteredOTP == null
                 || !enteredOTP.matches("[0-9]{6}")) {
 
-            JOptionPane.showMessageDialog(view,
-                    "Please enter all 6 digits!");
+            JOptionPane.showMessageDialog(
+                    view,
+                    "Please enter all 6 digits!"
+            );
+
             return;
         }
 
+        // VERIFY THROUGH MODEL
         if (model.verifyOTP(enteredOTP)) {
 
-            JOptionPane.showMessageDialog(view,
-                    "Email OTP verified successfully!");
+            JOptionPane.showMessageDialog(
+                    view,
+                    "Email OTP verified successfully!"
+            );
 
             new Createnewpasswordfram().setVisible(true);
+
             view.dispose();
 
         } else {
 
-            JOptionPane.showMessageDialog(view,
-                    "Invalid or expired OTP. Please try again.");
+            JOptionPane.showMessageDialog(
+                    view,
+                    "Invalid or expired OTP. Please try again.",
+                    "OTP Verification Failed",
+                    JOptionPane.ERROR_MESSAGE
+            );
         }
     }
 
+    // =====================================
     // RESEND OTP
+    // =====================================
+
     public void resendCode() {
 
         if (model.getEmail() == null) {
 
-            JOptionPane.showMessageDialog(view,
-                    "Please enter your email again.");
+            JOptionPane.showMessageDialog(
+                    view,
+                    "Please enter your email again."
+            );
+
             return;
         }
 
@@ -164,31 +206,45 @@ public class VerifyEmailOTPController {
 
             view.clearOTPFields();
 
-            JOptionPane.showMessageDialog(view,
+            JOptionPane.showMessageDialog(
+                    view,
                     "A new verification code has been sent to your email."
-                    + "\nThe previous code is no longer valid.");
+                    + "\nThe previous code is no longer valid."
+            );
 
         } else {
 
-            JOptionPane.showMessageDialog(view,
+            JOptionPane.showMessageDialog(
+                    view,
                     "Unable to resend the code."
-                    + "\nPlease check your internet connection and try again.");
+                    + "\nPlease check your internet connection and try again.",
+                    "Resend Failed",
+                    JOptionPane.ERROR_MESSAGE
+            );
         }
     }
 
+    // =====================================
     // CHANGE EMAIL
+    // =====================================
+
     public void changeEmail() {
 
         new ForgotpasswordwithemailFram().setVisible(true);
+
         view.dispose();
     }
 
+    // =====================================
     // BACK TO LOGIN
+    // =====================================
+
     public void openLogin() {
 
         PasswordResetSession.clear();
 
         new LoginFram().setVisible(true);
+
         view.dispose();
     }
 }

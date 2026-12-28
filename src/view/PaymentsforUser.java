@@ -69,6 +69,8 @@ public class PaymentsforUser extends javax.swing.JFrame {
         totalTextField1 = new javax.swing.JTextField();
         priceofTotalTextField1 = new javax.swing.JTextField();
         paybuttonandcomfirmButton1 = new javax.swing.JButton();
+        jLabel1 = new javax.swing.JLabel();
+        jTextField1 = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -187,7 +189,7 @@ public class PaymentsforUser extends javax.swing.JFrame {
         ));
         jScrollPane1.setViewportView(tableoderselectTable1);
 
-        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 30, 300, 180));
+        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 30, 300, 140));
 
         OrdersummaryLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         OrdersummaryLabel1.setText("Order summary");
@@ -195,7 +197,7 @@ public class PaymentsforUser extends javax.swing.JFrame {
 
         SubtotalTextField1.setBackground(new java.awt.Color(181, 212, 243));
         SubtotalTextField1.setText("Subtotal");
-        jPanel1.add(SubtotalTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 240, -1, -1));
+        jPanel1.add(SubtotalTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 240, -1, 20));
 
         priceofSubtotalTextField2.setBackground(new java.awt.Color(197, 221, 245));
         jPanel1.add(priceofSubtotalTextField2, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 240, 80, -1));
@@ -223,7 +225,15 @@ public class PaymentsforUser extends javax.swing.JFrame {
         jPanel1.add(priceofTotalTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 350, 90, -1));
 
         paybuttonandcomfirmButton1.setBackground(new java.awt.Color(51, 153, 255));
+        paybuttonandcomfirmButton1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        paybuttonandcomfirmButton1.setText("Pay");
         jPanel1.add(paybuttonandcomfirmButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 400, 300, 30));
+
+        jLabel1.setText("Discount coupons");
+        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 210, -1, -1));
+
+        jTextField1.setText("Apply Promo code");
+        jPanel1.add(jTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 210, -1, -1));
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 140, 320, 520));
 
@@ -288,9 +298,11 @@ public class PaymentsforUser extends javax.swing.JFrame {
     private javax.swing.JPanel esewaPanel1;
     private javax.swing.JPanel headPanel4;
     private javax.swing.JButton jButton3;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTextField jTextField1;
     private javax.swing.JPanel khaltiPanel1;
     private javax.swing.JLabel khaltilogoLabel1;
     private javax.swing.JLabel logoLabel4;
