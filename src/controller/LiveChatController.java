@@ -21,6 +21,7 @@ public class LiveChatController {
         this.view = view;
         this.model = new LiveChatModel();
 
+        // Display automatic welcome message
         User user = UserSession.getCurrentUser();
 
         if (user != null) {
@@ -29,16 +30,18 @@ public class LiveChatController {
             view.displayWelcome("Customer");
         }
 
-        // SEND BUTTON
+        // Send button
         view.getSendButton().addActionListener(e -> sendMessage());
 
-        // PRESS ENTER TO SEND MESSAGE
+        // Press Enter to send
         view.getMessageInputField().addKeyListener(
             new KeyAdapter() {
                 @Override
                 public void keyPressed(KeyEvent e) {
+
                     if (e.getKeyCode() == KeyEvent.VK_ENTER
                             && !e.isShiftDown()) {
+
                         e.consume();
                         sendMessage();
                     }
@@ -46,7 +49,7 @@ public class LiveChatController {
             }
         );
 
-        // BACK BUTTON
+        // Back button
         view.getBackButton().addActionListener(e -> goBack());
     }
 
@@ -56,20 +59,24 @@ public class LiveChatController {
 
         if (message.isEmpty()) {
             JOptionPane.showMessageDialog(
-                    view,
-                    "Please enter your question."
+                view,
+                "Please enter your question."
             );
             return;
         }
 
+        // Generate automatic answer
         String answer = model.getAnswer(message);
 
-        view.displayAnswer(answer);
+        // Add question and answer to conversation history
+        view.appendConversation(message, answer);
 
+        // Clear input for the next question
         view.clearMessage();
     }
 
     private void goBack() {
+
         new Settingforuser().setVisible(true);
         view.dispose();
     }

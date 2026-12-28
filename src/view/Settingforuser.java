@@ -383,5 +383,7 @@ public javax.swing.JButton getPaymentMethodsButton() {
 public javax.swing.JButton getHelpButton() {
     return helpButton;
 }
-
+public javax.swing.JButton getPrivacyButton() {
+    return privacyButton;
+}
 }

@@ -3,7 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
-
+import model.User;
+import javax.swing.Icon;
 /**
  *
  * @author ASUS
@@ -15,9 +16,15 @@ public class ADMINPROFILE extends javax.swing.JFrame {
     /**
      * Creates new form ADMINPROFILE
      */
-    public ADMINPROFILE() {
-        initComponents();
-    }
+public ADMINPROFILE() {
+    initComponents();
+
+    setLocationRelativeTo(null);
+
+    // Close only Admin Profile, not the whole application.
+setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+    new controller.AdminProfileController(this);
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -50,7 +57,7 @@ public class ADMINPROFILE extends javax.swing.JFrame {
         userdetailspaanel = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         yournamelabel = new javax.swing.JLabel();
-        changephotobutton = new javax.swing.JButton();
+        removepic = new javax.swing.JButton();
         fullnamelabel = new javax.swing.JLabel();
         fullnametextfield = new javax.swing.JTextField();
         emailaddresslabel = new javax.swing.JLabel();
@@ -60,10 +67,10 @@ public class ADMINPROFILE extends javax.swing.JFrame {
         savechangesbutton = new javax.swing.JButton();
         cancelbutton = new javax.swing.JButton();
         photofuserLabel4 = new javax.swing.JLabel();
+        changephotobutton1 = new javax.swing.JButton();
         jLabel2 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(810, 730));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         sidepanel1.setBackground(new java.awt.Color(255, 255, 255));
@@ -191,12 +198,12 @@ public class ADMINPROFILE extends javax.swing.JFrame {
         yournamelabel.setText("Your Name");
         userdetailspaanel.add(yournamelabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 20, -1, -1));
 
-        changephotobutton.setFont(new java.awt.Font("Segoe UI Semibold", 0, 12)); // NOI18N
-        changephotobutton.setForeground(new java.awt.Color(11, 111, 214));
-        changephotobutton.setText("Change photo");
-        changephotobutton.setBorderPainted(false);
-        changephotobutton.setContentAreaFilled(false);
-        userdetailspaanel.add(changephotobutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 50, -1, -1));
+        removepic.setFont(new java.awt.Font("Segoe UI Semibold", 0, 12)); // NOI18N
+        removepic.setForeground(new java.awt.Color(11, 111, 214));
+        removepic.setText("Remove photo");
+        removepic.setBorderPainted(false);
+        removepic.setContentAreaFilled(false);
+        userdetailspaanel.add(removepic, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 70, -1, -1));
 
         fullnamelabel.setFont(new java.awt.Font("Segoe UI Semibold", 0, 14)); // NOI18N
         fullnamelabel.setForeground(new java.awt.Color(18, 48, 90));
@@ -250,6 +257,13 @@ public class ADMINPROFILE extends javax.swing.JFrame {
 
         photofuserLabel4.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         userdetailspaanel.add(photofuserLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 100, 80));
+
+        changephotobutton1.setFont(new java.awt.Font("Segoe UI Semibold", 0, 12)); // NOI18N
+        changephotobutton1.setForeground(new java.awt.Color(11, 111, 214));
+        changephotobutton1.setText("Change photo");
+        changephotobutton1.setBorderPainted(false);
+        changephotobutton1.setContentAreaFilled(false);
+        userdetailspaanel.add(changephotobutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 50, -1, -1));
 
         jPanelcenter.add(userdetailspaanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(23, 87, 590, 480));
 
@@ -331,7 +345,7 @@ public class ADMINPROFILE extends javax.swing.JFrame {
     private javax.swing.JButton ReturnandrefundsButton1;
     private javax.swing.JButton Settingsbutton1;
     private javax.swing.JButton cancelbutton;
-    private javax.swing.JButton changephotobutton;
+    private javax.swing.JButton changephotobutton1;
     private javax.swing.JLabel emailaddresslabel;
     private javax.swing.JTextField emailaddresstextfield;
     private javax.swing.JLabel fullnamelabel;
@@ -349,10 +363,77 @@ public class ADMINPROFILE extends javax.swing.JFrame {
     private javax.swing.JTextField phonenumbertextfield;
     private javax.swing.JLabel photofuserLabel4;
     private javax.swing.JButton productbutton1;
+    private javax.swing.JButton removepic;
     private javax.swing.JButton savechangesbutton;
     private javax.swing.JPanel sidepanel1;
     private javax.swing.JPanel userdetailspaanel;
     private javax.swing.JButton usersButton5;
     private javax.swing.JLabel yournamelabel;
     // End of variables declaration//GEN-END:variables
+// Display admin details
+public void displayUserDetails(User user) {
+    fullnametextfield.setText(user.getFullName());
+    emailaddresstextfield.setText(user.getEmail());
+    phonenumbertextfield.setText(user.getPhone());
+
+    yournamelabel.setText(user.getFullName());
+    jLabel2.setText("Hi, Chief " + user.getFullName());
+}
+
+// Get profile details
+public String getFullName() {
+    return fullnametextfield.getText().trim();
+}
+
+public String getEmail() {
+    return emailaddresstextfield.getText().trim();
+}
+
+public String getPhone() {
+    return phonenumbertextfield.getText().trim();
+}
+
+// Get buttons
+public javax.swing.JButton getChangePhotoButton() {
+    return changephotobutton1;
+}
+
+public javax.swing.JButton getRemovePhotoButton() {
+    return removepic;
+}
+
+public javax.swing.JButton getSaveChangesButton() {
+    return savechangesbutton;
+}
+
+public javax.swing.JButton getCancelButton() {
+    return cancelbutton;
+}
+
+// Profile photo methods
+public Icon getDefaultProfilePhoto() {
+    return photofuserLabel4.getIcon();
+}
+
+public void displayProfilePhoto(Icon photo) {
+    photofuserLabel4.setIcon(photo);
+}
+
+public int getProfilePhotoWidth() {
+    return photofuserLabel4.getWidth();
+}
+
+public int getProfilePhotoHeight() {
+    return photofuserLabel4.getHeight();
+}
+public void setAdminProfileDetails(
+        String name, String email, String phone) {
+
+    fullnametextfield.setText(name);
+    emailaddresstextfield.setText(email);
+    phonenumbertextfield.setText(phone);
+
+    yournamelabel.setText(name);
+    jLabel2.setText("Hi, Chief " + name);
+}
 }

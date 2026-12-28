@@ -28,6 +28,14 @@ public class FeedbackModel {
             errorMessage = "Please enter a valid name!";
             return false;
         }
+        if (!type.equals("Normal")
+        && !type.equals("Medium")
+        && !type.equals("hard")) {
+
+    errorMessage = "Please select a valid feedback type!";
+    return false;
+}
+        
 
         boolean saved = feedbackDAO.saveFeedback(
                 name.trim(),

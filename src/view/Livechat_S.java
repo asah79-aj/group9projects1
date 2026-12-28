@@ -15,14 +15,29 @@ public class Livechat_S extends javax.swing.JFrame {
     /**
      * Creates new form Livechat_S
      */
-   public Livechat_S() {
+ public Livechat_S() {
     initComponents();
+
     setLocationRelativeTo(null);
     setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
+    // WELCOME MESSAGE AREA - CUSTOMER CANNOT EDIT
+    WlcomeTextField5.setEditable(false);
+    WlcomeTextField5.setLineWrap(true);
+    WlcomeTextField5.setWrapStyleWord(true);
+
+    // AI REPLY AREA - CUSTOMER CANNOT EDIT
+    replybyAI.setEditable(false);
+    replybyAI.setLineWrap(true);
+    replybyAI.setWrapStyleWord(true);
+
+    // CUSTOMER INPUT AREA
+    forcustomerwritemessagr.setEditable(true);
+    forcustomerwritemessagr.setLineWrap(true);
+    forcustomerwritemessagr.setWrapStyleWord(true);
+
     new controller.LiveChatController(this);
 }
-
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -177,6 +192,7 @@ public class Livechat_S extends javax.swing.JFrame {
     private javax.swing.JLabel wlecomeLabel1;
     // End of variables declaration//GEN-END:variables
 
+
 public String getMessage() {
     return forcustomerwritemessagr.getText().trim();
 }
@@ -185,12 +201,32 @@ public void clearMessage() {
     forcustomerwritemessagr.setText("");
 }
 
-public void displayAnswer(String answer) {
-    replybyAI.setText(answer);
+public void displayWelcome(String name) {
+
+    wlecomeLabel1.setText("Welcome, " + name);
+
+    WlcomeTextField5.setText(
+            "Welcome to NexaCart!\n\n"
+            + "Hello " + name + ",\n"
+            + "How can we help you today?\n\n"
+            + "You can ask us about orders, delivery, "
+            + "payments, refunds, passwords and products."
+    );
 }
 
-public void displayWelcome(String name) {
-    wlecomeLabel1.setText("Welcome, " + name);
+public void appendConversation(String question, String answer) {
+
+    String currentChat = replybyAI.getText();
+
+    if (!currentChat.isEmpty()) {
+        replybyAI.append("\n\n");
+    }
+
+    replybyAI.append("You: " + question + "\n\n");
+    replybyAI.append("NexaCart Assistant: " + answer);
+
+    // AUTOMATICALLY SCROLL TO THE LATEST MESSAGE
+    replybyAI.setCaretPosition(replybyAI.getDocument().getLength());
 }
 
 public javax.swing.JButton getSendButton() {

@@ -20,6 +20,12 @@ public Dashboardforadmin() {
     initComponents();
     makeDashboardScrollable();
     setLocationRelativeTo(null);
+
+    setDefaultCloseOperation(
+            javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+    dashboardController =
+            new controller.AdminDashboardController(this);
 }
 
     /**
@@ -359,4 +365,63 @@ private void makeDashboardScrollable() {
     getContentPane().revalidate();
     getContentPane().repaint();
 }
+
+
+// ADMIN DASHBOARD BUTTON GETTERS
+
+public javax.swing.JButton getDashboardButton() {
+    return Dashboardbutton1;
+}
+
+public javax.swing.JButton getProductButton() {
+    return productbutton1;
+}
+
+public javax.swing.JButton getOrdersButton() {
+    return Ordersbutton1;
+}
+
+public javax.swing.JButton getCouponsButton() {
+    return Couponsbutton1;
+}
+
+public javax.swing.JButton getUsersButton() {
+    return usersButton5;
+}
+
+public javax.swing.JButton getPaymentsButton() {
+    return paymentsButton2;
+}
+
+public javax.swing.JButton getReportsButton() {
+    return ReportsButton3;
+}
+
+public javax.swing.JButton getReturnsRefundsButton() {
+    return ReturnandrefundsButton1;
+}
+
+public javax.swing.JButton getProfileButton() {
+    return Profilebutton1;
+}
+
+public javax.swing.JButton getSettingsButton() {
+    return Settingsbutton1;
+}
+
+public javax.swing.JButton getLogoutButton() {
+    return Logoutbutton1;
+}
+
+public javax.swing.JButton getAccountButton() {
+    return AccountButton1;
+}
+
+public javax.swing.JButton getNotificationButton() {
+    return jButton1;
+}
+public javax.swing.JLabel getTotalUsersLabel() {
+    return totalusers;
+}
+private controller.AdminDashboardController dashboardController;
 }

@@ -1,13 +1,12 @@
 
 package controller;
+
 import view.HelpSupportforuser_s;
 import view.Settingforuser;
 import view.SecurityForUser_S;
 import view.Livechat_S;
 import view.FeedbackFrame;
 import view.Accountsettingforuserbutton_S;
-
-import javax.swing.JOptionPane;
 
 public class UserSettingsController {
 
@@ -60,6 +59,13 @@ public class UserSettingsController {
         // HELP AND SUPPORT
         this.view.getHelpButton()
                 .addActionListener(e -> openHelpSupport());
+
+        // PRIVACY POPUP
+        this.view.getPrivacyButton()
+                .addActionListener(e ->
+                        PrivacyPopup.showPrivacy(
+                                this.view.getPrivacyButton()
+                        ));
     }
 
     // OPEN SECURITY
@@ -86,9 +92,9 @@ public class UserSettingsController {
         view.dispose();
     }
 
-    // HELP AND SUPPORT POPUP
-   private void openHelpSupport() {
-    new HelpSupportforuser_s().setVisible(true);
-    view.dispose();
-}
+    // HELP AND SUPPORT
+    private void openHelpSupport() {
+        new HelpSupportforuser_s().setVisible(true);
+        view.dispose();
+    }
 }

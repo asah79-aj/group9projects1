@@ -15,13 +15,17 @@ public class FeedbackFrame extends javax.swing.JFrame {
     /**
      * Creates new form FeedbackFrame
      */
+
+@SuppressWarnings("unchecked")
 public FeedbackFrame() {
     initComponents();
     setLocationRelativeTo(null);
     setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-
     new controller.FeedbackController(this);
 }
+
+   
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -37,12 +41,12 @@ public FeedbackFrame() {
         jLabel2 = new javax.swing.JLabel();
         YourName = new javax.swing.JTextField();
         jLabel3 = new javax.swing.JLabel();
-        FeedbackType = new javax.swing.JTextField();
         jLabel4 = new javax.swing.JLabel();
         SubmitFeedbackbutton = new javax.swing.JButton();
         Cancelbutton = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTextArea1 = new javax.swing.JTextArea();
+        FeedbackType = new javax.swing.JComboBox<>();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(810, 730));
@@ -63,7 +67,6 @@ public FeedbackFrame() {
 
         jLabel3.setText("Feedback Type");
         getContentPane().add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 160, -1, -1));
-        getContentPane().add(FeedbackType, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 180, 250, 30));
 
         jLabel4.setText("Write your opinion or suggestion");
         getContentPane().add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 220, -1, -1));
@@ -80,6 +83,9 @@ public FeedbackFrame() {
         jScrollPane1.setViewportView(jTextArea1);
 
         getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 250, 280, 190));
+
+        FeedbackType.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Normal", "medium", "hard" }));
+        getContentPane().add(FeedbackType, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 160, -1, 20));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -115,7 +121,7 @@ public FeedbackFrame() {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton Cancelbutton;
-    private javax.swing.JTextField FeedbackType;
+    private javax.swing.JComboBox<String> FeedbackType;
     private javax.swing.JLabel Feedback_Suggestion;
     private javax.swing.JButton SubmitFeedbackbutton;
     private javax.swing.JTextField YourName;
@@ -130,8 +136,13 @@ public String getCustomerName() {
     return YourName.getText().trim();
 }
 
+public void setCustomerName(String name) {
+    YourName.setText(name);
+    YourName.setEditable(false);
+}
+
 public String getFeedbackType() {
-    return FeedbackType.getText().trim();
+    return FeedbackType.getSelectedItem().toString();
 }
 
 public String getFeedbackText() {
@@ -145,7 +156,6 @@ public javax.swing.JButton getSubmitButton() {
 public javax.swing.JButton getCancelButton() {
     return Cancelbutton;
 }
-
 
 
 }

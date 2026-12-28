@@ -14,11 +14,13 @@ public class SettingsAdmin extends javax.swing.JFrame {
 
     /**
      * Creates new form SettingsAdmin
-     */
-    public SettingsAdmin() {
-        initComponents();
-    }
 
+public SettingsAdmin() {
+    initComponents();
+    setLocationRelativeTo(null);
+    setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+    new controller.SettingsAdminController(this);
+}
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -54,12 +56,9 @@ public class SettingsAdmin extends javax.swing.JFrame {
         AddressButton = new javax.swing.JButton();
         paymentmethondsButton = new javax.swing.JButton();
         privacyButton = new javax.swing.JButton();
-        helpButton = new javax.swing.JButton();
-        livechatButton = new javax.swing.JButton();
         Accountsettingsbutton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(810, 730));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         headPanel4.setBackground(new java.awt.Color(255, 255, 255));
@@ -212,18 +211,6 @@ public class SettingsAdmin extends javax.swing.JFrame {
         privacyButton.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         settingsmainPanel.add(privacyButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 280, 600, 30));
 
-        helpButton.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        helpButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/help_support_icon_30x30.png"))); // NOI18N
-        helpButton.setText("Help & Support");
-        helpButton.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        settingsmainPanel.add(helpButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 320, 600, 30));
-
-        livechatButton.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        livechatButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/live_chat_icon_30x30.png"))); // NOI18N
-        livechatButton.setText("Live Chat");
-        livechatButton.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        settingsmainPanel.add(livechatButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 360, 600, 30));
-
         Accountsettingsbutton.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         Accountsettingsbutton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of setting.jpeg"))); // NOI18N
         Accountsettingsbutton.setText("Account Settings");
@@ -295,11 +282,9 @@ public class SettingsAdmin extends javax.swing.JFrame {
     private javax.swing.JButton SecurityButton;
     private javax.swing.JButton Settingsbutton1;
     private javax.swing.JPanel headPanel4;
-    private javax.swing.JButton helpButton;
     private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel7;
-    private javax.swing.JButton livechatButton;
     private javax.swing.JLabel logoLabel4;
     private javax.swing.JLabel mainsettingsLabel;
     private javax.swing.JButton paymentmethondsButton;
@@ -311,4 +296,36 @@ public class SettingsAdmin extends javax.swing.JFrame {
     private javax.swing.JPanel sidepanel1;
     private javax.swing.JButton usersButton5;
     // End of variables declaration//GEN-END:variables
+public javax.swing.JButton getAccountSettingsButton() {
+    return Accountsettingsbutton;
+}
+
+public javax.swing.JButton getSecurityButton() {
+    return SecurityButton;
+}
+
+public javax.swing.JButton getNotificationsButton() {
+    return NotificationsButton;
+}
+
+public javax.swing.JButton getAddressButton() {
+    return AddressButton;
+}
+
+public javax.swing.JButton getPaymentMethodsButton() {
+    return paymentmethondsButton;
+}
+
+public javax.swing.JButton getPrivacyButton() {
+    return privacyButton;
+}
+
+public javax.swing.JButton getDashboardButton() {
+    return Dashboardbutton1;
+}
+
+public javax.swing.JButton getProfileButton() {
+    return Profilebutton1;
+}
+
 }

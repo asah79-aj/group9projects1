@@ -4,6 +4,8 @@ package controller;
 import model.LoginModel;
 import model.User;
 import model.UserSession;
+import model.AdminSession;
+import dao.AdminProfileDAO;
 
 import view.LoginFram;
 import view.SingnUpFram;
@@ -28,14 +30,12 @@ public class LoginController implements ActionListener {
         this.view = view;
         this.loginModel = new LoginModel();
 
-        // REMEMBER ME
         view.getRememberMeButton().addActionListener(e -> {
             rememberMe = !rememberMe;
             view.setRememberMeDisplay(rememberMe);
         });
     }
 
-    // LOGIN BUTTON
     @Override
     public void actionPerformed(ActionEvent e) {
 
@@ -59,6 +59,17 @@ public class LoginController implements ActionListener {
 
             if (loginModel.isAdmin(email, password)) {
 
+                // Try to load admin database profile.
+                AdminProfileDAO.AdminProfile admin =
+                        loginModel.getAdminProfile(email);
+
+                // Store profile if available.
+                if (admin != null) {
+                    AdminSession.setCurrentAdmin(admin);
+                } else {
+                    AdminSession.clearSession();
+                }
+
                 UserSession.clearSession();
 
                 showMessage("Hello Chief, Welcome to NexaCart!");
@@ -67,7 +78,6 @@ public class LoginController implements ActionListener {
                 view.dispose();
 
             } else {
-
                 showError("Invalid email or password!");
             }
 
@@ -79,8 +89,8 @@ public class LoginController implements ActionListener {
 
         if (user != null) {
 
-            // STORE LOGGED-IN USER
             UserSession.setCurrentUser(user);
+            AdminSession.clearSession();
 
             showMessage("Welcome to NexaCart!");
 
@@ -88,40 +98,30 @@ public class LoginController implements ActionListener {
             view.dispose();
 
         } else {
-
             showError("Invalid email or password!");
         }
     }
 
-    // GOOGLE NAVIGATION
     public void openGoogleLogin() {
-
         new ContinuewithGooglefram().setVisible(true);
         view.dispose();
     }
 
-    // FORGOT PASSWORD NAVIGATION
     public void openForgotPassword() {
-
         new ForgotpasswordwithemailFram().setVisible(true);
         view.dispose();
     }
 
-    // SIGNUP NAVIGATION
     public void openSignup() {
-
         new SingnUpFram().setVisible(true);
         view.dispose();
     }
 
-    // SUCCESS MESSAGE
     private void showMessage(String message) {
         JOptionPane.showMessageDialog(view, message);
     }
 
-    // ERROR MESSAGE
     private void showError(String message) {
-
         JOptionPane.showMessageDialog(
                 view,
                 message,
