@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
-
+import javax.swing.Icon;
 /**
  *
  * @author ASUS
@@ -15,9 +15,19 @@ public class Accountsettingforuserbutton_S extends javax.swing.JFrame {
     /**
      * Creates new form Accountsettingforuserbutton
      */
-    public Accountsettingforuserbutton_S() {
-        initComponents();
-    }
+  public Accountsettingforuserbutton_S() {
+    initComponents();
+
+    setDefaultCloseOperation(
+            javax.swing.WindowConstants.DISPOSE_ON_CLOSE
+    );
+
+    setLocationRelativeTo(null);
+
+    ChangenameautoTextField.setEditable(false);
+
+    new controller.AccountSettingsController(this);
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -202,4 +212,79 @@ public class Accountsettingforuserbutton_S extends javax.swing.JFrame {
     private javax.swing.JButton savechangesbutton;
     private javax.swing.JPanel userdetailspaanel;
     // End of variables declaration//GEN-END:variables
+// GET BUTTONS
+public javax.swing.JButton getChangePhotoButton() {
+    return changephotobutton;
+}
+
+public javax.swing.JButton getSaveChangesButton() {
+    return savechangesbutton;
+}
+
+public javax.swing.JButton getCancelButton() {
+    return cancelbutton;
+}
+
+public javax.swing.JButton getBackButton() {
+    return BackButton;
+}
+
+// GET CUSTOMER DETAILS
+public String getFullName() {
+    return fullnametextfield.getText().trim();
+}
+
+public String getEmail() {
+    return emailaddresstextfield.getText().trim();
+}
+
+public String getPhone() {
+    return phonenumbertextfield.getText().trim();
+}
+
+public String getDeliveryAddress() {
+    return jTextField1.getText().trim();
+}
+
+// DISPLAY CUSTOMER DETAILS
+public void setFullName(String name) {
+    fullnametextfield.setText(name == null ? "" : name);
+}
+
+public void setEmail(String email) {
+    emailaddresstextfield.setText(email == null ? "" : email);
+}
+
+public void setPhone(String phone) {
+    phonenumbertextfield.setText(phone == null ? "" : phone);
+}
+
+public void setDeliveryAddress(String address) {
+    jTextField1.setText(address == null ? "" : address);
+}
+
+public void setCustomerName(String name) {
+    ChangenameautoTextField.setText(name == null ? "" : name);
+}
+
+// PROFILE PHOTO
+public int getPhotoWidth() {
+    return Math.max(1, UserPHOTOLabel.getWidth());
+}
+
+public int getPhotoHeight() {
+    return Math.max(1, UserPHOTOLabel.getHeight());
+}
+
+public void displayProfilePhoto(Icon icon) {
+    UserPHOTOLabel.setText("");
+    UserPHOTOLabel.setIcon(icon);
+}
+
+public void showNoProfilePhoto() {
+    UserPHOTOLabel.setIcon(null);
+    UserPHOTOLabel.setText("No Photo");
+}
+
+
 }

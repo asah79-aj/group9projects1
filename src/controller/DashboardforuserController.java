@@ -3,6 +3,8 @@ package controller;
 
 import view.Dashboardforuser;
 import view.UserprofileFrame;
+import view.Settingforuser;
+
 import javax.swing.JPopupMenu;
 import javax.swing.JMenuItem;
 
@@ -21,12 +23,21 @@ public class DashboardforuserController {
         // NOTIFICATION BUTTON
         this.view.getNotificationButton()
                 .addActionListener(e -> showNotifications());
+
+        // SETTINGS BUTTON
+        this.view.getSettingsButton()
+                .addActionListener(e -> openSettings());
     }
 
     // OPEN PROFILE PAGE
     public void openProfile() {
-
         new UserprofileFrame().setVisible(true);
+        view.dispose();
+    }
+
+    // OPEN SETTINGS PAGE
+    private void openSettings() {
+        new Settingforuser().setVisible(true);
         view.dispose();
     }
 

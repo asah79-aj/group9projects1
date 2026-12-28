@@ -377,7 +377,9 @@ public javax.swing.JButton getNotificationButton() {
     private javax.swing.JPanel sidepanel1;
     // End of variables declaration//GEN-END:variables
 
-
+public javax.swing.JButton getSettingsButton() {
+    return Settingsbutton1;
+}
 
 
 

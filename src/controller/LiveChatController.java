@@ -8,6 +8,8 @@ import view.Livechat_S;
 import view.Settingforuser;
 
 import javax.swing.JOptionPane;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 
 public class LiveChatController {
 
@@ -27,10 +29,24 @@ public class LiveChatController {
             view.displayWelcome("Customer");
         }
 
+        // SEND BUTTON
         view.getSendButton().addActionListener(e -> sendMessage());
 
-        view.getMessageInputField().addActionListener(e -> sendMessage());
+        // PRESS ENTER TO SEND MESSAGE
+        view.getMessageInputField().addKeyListener(
+            new KeyAdapter() {
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if (e.getKeyCode() == KeyEvent.VK_ENTER
+                            && !e.isShiftDown()) {
+                        e.consume();
+                        sendMessage();
+                    }
+                }
+            }
+        );
 
+        // BACK BUTTON
         view.getBackButton().addActionListener(e -> goBack());
     }
 

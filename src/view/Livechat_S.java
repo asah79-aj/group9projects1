@@ -40,10 +40,13 @@ public class Livechat_S extends javax.swing.JFrame {
         jButton3 = new javax.swing.JButton();
         chatwithaiPanel1 = new javax.swing.JPanel();
         wlecomeLabel1 = new javax.swing.JLabel();
-        messageInputField = new javax.swing.JTextField();
-        answerbyAiquestion1TextField = new javax.swing.JTextField();
-        WlcomeTextField5 = new javax.swing.JTextField();
         sendMessageButton = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        WlcomeTextField5 = new javax.swing.JTextArea();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        forcustomerwritemessagr = new javax.swing.JTextArea();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        replybyAI = new javax.swing.JTextArea();
         backButton1 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -85,18 +88,27 @@ public class Livechat_S extends javax.swing.JFrame {
         wlecomeLabel1.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
         chatwithaiPanel1.add(wlecomeLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 470, 40));
 
-        messageInputField.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        chatwithaiPanel1.add(messageInputField, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 120, 160, 40));
-
-        answerbyAiquestion1TextField.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        chatwithaiPanel1.add(answerbyAiquestion1TextField, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 180, 120, 30));
-
-        WlcomeTextField5.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        chatwithaiPanel1.add(WlcomeTextField5, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 50, 120, 30));
-
         sendMessageButton.setBackground(new java.awt.Color(102, 204, 255));
         sendMessageButton.setText("Send");
-        chatwithaiPanel1.add(sendMessageButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 170, -1, -1));
+        chatwithaiPanel1.add(sendMessageButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 250, -1, -1));
+
+        WlcomeTextField5.setColumns(20);
+        WlcomeTextField5.setRows(5);
+        jScrollPane1.setViewportView(WlcomeTextField5);
+
+        chatwithaiPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 50, -1, -1));
+
+        forcustomerwritemessagr.setColumns(20);
+        forcustomerwritemessagr.setRows(5);
+        jScrollPane2.setViewportView(forcustomerwritemessagr);
+
+        chatwithaiPanel1.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 150, -1, -1));
+
+        replybyAI.setColumns(20);
+        replybyAI.setRows(5);
+        jScrollPane3.setViewportView(replybyAI);
+
+        chatwithaiPanel1.add(jScrollPane3, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 270, -1, -1));
 
         getContentPane().add(chatwithaiPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 60, 470, 640));
 
@@ -148,29 +160,33 @@ public class Livechat_S extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton AccountButton1;
-    private javax.swing.JTextField WlcomeTextField5;
-    private javax.swing.JTextField answerbyAiquestion1TextField;
+    private javax.swing.JTextArea WlcomeTextField5;
     private javax.swing.JButton backButton1;
     private javax.swing.JPanel chatwithaiPanel1;
+    private javax.swing.JTextArea forcustomerwritemessagr;
     private javax.swing.JPanel headPanel4;
     private javax.swing.JButton jButton3;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JLabel logoLabel4;
-    private javax.swing.JTextField messageInputField;
     private javax.swing.JButton notificationButton1;
+    private javax.swing.JTextArea replybyAI;
     private javax.swing.JButton sendMessageButton;
     private javax.swing.JLabel wlecomeLabel1;
     // End of variables declaration//GEN-END:variables
+
 public String getMessage() {
-    return messageInputField.getText().trim();
+    return forcustomerwritemessagr.getText().trim();
 }
 
 public void clearMessage() {
-    messageInputField.setText("");
+    forcustomerwritemessagr.setText("");
 }
 
 public void displayAnswer(String answer) {
-    answerbyAiquestion1TextField.setText(answer);
+    replybyAI.setText(answer);
 }
 
 public void displayWelcome(String name) {
@@ -185,8 +201,8 @@ public javax.swing.JButton getBackButton() {
     return backButton1;
 }
 
-public javax.swing.JTextField getMessageInputField() {
-    return messageInputField;
+public javax.swing.JTextArea getMessageInputField() {
+    return forcustomerwritemessagr;
 }
 
 

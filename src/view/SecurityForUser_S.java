@@ -15,8 +15,9 @@ public class SecurityForUser_S extends javax.swing.JFrame {
     /**
      * Creates new form SecurityForUser_S
      */
-  public SecurityForUser_S() {
+ public SecurityForUser_S() {
     initComponents();
+    setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
     setLocationRelativeTo(null);
     new controller.SecurityController(this);
 }

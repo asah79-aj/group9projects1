@@ -29,20 +29,34 @@ public class UserProfileController {
             Preferences.userNodeForPackage(UserProfileController.class)
                     .node("profile_photos");
 
+    // CONSTRUCTOR
     public UserProfileController(UserprofileFrame view) {
 
         this.view = view;
         this.profileModel = new UserProfileModel();
         this.userDAO = new UserDAO();
 
+        // LOAD USER PROFILE
         loadUserProfile();
 
+        // CHANGE PROFILE PHOTO
         view.getChangePhotoButton().addActionListener(
                 e -> chooseProfilePhoto()
         );
 
+        // REMOVE PROFILE PHOTO
         view.getRemovePhotoButton().addActionListener(
                 e -> removeProfilePhoto()
+        );
+
+        // SAVE PROFILE DETAILS
+        view.getSaveChangesButton().addActionListener(
+                e -> saveProfile()
+        );
+
+        // CANCEL CHANGES
+        view.getCancelButton().addActionListener(
+                e -> cancelChanges()
         );
     }
 
@@ -52,12 +66,14 @@ public class UserProfileController {
         User user = profileModel.loadProfile();
 
         if (user == null) {
+
             JOptionPane.showMessageDialog(
                     view,
                     profileModel.getErrorMessage(),
                     "Profile Error",
                     JOptionPane.ERROR_MESSAGE
             );
+
             return;
         }
 
@@ -66,7 +82,8 @@ public class UserProfileController {
         view.displayUserDetails(user);
 
         // LOAD PHOTO FROM MYSQL
-        byte[] photoData = userDAO.getProfilePicture(currentUserId);
+        byte[] photoData =
+                userDAO.getProfilePicture(currentUserId);
 
         if (photoData != null && photoData.length > 0) {
 
@@ -74,26 +91,74 @@ public class UserProfileController {
 
         } else {
 
-            // RESTORE DEFAULT PHOTO
             preferences.remove("user_" + currentUserId);
+
             restoreDefaultPhoto();
         }
+    }
+
+    // SAVE PROFILE DETAILS
+    private void saveProfile() {
+
+        boolean updated = profileModel.updateProfile(
+                view.getFullName(),
+                view.getEmail(),
+                view.getPhone(),
+                view.getDeliveryAddress()
+        );
+
+        if (updated) {
+
+            JOptionPane.showMessageDialog(
+                    view,
+                    "Profile and delivery address updated successfully!",
+                    "Success",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+
+            // RELOAD UPDATED DATA
+            loadUserProfile();
+
+        } else {
+
+            JOptionPane.showMessageDialog(
+                    view,
+                    profileModel.getErrorMessage(),
+                    "Update Failed",
+                    JOptionPane.WARNING_MESSAGE
+            );
+        }
+    }
+
+    // CANCEL CHANGES
+    private void cancelChanges() {
+
+        loadUserProfile();
+
+        JOptionPane.showMessageDialog(
+                view,
+                "Changes cancelled."
+        );
     }
 
     // SELECT PROFILE PHOTO
     private void chooseProfilePhoto() {
 
         if (currentUserId <= 0) {
+
             JOptionPane.showMessageDialog(
                     view,
                     "Please log in first!"
             );
+
             return;
         }
 
         JFileChooser chooser = new JFileChooser();
 
-        chooser.setDialogTitle("Choose Your Profile Picture");
+        chooser.setDialogTitle(
+                "Choose Your Profile Picture"
+        );
 
         FileNameExtensionFilter filter =
                 new FileNameExtensionFilter(
@@ -110,30 +175,38 @@ public class UserProfileController {
             File selectedFile = chooser.getSelectedFile();
 
             try {
-                BufferedImage image = ImageIO.read(selectedFile);
+
+                BufferedImage image =
+                        ImageIO.read(selectedFile);
 
                 if (image == null) {
+
                     JOptionPane.showMessageDialog(
                             view,
                             "Please select a valid image!",
                             "Invalid Image",
                             JOptionPane.ERROR_MESSAGE
                     );
+
                     return;
                 }
 
                 byte[] imageData = toBytes(image);
 
                 // SAVE PHOTO IN MYSQL
-                boolean saved = userDAO.saveProfilePicture(
-                        currentUserId, imageData
-                );
+                boolean saved =
+                        userDAO.saveProfilePicture(
+                                currentUserId,
+                                imageData
+                        );
 
                 if (saved) {
 
                     displayPhoto(imageData);
 
-                    preferences.remove("user_" + currentUserId);
+                    preferences.remove(
+                            "user_" + currentUserId
+                    );
 
                     JOptionPane.showMessageDialog(
                             view,
@@ -166,10 +239,12 @@ public class UserProfileController {
     private void removeProfilePhoto() {
 
         if (currentUserId <= 0) {
+
             JOptionPane.showMessageDialog(
                     view,
                     "Please log in first!"
             );
+
             return;
         }
 
@@ -190,8 +265,11 @@ public class UserProfileController {
 
         if (removed) {
 
-            preferences.remove("user_" + currentUserId);
+            preferences.remove(
+                    "user_" + currentUserId
+            );
 
+            // SHOW DEFAULT AVATAR
             restoreDefaultPhoto();
 
             JOptionPane.showMessageDialog(
@@ -219,19 +297,22 @@ public class UserProfileController {
     }
 
     // CONVERT IMAGE TO BYTE ARRAY
-    private byte[] toBytes(BufferedImage image) throws IOException {
+    private byte[] toBytes(BufferedImage image)
+            throws IOException {
 
-        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        ByteArrayOutputStream output =
+                new ByteArrayOutputStream();
 
         ImageIO.write(image, "png", output);
 
         return output.toByteArray();
     }
 
-    // DISPLAY IMAGE
+    // DISPLAY PROFILE PHOTO
     private void displayPhoto(byte[] imageData) {
 
         try {
+
             BufferedImage image = ImageIO.read(
                     new ByteArrayInputStream(imageData)
             );
@@ -243,8 +324,13 @@ public class UserProfileController {
             int width = view.getProfilePhotoWidth();
             int height = view.getProfilePhotoHeight();
 
-            if (width <= 0) width = 120;
-            if (height <= 0) height = 120;
+            if (width <= 0) {
+                width = 120;
+            }
+
+            if (height <= 0) {
+                height = 120;
+            }
 
             Image resizedImage = image.getScaledInstance(
                     width,
@@ -252,10 +338,15 @@ public class UserProfileController {
                     Image.SCALE_SMOOTH
             );
 
-            view.displayProfilePhoto(new ImageIcon(resizedImage));
+            view.displayProfilePhoto(
+                    new ImageIcon(resizedImage)
+            );
 
         } catch (IOException e) {
-            System.out.println("Display Photo Error: " + e.getMessage());
+
+            System.out.println(
+                    "Display Photo Error: " + e.getMessage()
+            );
         }
     }
 }

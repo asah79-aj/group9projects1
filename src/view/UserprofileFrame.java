@@ -470,5 +470,31 @@ public javax.swing.JButton getRemovePhotoButton() {
 public javax.swing.Icon getDefaultProfilePhoto() {
     return originalAvatar;
 }
+// GET PROFILE TEXT FIELD VALUES
+public String getFullName() {
+    return fullnametextfield.getText().trim();
+}
+
+public String getEmail() {
+    return emailaddresstextfield.getText().trim();
+}
+
+public String getPhone() {
+    return phonenumbertextfield.getText().trim();
+}
+
+public String getDeliveryAddress() {
+    return jTextField1.getText().trim();
+}
+
+// GET SAVE BUTTON
+public javax.swing.JButton getSaveChangesButton() {
+    return savechangesbutton;
+}
+
+// GET CANCEL BUTTON
+public javax.swing.JButton getCancelButton() {
+    return cancelbutton;
+}
 
 }
