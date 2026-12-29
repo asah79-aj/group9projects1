@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-
+package view;
 /**
  *
  * @author ASUS
@@ -10,13 +10,24 @@
 public class AddproductsAdmin extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(AddproductsAdmin.class.getName());
+private String selectedImagePath = "";
 
+private javax.swing.JLabel imagePreview;
     /**
      * Creates new form AddproductsAdmin
      */
-    public AddproductsAdmin() {
-        initComponents();
-    }
+ public AddproductsAdmin() {
+    initComponents();
+
+    setLocationRelativeTo(null);
+
+    setDefaultCloseOperation(
+        javax.swing.WindowConstants.DISPOSE_ON_CLOSE
+    );
+
+    new controller.AddProductController(this);
+}
+ 
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -29,18 +40,22 @@ public class AddproductsAdmin extends javax.swing.JFrame {
 
         jLabel1 = new javax.swing.JLabel();
         productshowafteraddPanel1 = new javax.swing.JPanel();
-        jPanel1 = new javax.swing.JPanel();
+        productshoes = new javax.swing.JPanel();
+        Productimage = new javax.swing.JPanel();
+        productprice = new javax.swing.JTextField();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        productname = new javax.swing.JTextArea();
         product_name = new javax.swing.JTextField();
         Productsdescribe = new javax.swing.JTextField();
-        Productscateogries = new javax.swing.JTextField();
         productsprice = new javax.swing.JTextField();
-        Productimage = new javax.swing.JTextField();
         Stock = new javax.swing.JTextField();
         CancelButton2 = new javax.swing.JButton();
-        savedButton1 = new javax.swing.JButton();
+        choosePhotoButton = new javax.swing.JButton();
+        savedButton2 = new javax.swing.JButton();
+        jComboBox1 = new javax.swing.JComboBox<>();
+        jLabel2 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(810, 730));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
@@ -50,9 +65,18 @@ public class AddproductsAdmin extends javax.swing.JFrame {
         productshowafteraddPanel1.setBackground(new java.awt.Color(255, 255, 255));
         productshowafteraddPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel1.setBackground(new java.awt.Color(176, 198, 220));
-        jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-        productshowafteraddPanel1.add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 30, 150, 150));
+        productshoes.setBackground(new java.awt.Color(176, 198, 220));
+        productshoes.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        productshoes.add(Productimage, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 110, 100));
+        productshoes.add(productprice, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 170, -1, -1));
+
+        productname.setColumns(20);
+        productname.setRows(5);
+        jScrollPane1.setViewportView(productname);
+
+        productshoes.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 120, 120, 40));
+
+        productshowafteraddPanel1.add(productshoes, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 30, 170, 200));
 
         getContentPane().add(productshowafteraddPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 70, 570, 590));
 
@@ -62,14 +86,8 @@ public class AddproductsAdmin extends javax.swing.JFrame {
         Productsdescribe.setText("Product descibs");
         getContentPane().add(Productsdescribe, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 160, -1, -1));
 
-        Productscateogries.setText("Products cateogries");
-        getContentPane().add(Productscateogries, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 190, -1, 20));
-
         productsprice.setText("products price");
         getContentPane().add(productsprice, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 220, -1, -1));
-
-        Productimage.setText("Product image");
-        getContentPane().add(Productimage, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 250, -1, -1));
 
         Stock.setText("Stock");
         getContentPane().add(Stock, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 290, -1, -1));
@@ -78,12 +96,27 @@ public class AddproductsAdmin extends javax.swing.JFrame {
         CancelButton2.setText("Back");
         getContentPane().add(CancelButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 430, 200, 35));
 
-        savedButton1.setBackground(new java.awt.Color(51, 102, 255));
-        savedButton1.setText("Saved");
-        getContentPane().add(savedButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 320, -1, -1));
+        choosePhotoButton.setBackground(new java.awt.Color(51, 102, 255));
+        choosePhotoButton.setText("choosePhotoButton");
+        getContentPane().add(choosePhotoButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 250, -1, -1));
+
+        savedButton2.setBackground(new java.awt.Color(51, 102, 255));
+        savedButton2.setText("Saved");
+        getContentPane().add(savedButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 330, -1, -1));
+
+        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Electronic", "Fashion", "Books", "Sports", "Groceries", "Home" }));
+        jComboBox1.addActionListener(this::jComboBox1ActionPerformed);
+        getContentPane().add(jComboBox1, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 190, -1, -1));
+
+        jLabel2.setText("Products cateogries");
+        getContentPane().add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 190, -1, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jComboBox1ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -112,15 +145,64 @@ public class AddproductsAdmin extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton CancelButton2;
-    private javax.swing.JTextField Productimage;
-    private javax.swing.JTextField Productscateogries;
+    private javax.swing.JPanel Productimage;
     private javax.swing.JTextField Productsdescribe;
     private javax.swing.JTextField Stock;
+    private javax.swing.JButton choosePhotoButton;
+    private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JPanel jPanel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTextField product_name;
+    private javax.swing.JTextArea productname;
+    private javax.swing.JTextField productprice;
+    private javax.swing.JPanel productshoes;
     private javax.swing.JPanel productshowafteraddPanel1;
     private javax.swing.JTextField productsprice;
-    private javax.swing.JButton savedButton1;
+    private javax.swing.JButton savedButton2;
     // End of variables declaration//GEN-END:variables
+
+public javax.swing.JButton getSaveButton() {
+    return savedButton2;
+}
+
+public javax.swing.JButton getBackButton() {
+    return CancelButton2;
+}
+
+public javax.swing.JTextField getProductName() {
+    return product_name;
+}
+
+public javax.swing.JTextField getDescription() {
+    return Productsdescribe;
+}
+
+
+
+public javax.swing.JTextField getPrice() {
+    return productsprice;
+}
+
+
+public javax.swing.JTextField getStock() {
+    return Stock;
+}
+public javax.swing.JButton getChoosePhotoButton() {
+    return choosePhotoButton;
+}
+public javax.swing.JComboBox<String> getCategoryComboBox() {
+    return jComboBox1;
+}
+public String getImagePath() {
+    return selectedImagePath;
+}
+
+public void setImagePath(String path) {
+    selectedImagePath = path;
+}
+
+public javax.swing.JPanel getImagePanel() {
+    return productshowafteraddPanel1;
+}
 }

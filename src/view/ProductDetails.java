@@ -45,7 +45,6 @@ public class ProductDetails extends javax.swing.JFrame {
         productinformation = new javax.swing.JPanel();
         Productbutton = new javax.swing.JButton();
         productnamefiled = new javax.swing.JLabel();
-        whichtypeproductdescribe = new javax.swing.JLabel();
         stockORnotstock = new javax.swing.JButton();
         Colour = new javax.swing.JLabel();
         black = new javax.swing.JButton();
@@ -60,6 +59,8 @@ public class ProductDetails extends javax.swing.JFrame {
         btnBuyNow = new javax.swing.JButton();
         autogentrestarsTextField1 = new javax.swing.JTextField();
         priceanddiccountallTextField1 = new javax.swing.JTextField();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        productdescribe = new javax.swing.JTextArea();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -117,14 +118,9 @@ public class ProductDetails extends javax.swing.JFrame {
         productnamefiled.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         productinformation.add(productnamefiled, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 90, 340, 35));
 
-        whichtypeproductdescribe.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        whichtypeproductdescribe.setForeground(new java.awt.Color(74, 98, 131));
-        whichtypeproductdescribe.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-        productinformation.add(whichtypeproductdescribe, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 140, 100, 20));
-
         stockORnotstock.setForeground(new java.awt.Color(11, 111, 214));
         stockORnotstock.addActionListener(this::stockORnotstockActionPerformed);
-        productinformation.add(stockORnotstock, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 220, 130, 20));
+        productinformation.add(stockORnotstock, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 230, 130, 20));
 
         Colour.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         Colour.setForeground(new java.awt.Color(18, 48, 90));
@@ -185,7 +181,13 @@ public class ProductDetails extends javax.swing.JFrame {
         btnBuyNow.addActionListener(this::btnBuyNowActionPerformed);
         productinformation.add(btnBuyNow, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 470, 90, 40));
         productinformation.add(autogentrestarsTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 50, 120, 30));
-        productinformation.add(priceanddiccountallTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 170, 200, 40));
+        productinformation.add(priceanddiccountallTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 180, 200, 40));
+
+        productdescribe.setColumns(20);
+        productdescribe.setRows(5);
+        jScrollPane1.setViewportView(productdescribe);
+
+        productinformation.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 130, 310, 40));
 
         getContentPane().add(productinformation, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 60, 420, 640));
 
@@ -269,6 +271,7 @@ public class ProductDetails extends javax.swing.JFrame {
     private javax.swing.JButton btnWishlist;
     private javax.swing.JLabel imageofproductLabel1;
     private javax.swing.JLayeredPane jLayeredPane1;
+    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JSpinner jSpinner1;
     private javax.swing.JPanel lblProductImage;
     private javax.swing.JLabel logo;
@@ -276,10 +279,10 @@ public class ProductDetails extends javax.swing.JFrame {
     private javax.swing.JLabel number;
     private javax.swing.JButton plus;
     private javax.swing.JTextField priceanddiccountallTextField1;
+    private javax.swing.JTextArea productdescribe;
     private javax.swing.JPanel productinformation;
     private javax.swing.JLabel productnamefiled;
     private javax.swing.JButton stockORnotstock;
     private javax.swing.JPanel topsearchpanel;
-    private javax.swing.JLabel whichtypeproductdescribe;
     // End of variables declaration//GEN-END:variables
 }

@@ -26,7 +26,7 @@ public class productsforADMIN extends javax.swing.JFrame {
     setDefaultCloseOperation(
         javax.swing.WindowConstants.DISPOSE_ON_CLOSE
     );
-
+new controller.ProductPageController(this);
     new controller.AdminNavigationController(
         this,
         Dashboardbutton1,
@@ -349,5 +349,14 @@ private void makeProductsScrollable() {
     getContentPane().revalidate();
     getContentPane().repaint();
 }
+public javax.swing.JButton getAddProductButton() {
+    return jButton2;
+}
+
+public javax.swing.JTable getProductTable() {
+    return productTable1;
+}
+
+
 
 }

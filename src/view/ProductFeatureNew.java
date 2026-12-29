@@ -20,10 +20,15 @@ public class ProductFeatureNew extends javax.swing.JFrame {
 public ProductFeatureNew() {
     initComponents();
 
+    makeProductScrollable();
+
     setLocationRelativeTo(null);
 
     connectCustomerNavigation();
+
+    new controller.CustomerProductController(this);
 }
+private javax.swing.JPanel productsPanel2;
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -37,12 +42,8 @@ public ProductFeatureNew() {
         filterandsortsLabel1 = new javax.swing.JLabel();
         sortbyLabel1 = new javax.swing.JLabel();
         categoryLabel1 = new javax.swing.JLabel();
-        brandLabel1 = new javax.swing.JLabel();
-        pricerangeLabel1 = new javax.swing.JLabel();
         sortbyComboBox1 = new javax.swing.JComboBox<>();
         categoryComboBox1 = new javax.swing.JComboBox<>();
-        brandComboBox1 = new javax.swing.JComboBox<>();
-        pricerangeSlider1 = new javax.swing.JSlider();
         sidepanel1 = new javax.swing.JPanel();
         Dashboardbutton1 = new javax.swing.JButton();
         productbutton1 = new javax.swing.JButton();
@@ -64,7 +65,14 @@ public ProductFeatureNew() {
         AccountButton1 = new javax.swing.JButton();
         jButton3 = new javax.swing.JButton();
         jPanel1 = new javax.swing.JPanel();
-        productsPanel2 = new javax.swing.JPanel();
+        productshoes = new javax.swing.JPanel();
+        Productimage = new javax.swing.JPanel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        productname = new javax.swing.JTextArea();
+        productprice = new javax.swing.JTextField();
+        pricerangeLabel1 = new javax.swing.JLabel();
+        pricerangeSlider1 = new javax.swing.JSlider();
+        pricelabel = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -83,19 +91,10 @@ public ProductFeatureNew() {
         categoryLabel1.setText("Category");
         getContentPane().add(categoryLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 120, -1, -1));
 
-        brandLabel1.setText("Brands");
-        getContentPane().add(brandLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 120, -1, -1));
-
-        pricerangeLabel1.setText("Price Range");
-        getContentPane().add(pricerangeLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 120, -1, -1));
-
         sortbyComboBox1.addActionListener(this::sortbyComboBox1ActionPerformed);
         getContentPane().add(sortbyComboBox1, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 140, 180, 20));
 
         getContentPane().add(categoryComboBox1, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 140, 150, 20));
-
-        getContentPane().add(brandComboBox1, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 140, 120, 20));
-        getContentPane().add(pricerangeSlider1, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 140, 140, -1));
 
         sidepanel1.setBackground(new java.awt.Color(255, 255, 255));
         sidepanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
@@ -220,8 +219,23 @@ public ProductFeatureNew() {
         jPanel1.setBackground(new java.awt.Color(178, 224, 248));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        productsPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-        jPanel1.add(productsPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 120, 160, 150));
+        productshoes.setBackground(new java.awt.Color(176, 198, 220));
+        productshoes.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        productshoes.add(Productimage, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 120, 100));
+
+        productname.setColumns(20);
+        productname.setRows(5);
+        jScrollPane1.setViewportView(productname);
+
+        productshoes.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 100, 120, 40));
+        productshoes.add(productprice, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 140, 120, -1));
+
+        jPanel1.add(productshoes, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 110, 120, 160));
+
+        pricerangeLabel1.setText("Price Range");
+        jPanel1.add(pricerangeLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 60, -1, -1));
+        jPanel1.add(pricerangeSlider1, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 80, 140, -1));
+        jPanel1.add(pricelabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 80, -1, -1));
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 60, 640, 640));
 
@@ -300,12 +314,11 @@ public ProductFeatureNew() {
     private javax.swing.JButton Logoutbutton1;
     private javax.swing.JButton Mycartbutton1;
     private javax.swing.JButton Ordersbutton1;
+    private javax.swing.JPanel Productimage;
     private javax.swing.JButton Profilebutton1;
     private javax.swing.JButton ReturnandrefundsButton1;
     private javax.swing.JButton Settingsbutton1;
     private javax.swing.JButton Wishlistbutton1;
-    private javax.swing.JComboBox<String> brandComboBox1;
-    private javax.swing.JLabel brandLabel1;
     private javax.swing.JComboBox<String> categoryComboBox1;
     private javax.swing.JLabel categoryLabel1;
     private javax.swing.JLabel filterandsortsLabel1;
@@ -315,13 +328,17 @@ public ProductFeatureNew() {
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel logoLabel4;
     private javax.swing.JButton notificationButton1;
+    private javax.swing.JTextField pricelabel;
     private javax.swing.JLabel pricerangeLabel1;
     private javax.swing.JSlider pricerangeSlider1;
     private javax.swing.JLabel productLabel1;
     private javax.swing.JButton productbutton1;
-    private javax.swing.JPanel productsPanel2;
+    private javax.swing.JTextArea productname;
+    private javax.swing.JTextField productprice;
+    private javax.swing.JPanel productshoes;
     private javax.swing.JTextField searchField4;
     private javax.swing.JPanel sidepanel1;
     private javax.swing.JComboBox<String> sortbyComboBox1;
@@ -329,14 +346,22 @@ public ProductFeatureNew() {
     // End of variables declaration//GEN-END:variables
 private void makeProductScrollable() {
 
-    // Give product panel extra height
-    productsPanel2.setPreferredSize(new Dimension(600, 1000));
+    productsPanel2 = new javax.swing.JPanel();
 
-    // Remove original product panel
-    jPanel1.remove(productsPanel2);
+   productsPanel2.setLayout(
+    new java.awt.FlowLayout(
+        java.awt.FlowLayout.LEFT, 15, 15
+    )
+);
 
-    // Create scroll pane
-    JScrollPane productScroll = new JScrollPane(productsPanel2);
+    productsPanel2.setBackground(
+        new java.awt.Color(178, 224, 248)
+    );
+
+    jPanel1.remove(productshoes);
+
+    JScrollPane productScroll =
+            new JScrollPane(productsPanel2);
 
     productScroll.setVerticalScrollBarPolicy(
             JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED
@@ -346,20 +371,19 @@ private void makeProductScrollable() {
             JScrollPane.HORIZONTAL_SCROLLBAR_NEVER
     );
 
-    productScroll.getVerticalScrollBar().setUnitIncrement(20);
+    productScroll.getVerticalScrollBar()
+            .setUnitIncrement(20);
 
-    // Add scroll pane to main panel
     jPanel1.add(
-            productScroll,
-            new org.netbeans.lib.awtextra.AbsoluteConstraints(
-                    10, 120, 610, 500
-            )
+        productScroll,
+        new org.netbeans.lib.awtextra.AbsoluteConstraints(
+            10, 110, 610, 500
+        )
     );
 
     jPanel1.revalidate();
     jPanel1.repaint();
 }
-
 private void connectCustomerNavigation() {
 
     new CustomerNavigationController(
@@ -380,5 +404,30 @@ private void connectCustomerNavigation() {
         jButton3
     );
 }
+public javax.swing.JPanel getProductsPanel() {
+    return productsPanel2;
+}
+
+public javax.swing.JComboBox<String> getSortComboBox() {
+    return sortbyComboBox1;
+}
+
+public javax.swing.JComboBox<String> getCategoryComboBox() {
+    return categoryComboBox1;
+}
+
+public javax.swing.JSlider getPriceSlider() {
+    return pricerangeSlider1;
+}
+
+public javax.swing.JTextField getPriceLabel() {
+    return pricelabel;
+}
+
+public javax.swing.JTextField getSearchField() {
+    return searchField4;
+}
+
+
 
 }
