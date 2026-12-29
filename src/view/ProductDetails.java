@@ -3,7 +3,10 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
- 
+ import model.Product;
+import javax.swing.ImageIcon;
+import java.awt.Image;
+import java.io.File;
 
 
 /**
@@ -11,17 +14,26 @@ package view;
  * @author grgyo
  */
 public class ProductDetails extends javax.swing.JFrame {
-    
+    private controller.ProductDetailsController controller;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ProductDetails.class.getName());
 
     /**
      * Creates new form ProductDetails
      */
- public ProductDetails() {
+public ProductDetails() {
     initComponents();
-    setLocationRelativeTo(null);
-}
 
+    setLocationRelativeTo(null);
+    setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+
+    // Make product information read-only
+    priceanddiccountallTextField1.setEditable(false);
+    autogentrestarsTextField1.setEditable(false);
+    productdescribeshort.setEditable(false);
+
+    // Initialize controller
+    controller = new controller.ProductDetailsController(this);
+}
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -53,14 +65,14 @@ public class ProductDetails extends javax.swing.JFrame {
         minus = new javax.swing.JButton();
         plus = new javax.swing.JButton();
         number = new javax.swing.JLabel();
-        Productdescription = new javax.swing.JPanel();
+        Productdescriptionall = new javax.swing.JPanel();
         btnWishlist = new javax.swing.JButton();
         btnAddCart = new javax.swing.JButton();
         btnBuyNow = new javax.swing.JButton();
         autogentrestarsTextField1 = new javax.swing.JTextField();
         priceanddiccountallTextField1 = new javax.swing.JTextField();
         jScrollPane1 = new javax.swing.JScrollPane();
-        productdescribe = new javax.swing.JTextArea();
+        productdescribeshort = new javax.swing.JTextArea();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -160,9 +172,9 @@ public class ProductDetails extends javax.swing.JFrame {
         number.setText("1");
         productinformation.add(number, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 310, 10, 20));
 
-        Productdescription.setBackground(new java.awt.Color(227, 244, 255));
-        Productdescription.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-        productinformation.add(Productdescription, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 350, 360, 110));
+        Productdescriptionall.setBackground(new java.awt.Color(227, 244, 255));
+        Productdescriptionall.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        productinformation.add(Productdescriptionall, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 350, 360, 110));
 
         btnWishlist.setForeground(new java.awt.Color(18, 48, 90));
         btnWishlist.setText("♡ Wishlist");
@@ -183,9 +195,9 @@ public class ProductDetails extends javax.swing.JFrame {
         productinformation.add(autogentrestarsTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 50, 120, 30));
         productinformation.add(priceanddiccountallTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 180, 200, 40));
 
-        productdescribe.setColumns(20);
-        productdescribe.setRows(5);
-        jScrollPane1.setViewportView(productdescribe);
+        productdescribeshort.setColumns(20);
+        productdescribeshort.setRows(5);
+        jScrollPane1.setViewportView(productdescribeshort);
 
         productinformation.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 130, 310, 40));
 
@@ -259,7 +271,7 @@ public class ProductDetails extends javax.swing.JFrame {
     private javax.swing.JLabel Iphoneimage;
     private javax.swing.JLabel Product;
     private javax.swing.JButton Productbutton;
-    private javax.swing.JPanel Productdescription;
+    private javax.swing.JPanel Productdescriptionall;
     private javax.swing.JButton Profile;
     private javax.swing.JLabel Quantity;
     private javax.swing.JButton White;
@@ -279,10 +291,101 @@ public class ProductDetails extends javax.swing.JFrame {
     private javax.swing.JLabel number;
     private javax.swing.JButton plus;
     private javax.swing.JTextField priceanddiccountallTextField1;
-    private javax.swing.JTextArea productdescribe;
+    private javax.swing.JTextArea productdescribeshort;
     private javax.swing.JPanel productinformation;
     private javax.swing.JLabel productnamefiled;
     private javax.swing.JButton stockORnotstock;
     private javax.swing.JPanel topsearchpanel;
     // End of variables declaration//GEN-END:variables
+public javax.swing.JButton getBlackButton() {
+    return black;
+}
+
+public javax.swing.JButton getWhiteButton() {
+    return White;
+}
+
+public javax.swing.JButton getPlusButton() {
+    return plus;
+}
+
+public javax.swing.JButton getMinusButton() {
+    return minus;
+}
+
+public javax.swing.JButton getWishlistButton() {
+    return btnWishlist;
+}
+
+public javax.swing.JButton getAddCartButton() {
+    return btnAddCart;
+}
+
+public javax.swing.JButton getBuyNowButton() {
+    return btnBuyNow;
+}
+
+public void updateQuantity(int quantity) {
+    number.setText(String.valueOf(quantity));
+}
+
+public void setSelectedColour(String colour) {
+    if ("Black".equals(colour)) {
+        black.setBackground(new java.awt.Color(188, 229, 255));
+        White.setBackground(java.awt.Color.WHITE);
+    } else {
+        White.setBackground(new java.awt.Color(188, 229, 255));
+        black.setBackground(java.awt.Color.WHITE);
+    }
+}
+
+public void setProduct(Product product) {
+
+    productnamefiled.setText(product.getProductName());
+
+    priceanddiccountallTextField1.setText(
+            "Rs. " + product.getPrice()
+    );
+
+    productdescribeshort.setText(
+            product.getDescription() == null
+            ? ""
+            : product.getDescription()
+    );
+
+    stockORnotstock.setText(
+            product.getStock() > 0
+            ? "In Stock: " + product.getStock()
+            : "Out of Stock"
+    );
+
+    Productbutton.setText(product.getCategory());
+
+    number.setText("1");
+
+    // Display product image
+    String imagePath = product.getImagePath();
+
+    if (imagePath != null
+            && !imagePath.trim().isEmpty()
+            && new File(imagePath).exists()) {
+
+        ImageIcon icon = new ImageIcon(imagePath);
+
+        Image scaled = icon.getImage().getScaledInstance(
+                280, 420, Image.SCALE_SMOOTH
+        );
+
+        imageofproductLabel1.setIcon(new ImageIcon(scaled));
+        imageofproductLabel1.setText("");
+
+    } else {
+        imageofproductLabel1.setIcon(null);
+        imageofproductLabel1.setText("No image available");
+    }
+
+    // Pass selected product to controller
+    controller.setProduct(product);
+}
+
 }

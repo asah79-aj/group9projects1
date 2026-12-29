@@ -3,31 +3,23 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/Dashboardforuser.java</file>
             <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/Dashboardforadmin.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/UserProfileController.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/productsforADMIN.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/model/Product.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/dao/ProductDAO.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/AddProductController.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/ProductPageController.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/AddproductsAdmin.java</file>
             <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/dao/UserDAO.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/UserprofileFrame.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/Settingforuser.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/Createnewpasswordfram.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/Accountsettingforuserbutton_S.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/SecurityForUser_S.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/UserSettingsController.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/SecurityController.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/model/UserSession.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/model/ChangePasswordModel.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/HelpSupportforuser_s.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/Livechat_S.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/FeedbackFrame.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/model/LiveChatModel.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/LiveChatController.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/dao/FeedbackDAO.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/model/FeedbackModel.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/FeedbackController.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/DashboardforuserController.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/PaymentMethodsPopup.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/NotificationPopup.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/HelpSupportController.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/ProductFeatureNew.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/CustomerProductController.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/ProductDetails.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/ProductDetailsController.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/Whislistforuserframe.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/dao/WishlistDAO.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/model/WishlistModel.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/WishlistController.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/Shoppingcartforuser.java</file>
         </group>
     </open-files>
 </project-private>

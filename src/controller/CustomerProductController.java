@@ -4,6 +4,7 @@ package controller;
 import dao.ProductDAO;
 import model.Product;
 import view.ProductFeatureNew;
+import view.ProductDetails;
 
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
@@ -22,7 +23,6 @@ public class CustomerProductController {
     private List<Product> allProducts = new ArrayList<>();
 
     public CustomerProductController(ProductFeatureNew view) {
-
         this.view = view;
         this.productDAO = new ProductDAO();
 
@@ -31,7 +31,6 @@ public class CustomerProductController {
     }
 
     public void loadProducts() {
-
         allProducts = productDAO.getAllProducts();
 
         setupCategories();
@@ -39,9 +38,7 @@ public class CustomerProductController {
         displayProducts(allProducts);
     }
 
-    // CATEGORY FILTER
     private void setupCategories() {
-
         JComboBox<String> combo = view.getCategoryComboBox();
 
         combo.removeAllItems();
@@ -60,13 +57,14 @@ public class CustomerProductController {
         }
     }
 
-    // PRICE SLIDER
     private void setupPriceRange() {
-
         int maxPrice = 1;
 
         for (Product p : allProducts) {
-            maxPrice = Math.max(maxPrice, (int) Math.ceil(p.getPrice()));
+            maxPrice = Math.max(
+                    maxPrice,
+                    (int) Math.ceil(p.getPrice())
+            );
         }
 
         view.getPriceSlider().setMinimum(0);
@@ -76,7 +74,6 @@ public class CustomerProductController {
         view.getPriceLabel().setText("Up to Rs. " + maxPrice);
     }
 
-    // CONNECT FILTERS
     private void setupFilters() {
 
         view.getSortComboBox().removeAllItems();
@@ -91,6 +88,7 @@ public class CustomerProductController {
 
         view.getPriceSlider().addChangeListener(e -> {
             int price = view.getPriceSlider().getValue();
+
             view.getPriceLabel().setText("Up to Rs. " + price);
 
             if (!view.getPriceSlider().getValueIsAdjusting()) {
@@ -99,23 +97,24 @@ public class CustomerProductController {
         });
 
         view.getSearchField().getDocument().addDocumentListener(
-            new DocumentListener() {
-                public void insertUpdate(DocumentEvent e) {
-                    applyFilters();
-                }
-
-                public void removeUpdate(DocumentEvent e) {
-                    applyFilters();
-                }
-
-                public void changedUpdate(DocumentEvent e) {
-                    applyFilters();
-                }
+                new DocumentListener() {
+            @Override
+            public void insertUpdate(DocumentEvent e) {
+                applyFilters();
             }
-        );
+
+            @Override
+            public void removeUpdate(DocumentEvent e) {
+                applyFilters();
+            }
+
+            @Override
+            public void changedUpdate(DocumentEvent e) {
+                applyFilters();
+            }
+        });
     }
 
-    // APPLY ALL FILTERS
     private void applyFilters() {
 
         List<Product> filtered = new ArrayList<>();
@@ -139,8 +138,10 @@ public class CustomerProductController {
             }
 
             boolean matchesSearch =
-                    p.getProductName().toLowerCase().contains(search)
-                    || p.getCategory().toLowerCase().contains(search)
+                    (p.getProductName() != null
+                    && p.getProductName().toLowerCase().contains(search))
+                    || (p.getCategory() != null
+                    && p.getCategory().toLowerCase().contains(search))
                     || (p.getDescription() != null
                     && p.getDescription().toLowerCase().contains(search));
 
@@ -156,24 +157,31 @@ public class CustomerProductController {
             }
         }
 
-        String sort = (String) view.getSortComboBox().getSelectedItem();
+        String sort =
+                (String) view.getSortComboBox().getSelectedItem();
 
         if ("Price: Low to High".equals(sort)) {
-            filtered.sort(Comparator.comparingDouble(Product::getPrice));
+            filtered.sort(
+                    Comparator.comparingDouble(Product::getPrice)
+            );
 
         } else if ("Price: High to Low".equals(sort)) {
-            filtered.sort(Comparator.comparingDouble(Product::getPrice).reversed());
+            filtered.sort(
+                    Comparator.comparingDouble(Product::getPrice).reversed()
+            );
 
         } else if ("Name: A-Z".equals(sort)) {
-            filtered.sort(Comparator.comparing(
-                    Product::getProductName,
-                    String.CASE_INSENSITIVE_ORDER));
+            filtered.sort(
+                    Comparator.comparing(
+                            Product::getProductName,
+                            String.CASE_INSENSITIVE_ORDER
+                    )
+            );
         }
 
         displayProducts(filtered);
     }
 
-    // DISPLAY PRODUCT CARDS
     private void displayProducts(List<Product> products) {
 
         JPanel panel = view.getProductsPanel();
@@ -188,13 +196,21 @@ public class CustomerProductController {
         for (Product product : products) {
 
             JPanel card = new JPanel();
-            card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
+
+            card.setLayout(
+                    new BoxLayout(card, BoxLayout.Y_AXIS)
+            );
+
             card.setPreferredSize(new Dimension(180, 250));
             card.setMinimumSize(new Dimension(180, 250));
             card.setBackground(Color.WHITE);
-            card.setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
+
+            card.setBorder(
+                    BorderFactory.createLineBorder(Color.LIGHT_GRAY)
+            );
 
             JLabel imageLabel = new JLabel();
+
             imageLabel.setPreferredSize(new Dimension(150, 110));
             imageLabel.setMaximumSize(new Dimension(150, 110));
             imageLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -207,12 +223,15 @@ public class CustomerProductController {
                 File file = new File(path);
 
                 if (file.exists()) {
+
                     ImageIcon original = new ImageIcon(path);
 
                     Image image = original.getImage().getScaledInstance(
-                            150, 110, Image.SCALE_SMOOTH);
+                            150, 110, Image.SCALE_SMOOTH
+                    );
 
                     imageLabel.setIcon(new ImageIcon(image));
+
                 } else {
                     imageLabel.setText("Image unavailable");
                 }
@@ -222,21 +241,32 @@ public class CustomerProductController {
             }
 
             JLabel name = new JLabel(product.getProductName());
-            name.setFont(new Font("Segoe UI", Font.BOLD, 14));
+
+            name.setFont(
+                    new Font("Segoe UI", Font.BOLD, 14)
+            );
+
             name.setAlignmentX(Component.CENTER_ALIGNMENT);
 
             JLabel category = new JLabel(product.getCategory());
+
             category.setAlignmentX(Component.CENTER_ALIGNMENT);
 
             JLabel price = new JLabel("Rs. " + product.getPrice());
+
             price.setForeground(new Color(0, 120, 50));
-            price.setFont(new Font("Segoe UI", Font.BOLD, 14));
+
+            price.setFont(
+                    new Font("Segoe UI", Font.BOLD, 14)
+            );
+
             price.setAlignmentX(Component.CENTER_ALIGNMENT);
 
             JLabel stock = new JLabel(
                     product.getStock() > 0
                     ? "In Stock: " + product.getStock()
-                    : "Out of Stock");
+                    : "Out of Stock"
+            );
 
             stock.setAlignmentX(Component.CENTER_ALIGNMENT);
 
@@ -247,10 +277,42 @@ public class CustomerProductController {
             card.add(price);
             card.add(stock);
 
+            // Make the complete product card clickable
+            card.setCursor(new Cursor(Cursor.HAND_CURSOR));
+
+            java.awt.event.MouseAdapter clickListener =
+                    new java.awt.event.MouseAdapter() {
+
+                @Override
+                public void mouseClicked(java.awt.event.MouseEvent e) {
+                    openProductDetails(product);
+                }
+            };
+
+            card.addMouseListener(clickListener);
+            imageLabel.addMouseListener(clickListener);
+            name.addMouseListener(clickListener);
+            category.addMouseListener(clickListener);
+            price.addMouseListener(clickListener);
+            stock.addMouseListener(clickListener);
+
             panel.add(card);
         }
 
         panel.revalidate();
         panel.repaint();
     }
+
+    // OPEN PRODUCT DETAILS
+private void openProductDetails(Product product) {
+
+    ProductDetails details = new ProductDetails();
+
+    details.setProduct(product);
+
+    details.setLocationRelativeTo(null);
+    details.setVisible(true);
+
+    view.dispose();
+}
 }

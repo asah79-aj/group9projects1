@@ -11,21 +11,23 @@ import java.awt.Dimension;
  * @author ASUS
  */
 public class Whislistforuserframe extends javax.swing.JFrame {
-    
+    private javax.swing.JPanel wishlistItemsPanel;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Whislistforuserframe.class.getName());
 
     /**
      * Creates new form Whislistforuserframe
      */
- public Whislistforuserframe() {
+public Whislistforuserframe() {
     initComponents();
 
     makeWishlistScrollable();
+    prepareWishlistItemsPanel();
 
     setLocationRelativeTo(null);
 
-    // Connect customer navigation
     connectCustomerNavigation();
+
+    new controller.WishlistController(this);
 }
 
     /**
@@ -47,15 +49,7 @@ public class Whislistforuserframe extends javax.swing.JFrame {
         jButton3 = new javax.swing.JButton();
         whishlistPane1 = new javax.swing.JPanel();
         labelofwhislidtlabel = new javax.swing.JLabel();
-        MywishlistPanel7 = new javax.swing.JPanel();
-        MywishlistPanel3 = new javax.swing.JPanel();
-        MywishlistPanel2 = new javax.swing.JPanel();
-        MywishlistPanel5 = new javax.swing.JPanel();
-        MywishlistPanel6 = new javax.swing.JPanel();
         MywishlistPanel1 = new javax.swing.JPanel();
-        MywishlistPanel8 = new javax.swing.JPanel();
-        MywishlistPanel9 = new javax.swing.JPanel();
-        MywishlistPanel4 = new javax.swing.JPanel();
         sidepanel1 = new javax.swing.JPanel();
         Dashboardbutton1 = new javax.swing.JButton();
         productbutton1 = new javax.swing.JButton();
@@ -110,81 +104,6 @@ public class Whislistforuserframe extends javax.swing.JFrame {
         labelofwhislidtlabel.setText("My Wishlist");
         whishlistPane1.add(labelofwhislidtlabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 210, -1));
 
-        MywishlistPanel7.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-
-        javax.swing.GroupLayout MywishlistPanel7Layout = new javax.swing.GroupLayout(MywishlistPanel7);
-        MywishlistPanel7.setLayout(MywishlistPanel7Layout);
-        MywishlistPanel7Layout.setHorizontalGroup(
-            MywishlistPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 168, Short.MAX_VALUE)
-        );
-        MywishlistPanel7Layout.setVerticalGroup(
-            MywishlistPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 168, Short.MAX_VALUE)
-        );
-
-        whishlistPane1.add(MywishlistPanel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 450, 170, 170));
-
-        MywishlistPanel3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-
-        javax.swing.GroupLayout MywishlistPanel3Layout = new javax.swing.GroupLayout(MywishlistPanel3);
-        MywishlistPanel3.setLayout(MywishlistPanel3Layout);
-        MywishlistPanel3Layout.setHorizontalGroup(
-            MywishlistPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 168, Short.MAX_VALUE)
-        );
-        MywishlistPanel3Layout.setVerticalGroup(
-            MywishlistPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 168, Short.MAX_VALUE)
-        );
-
-        whishlistPane1.add(MywishlistPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 80, 170, 170));
-
-        MywishlistPanel2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-
-        javax.swing.GroupLayout MywishlistPanel2Layout = new javax.swing.GroupLayout(MywishlistPanel2);
-        MywishlistPanel2.setLayout(MywishlistPanel2Layout);
-        MywishlistPanel2Layout.setHorizontalGroup(
-            MywishlistPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 168, Short.MAX_VALUE)
-        );
-        MywishlistPanel2Layout.setVerticalGroup(
-            MywishlistPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 168, Short.MAX_VALUE)
-        );
-
-        whishlistPane1.add(MywishlistPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 80, 170, 170));
-
-        MywishlistPanel5.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-
-        javax.swing.GroupLayout MywishlistPanel5Layout = new javax.swing.GroupLayout(MywishlistPanel5);
-        MywishlistPanel5.setLayout(MywishlistPanel5Layout);
-        MywishlistPanel5Layout.setHorizontalGroup(
-            MywishlistPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 168, Short.MAX_VALUE)
-        );
-        MywishlistPanel5Layout.setVerticalGroup(
-            MywishlistPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 168, Short.MAX_VALUE)
-        );
-
-        whishlistPane1.add(MywishlistPanel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 270, 170, 170));
-
-        MywishlistPanel6.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-
-        javax.swing.GroupLayout MywishlistPanel6Layout = new javax.swing.GroupLayout(MywishlistPanel6);
-        MywishlistPanel6.setLayout(MywishlistPanel6Layout);
-        MywishlistPanel6Layout.setHorizontalGroup(
-            MywishlistPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 168, Short.MAX_VALUE)
-        );
-        MywishlistPanel6Layout.setVerticalGroup(
-            MywishlistPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 168, Short.MAX_VALUE)
-        );
-
-        whishlistPane1.add(MywishlistPanel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 270, 170, 170));
-
         MywishlistPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         javax.swing.GroupLayout MywishlistPanel1Layout = new javax.swing.GroupLayout(MywishlistPanel1);
@@ -199,51 +118,6 @@ public class Whislistforuserframe extends javax.swing.JFrame {
         );
 
         whishlistPane1.add(MywishlistPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 80, 170, 170));
-
-        MywishlistPanel8.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-
-        javax.swing.GroupLayout MywishlistPanel8Layout = new javax.swing.GroupLayout(MywishlistPanel8);
-        MywishlistPanel8.setLayout(MywishlistPanel8Layout);
-        MywishlistPanel8Layout.setHorizontalGroup(
-            MywishlistPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 168, Short.MAX_VALUE)
-        );
-        MywishlistPanel8Layout.setVerticalGroup(
-            MywishlistPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 168, Short.MAX_VALUE)
-        );
-
-        whishlistPane1.add(MywishlistPanel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 450, 170, 170));
-
-        MywishlistPanel9.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-
-        javax.swing.GroupLayout MywishlistPanel9Layout = new javax.swing.GroupLayout(MywishlistPanel9);
-        MywishlistPanel9.setLayout(MywishlistPanel9Layout);
-        MywishlistPanel9Layout.setHorizontalGroup(
-            MywishlistPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 168, Short.MAX_VALUE)
-        );
-        MywishlistPanel9Layout.setVerticalGroup(
-            MywishlistPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 168, Short.MAX_VALUE)
-        );
-
-        whishlistPane1.add(MywishlistPanel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 450, 170, 170));
-
-        MywishlistPanel4.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-
-        javax.swing.GroupLayout MywishlistPanel4Layout = new javax.swing.GroupLayout(MywishlistPanel4);
-        MywishlistPanel4.setLayout(MywishlistPanel4Layout);
-        MywishlistPanel4Layout.setHorizontalGroup(
-            MywishlistPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 168, Short.MAX_VALUE)
-        );
-        MywishlistPanel4Layout.setVerticalGroup(
-            MywishlistPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 168, Short.MAX_VALUE)
-        );
-
-        whishlistPane1.add(MywishlistPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 270, 170, 170));
 
         getContentPane().add(whishlistPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 60, 650, 640));
 
@@ -407,14 +281,6 @@ public class Whislistforuserframe extends javax.swing.JFrame {
     private javax.swing.JButton Logoutbutton1;
     private javax.swing.JButton Mycartbutton1;
     private javax.swing.JPanel MywishlistPanel1;
-    private javax.swing.JPanel MywishlistPanel2;
-    private javax.swing.JPanel MywishlistPanel3;
-    private javax.swing.JPanel MywishlistPanel4;
-    private javax.swing.JPanel MywishlistPanel5;
-    private javax.swing.JPanel MywishlistPanel6;
-    private javax.swing.JPanel MywishlistPanel7;
-    private javax.swing.JPanel MywishlistPanel8;
-    private javax.swing.JPanel MywishlistPanel9;
     private javax.swing.JButton Ordersbutton1;
     private javax.swing.JButton Profilebutton1;
     private javax.swing.JButton ReturnandrefundsButton1;
@@ -482,5 +348,35 @@ private void connectCustomerNavigation() {
         AccountButton1,
         jButton3
     );
+}
+private void prepareWishlistItemsPanel() {
+
+    wishlistItemsPanel = new javax.swing.JPanel();
+
+    wishlistItemsPanel.setLayout(
+        new java.awt.FlowLayout(
+            java.awt.FlowLayout.LEFT, 15, 15
+        )
+    );
+
+    wishlistItemsPanel.setBackground(
+        new java.awt.Color(180, 211, 242)
+    );
+
+    whishlistPane1.remove(MywishlistPanel1);
+
+    whishlistPane1.add(
+        wishlistItemsPanel,
+        new org.netbeans.lib.awtextra.AbsoluteConstraints(
+            10, 80, 620, 740
+        )
+    );
+
+    whishlistPane1.revalidate();
+    whishlistPane1.repaint();
+}
+
+public javax.swing.JPanel getWishlistItemsPanel() {
+    return wishlistItemsPanel;
 }
 }
