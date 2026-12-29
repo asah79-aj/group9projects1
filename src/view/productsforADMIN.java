@@ -18,8 +18,29 @@ public class productsforADMIN extends javax.swing.JFrame {
      */
  public productsforADMIN() {
     initComponents();
+
     makeProductsScrollable();
+
     setLocationRelativeTo(null);
+
+    setDefaultCloseOperation(
+        javax.swing.WindowConstants.DISPOSE_ON_CLOSE
+    );
+
+    new controller.AdminNavigationController(
+        this,
+        Dashboardbutton1,
+        productbutton1,
+        Ordersbutton1,
+        Couponsbutton1,
+        ReturnandrefundsButton1,
+        usersButton5,
+        paymentsButton2,
+        ReportsButton3,
+        Profilebutton1,
+        Settingsbutton1,
+        Logoutbutton1
+    );
 }
     /**
      * This method is called from within the constructor to initialize the form.

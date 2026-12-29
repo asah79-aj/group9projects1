@@ -12,15 +12,31 @@ public class SettingsAdmin extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(SettingsAdmin.class.getName());
 
-    /**
-     * Creates new form SettingsAdmin
-
-public SettingsAdmin() {
+    public SettingsAdmin() {
     initComponents();
+
     setLocationRelativeTo(null);
-    setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-    new controller.SettingsAdminController(this);
+
+    setDefaultCloseOperation(
+        javax.swing.WindowConstants.DISPOSE_ON_CLOSE
+    );
+
+    new controller.AdminNavigationController(
+        this,
+        Dashboardbutton1,
+        productbutton1,
+        Ordersbutton1,
+        Couponsbutton1,
+        ReturnandrefundsButton1,
+        usersButton5,
+        paymentsButton2,
+        ReportsButton3,
+        Profilebutton1,
+        Settingsbutton1,
+        Logoutbutton1
+    );
 }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

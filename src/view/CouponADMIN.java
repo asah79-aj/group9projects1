@@ -15,9 +15,30 @@ public class CouponADMIN extends javax.swing.JFrame {
     /**
      * Creates new form CouponADMIN
      */
-    public CouponADMIN() {
-        initComponents();
-    }
+  public CouponADMIN() {
+    initComponents();
+
+    setLocationRelativeTo(null);
+
+    setDefaultCloseOperation(
+        javax.swing.WindowConstants.DISPOSE_ON_CLOSE
+    );
+
+    new controller.AdminNavigationController(
+        this,
+        Dashboardbutton1,
+        productbutton1,
+        Ordersbutton1,
+        Couponsbutton1,
+        ReturnandrefundsButton1,
+        usersButton5,
+        paymentsButton2,
+        ReportsButton3,
+        Profilebutton1,
+        Settingsbutton1,
+        Logoutbutton1
+    );
+}
 
     /**
      * This method is called from within the constructor to initialize the form.

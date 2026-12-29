@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-
+package view;
 /**
  *
  * @author ASUS
@@ -14,9 +14,30 @@ public class orderAdmin extends javax.swing.JFrame {
     /**
      * Creates new form orderAdmin
      */
-    public orderAdmin() {
-        initComponents();
-    }
+   public orderAdmin() {
+    initComponents();
+
+    setLocationRelativeTo(null);
+
+    setDefaultCloseOperation(
+        javax.swing.WindowConstants.DISPOSE_ON_CLOSE
+    );
+
+    new controller.AdminNavigationController(
+        this,
+        Dashboardbutton1,
+        productbutton1,
+        Ordersbutton1,
+        Couponsbutton1,
+        ReturnandrefundsButton1,
+        usersButton5,
+        paymentsButton2,
+        ReportsButton3,
+        Profilebutton1,
+        Settingsbutton1,
+        Logoutbutton1
+    );
+}
 
     /**
      * This method is called from within the constructor to initialize the form.

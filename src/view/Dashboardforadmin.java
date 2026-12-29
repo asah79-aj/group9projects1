@@ -18,14 +18,32 @@ private controller.AdminDashboardController dashboardController;
      */
 public Dashboardforadmin() {
     initComponents();
+
     makeDashboardScrollable();
+
     setLocationRelativeTo(null);
 
     setDefaultCloseOperation(
-            javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        javax.swing.WindowConstants.DISPOSE_ON_CLOSE
+    );
 
     dashboardController =
-            new controller.AdminDashboardController(this);
+        new controller.AdminDashboardController(this);
+
+    new controller.AdminNavigationController(
+        this,
+        Dashboardbutton1,
+        productbutton1,
+        Ordersbutton1,
+        Couponsbutton1,
+        ReturnandrefundsButton1,
+        usersButton5,
+        paymentsButton2,
+        ReportsButton3,
+        Profilebutton1,
+        Settingsbutton1,
+        Logoutbutton1
+    );
 }
 
     /**
