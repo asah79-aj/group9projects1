@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
+import controller.CustomerNavigationController;
 
 /**
  *
@@ -25,8 +26,7 @@ public class UserprofileFrame extends javax.swing.JFrame {
     private final java.awt.Color inputColor = new java.awt.Color(18, 48, 90);
     private String photoPath = "";
     private javax.swing.Icon originalAvatar;
-
-  public UserprofileFrame() {
+public UserprofileFrame() {
     initComponents();
 
     // Keep the original default profile picture
@@ -34,9 +34,13 @@ public class UserprofileFrame extends javax.swing.JFrame {
 
     setLocationRelativeTo(null);
 
+    // Connect customer sidebar and header navigation
+    connectCustomerNavigation();
+
+    // Connect profile functionality
     new controller.UserProfileController(this);
 }
-  
+
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -496,5 +500,24 @@ public javax.swing.JButton getSaveChangesButton() {
 public javax.swing.JButton getCancelButton() {
     return cancelbutton;
 }
+private void connectCustomerNavigation() {
 
+    new CustomerNavigationController(
+        this,
+        Dashboardbutton1,
+        jCategoriesButton1,
+        productbutton1,
+        Mycartbutton1,
+        Wishlistbutton1,
+        Ordersbutton1,
+        Couponsbutton1,
+        ReturnandrefundsButton1,
+        Profilebutton1,
+        Settingsbutton1,
+        Logoutbutton1,
+        notificationButton1,
+        AccountButton1,
+        jButton3
+    );
+}
 }

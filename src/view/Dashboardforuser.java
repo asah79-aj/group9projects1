@@ -4,6 +4,7 @@
  */
 package view;
 import javax.swing.JScrollPane;
+import controller.CustomerNavigationController;
 /**
  *
  * @author ASUS
@@ -17,7 +18,7 @@ public class Dashboardforuser extends javax.swing.JFrame {
      */
    public Dashboardforuser() {
     initComponents();
-new controller.DashboardforuserController(this);
+
     dashboardScroll = new JScrollPane(dhasboardPanel1);
 
     dashboardScroll.setBounds(150, 60, 650, 640);
@@ -38,13 +39,16 @@ new controller.DashboardforuserController(this);
         new org.netbeans.lib.awtextra.AbsoluteConstraints(
             150, 60, 650, 640
         ));
-    
+
     dhasboardPanel1.setPreferredSize(
-    new java.awt.Dimension(650, 750)
+        new java.awt.Dimension(650, 750)
     );
 
     revalidate();
     repaint();
+
+    // Connect all customer navigation buttons
+    connectCustomerNavigation();
 }
 // PROFILE BUTTON GETTER
 public javax.swing.JButton getProfileButton() {
@@ -433,6 +437,25 @@ public javax.swing.JButton getWishlistShortcutButton() {
 public javax.swing.JButton getCouponsShortcutButton() {
     return CouponsButton3;
 }
+private void connectCustomerNavigation() {
 
+    new CustomerNavigationController(
+        this,
+        Dashboardbutton1,
+        jCategoriesButton1,
+        productbutton1,
+        Mycartbutton1,
+        Wishlistbutton1,
+        Ordersbutton1,
+        Couponsbutton1,
+        ReturnandrefundsButton1,
+        Profilebutton1,
+        Settingsbutton1,
+        Logoutbutton1,
+        notificationButton1,
+        AccountButton1,
+        jButton3
+    );
+}
 
 }

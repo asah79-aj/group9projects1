@@ -5,6 +5,9 @@
 package view;
 import javax.swing.JScrollPane;
 import java.awt.Dimension;
+import controller.CustomerNavigationController;
+import controller.CouponNavigationController;
+
 /**
  *
  * @author ASUS
@@ -18,8 +21,21 @@ public class Couponsforuser_Activebutton extends javax.swing.JFrame {
      */
 public Couponsforuser_Activebutton() {
     initComponents();
+
     makeCouponScrollable();
     setLocationRelativeTo(null);
+
+    connectCustomerNavigation();
+    connectCouponNavigation();
+}
+private void connectCouponNavigation() {
+
+    new controller.CouponNavigationController(
+        this,
+        ActiveButton,
+        UsedButton,
+        ExpiredButton
+    );
 }
 
     /**
@@ -364,5 +380,25 @@ private void makeCouponScrollable() {
 
     getContentPane().revalidate();
     getContentPane().repaint();
+}
+private void connectCustomerNavigation() {
+
+    new CustomerNavigationController(
+        this,
+        Dashboardbutton1,
+        jCategoriesButton1,
+        productbutton1,
+        Mycartbutton1,
+        Wishlistbutton1,
+        Ordersbutton1,
+        Couponsbutton1,
+        ReturnandrefundsButton1,
+        Profilebutton1,
+        Settingsbutton1,
+        Logoutbutton1,
+        notificationButton1,
+        AccountButton1,
+        jButton3
+    );
 }
 }

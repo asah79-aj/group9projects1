@@ -1,3 +1,4 @@
+
 package controller;
 
 import javax.swing.JFrame;
@@ -20,6 +21,7 @@ import view.LoginFram;
 public class CustomerNavigationController {
 
     private final JFrame currentPage;
+    private final JButton notificationButton;
 
     public CustomerNavigationController(
             JFrame currentPage,
@@ -39,6 +41,7 @@ public class CustomerNavigationController {
             JButton headerCart) {
 
         this.currentPage = currentPage;
+        this.notificationButton = notifications;
 
         dashboard.addActionListener(e -> openDashboard());
         categories.addActionListener(e -> openCategories());
@@ -48,8 +51,10 @@ public class CustomerNavigationController {
         orders.addActionListener(e -> openOrders());
         coupons.addActionListener(e -> openCoupons());
         returns.addActionListener(e -> openReturns());
+
         profile.addActionListener(e -> openProfile());
         settings.addActionListener(e -> openSettings());
+
         logout.addActionListener(e -> logout());
 
         notifications.addActionListener(e -> showNotifications());
@@ -104,8 +109,23 @@ public class CustomerNavigationController {
     }
 
     private void logout() {
-        openPage(new LoginFram());
+
+    int choice = javax.swing.JOptionPane.showConfirmDialog(
+            currentPage,
+            "Are you sure you want to logout?",
+            "Confirm Logout",
+            javax.swing.JOptionPane.YES_NO_OPTION
+    );
+
+    if (choice == javax.swing.JOptionPane.YES_OPTION) {
+
+        LoginFram login = new LoginFram();
+        login.setLocationRelativeTo(null);
+        login.setVisible(true);
+
+        currentPage.dispose();
     }
+}
 
     private void showNotifications() {
 
@@ -116,18 +136,13 @@ public class CustomerNavigationController {
 
         popup.add(title);
         popup.addSeparator();
+
         popup.add(new JMenuItem("No new notifications yet."));
 
-        JButton notificationButton =
-                (JButton) currentPage.getRootPane()
-                        .getClientProperty("notificationButton");
-
-        if (notificationButton != null) {
-            popup.show(
-                    notificationButton,
-                    0,
-                    notificationButton.getHeight()
-            );
-        }
+        popup.show(
+            notificationButton,
+            0,
+            notificationButton.getHeight()
+        );
     }
 }

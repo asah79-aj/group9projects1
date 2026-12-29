@@ -5,6 +5,7 @@
 package view;
 import javax.swing.JScrollPane;
 import java.awt.Dimension;
+import controller.CustomerNavigationController;
 /**
  *
  * @author ASUS
@@ -16,10 +17,15 @@ public class Shoppingcartforuser extends javax.swing.JFrame {
     /**
      * Creates new form Shoppingcart
      */
-  public Shoppingcartforuser() {
+public Shoppingcartforuser() {
     initComponents();
+
     makeCartScrollable();
+
     setLocationRelativeTo(null);
+
+    // Connect customer sidebar and header navigation
+    connectCustomerNavigation();
 }
     /**
      * This method is called from within the constructor to initialize the form.
@@ -316,6 +322,26 @@ private void makeCartScrollable() {
 
     mycartPanel1.revalidate();
     mycartPanel1.repaint();
+}
+private void connectCustomerNavigation() {
+
+    new CustomerNavigationController(
+        this,
+        Dashboardbutton1,
+        jCategoriesButton1,
+        productbutton1,
+        Mycartbutton1,
+        Wishlistbutton1,
+        Ordersbutton1,
+        Couponsbutton1,
+        ReturnandrefundsButton1,
+        Profilebutton1,
+        Settingsbutton1,
+        Logoutbutton1,
+        notificationButton1,
+        AccountButton1,
+        jButton3
+    );
 }
 }
 

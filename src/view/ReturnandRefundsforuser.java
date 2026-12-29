@@ -5,6 +5,7 @@
 package view;
 import javax.swing.JScrollPane;
 import java.awt.Dimension;
+import controller.CustomerNavigationController;
 /**
  *
  * @author ASUS
@@ -16,10 +17,15 @@ public class ReturnandRefundsforuser extends javax.swing.JFrame {
     /**
      * Creates new form ReturnandRefundsforuser
      */
- public ReturnandRefundsforuser() {
+public ReturnandRefundsforuser() {
     initComponents();
+
     makeReturnScrollable();
+
     setLocationRelativeTo(null);
+
+    // Connect customer navigation
+    connectCustomerNavigation();
 }
 
     /**
@@ -330,5 +336,24 @@ private void makeReturnScrollable() {
     getContentPane().revalidate();
     getContentPane().repaint();
 }
+private void connectCustomerNavigation() {
 
+    new CustomerNavigationController(
+        this,
+        Dashboardbutton1,
+        jCategoriesButton1,
+        productbutton1,
+        Mycartbutton1,
+        Wishlistbutton1,
+        Ordersbutton1,
+        Couponsbutton1,
+        ReturnandrefundsButton1,
+        Profilebutton1,
+        Settingsbutton1,
+        Logoutbutton1,
+        notificationButton1,
+        AccountButton1,
+        jButton3
+    );
+}
 }

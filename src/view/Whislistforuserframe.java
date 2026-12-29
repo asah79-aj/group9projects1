@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
+import controller.CustomerNavigationController;
 import javax.swing.JScrollPane;
 import java.awt.Dimension;
 /**
@@ -18,8 +19,13 @@ public class Whislistforuserframe extends javax.swing.JFrame {
      */
  public Whislistforuserframe() {
     initComponents();
+
     makeWishlistScrollable();
+
     setLocationRelativeTo(null);
+
+    // Connect customer navigation
+    connectCustomerNavigation();
 }
 
     /**
@@ -456,5 +462,25 @@ private void makeWishlistScrollable() {
 
     getContentPane().revalidate();
     getContentPane().repaint();
+}
+private void connectCustomerNavigation() {
+
+    new CustomerNavigationController(
+        this,
+        Dashboardbutton1,
+        jCategoriesButton1,
+        productbutton1,
+        Mycartbutton1,
+        Wishlistbutton1,
+        Ordersbutton1,
+        Couponsbutton1,
+        ReturnandrefundsButton1,
+        Profilebutton1,
+        Settingsbutton1,
+        Logoutbutton1,
+        notificationButton1,
+        AccountButton1,
+        jButton3
+    );
 }
 }

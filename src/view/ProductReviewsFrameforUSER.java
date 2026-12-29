@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
-
+import controller.OrderDetailsNavigationController;
 /**
  *
  * @author ASUS
@@ -17,6 +17,9 @@ public class ProductReviewsFrameforUSER extends javax.swing.JFrame {
      */
     public ProductReviewsFrameforUSER() {
         initComponents();
+        CancelButton2.addActionListener(e ->
+    OrderDetailsNavigationController.goBack(this)
+);
     }
 
     /**
@@ -36,13 +39,13 @@ public class ProductReviewsFrameforUSER extends javax.swing.JFrame {
         starButton3 = new javax.swing.JButton();
         starButton4 = new javax.swing.JButton();
         starButton5 = new javax.swing.JButton();
-        WritecommentsTextField1 = new javax.swing.JTextField();
-        uploadeimage = new javax.swing.JLabel();
         CancelButton2 = new javax.swing.JButton();
         continueButton1 = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        commentarea = new javax.swing.JTextArea();
+        jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(810, 730));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         ProductreviewsLabel1.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
@@ -69,13 +72,6 @@ public class ProductReviewsFrameforUSER extends javax.swing.JFrame {
         starButton5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/reviews_star_gold_30x30.png"))); // NOI18N
         getContentPane().add(starButton5, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 200, 30, 30));
 
-        WritecommentsTextField1.setText("Write comments");
-        getContentPane().add(WritecommentsTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 260, 380, -1));
-
-        uploadeimage.setBackground(new java.awt.Color(255, 255, 255));
-        uploadeimage.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-        getContentPane().add(uploadeimage, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 310, 250, 210));
-
         CancelButton2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         CancelButton2.setText("Back");
         getContentPane().add(CancelButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 560, 200, 35));
@@ -84,6 +80,15 @@ public class ProductReviewsFrameforUSER extends javax.swing.JFrame {
         continueButton1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         continueButton1.setText("Continue");
         getContentPane().add(continueButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 560, 200, 35));
+
+        commentarea.setColumns(20);
+        commentarea.setRows(5);
+        jScrollPane1.setViewportView(commentarea);
+
+        getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 320, 380, 140));
+
+        jLabel1.setText("Write comments");
+        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 290, -1, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -116,8 +121,10 @@ public class ProductReviewsFrameforUSER extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton CancelButton2;
     private javax.swing.JLabel ProductreviewsLabel1;
-    private javax.swing.JTextField WritecommentsTextField1;
+    private javax.swing.JTextArea commentarea;
     private javax.swing.JButton continueButton1;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel productimageLabel1;
     private javax.swing.JTextField productnameTextField1;
     private javax.swing.JButton starButton1;
@@ -125,6 +132,5 @@ public class ProductReviewsFrameforUSER extends javax.swing.JFrame {
     private javax.swing.JButton starButton3;
     private javax.swing.JButton starButton4;
     private javax.swing.JButton starButton5;
-    private javax.swing.JLabel uploadeimage;
     // End of variables declaration//GEN-END:variables
 }

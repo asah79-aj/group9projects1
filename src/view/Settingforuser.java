@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
-
+import controller.CustomerNavigationController;
 /**
  *
  * @author ASUS
@@ -15,12 +15,17 @@ public class Settingforuser extends javax.swing.JFrame {
     /**
      * Creates new form Settingforuser
      */
-    public Settingforuser() {
+   public Settingforuser() {
     initComponents();
+
     setLocationRelativeTo(null);
+
+    // Connect customer sidebar and header navigation
+    connectCustomerNavigation();
+
+    // Connect settings functionality
     new controller.UserSettingsController(this);
 }
-    
     public javax.swing.JButton getLivechatButton() {
     return livechatButton;
 }
@@ -385,5 +390,25 @@ public javax.swing.JButton getHelpButton() {
 }
 public javax.swing.JButton getPrivacyButton() {
     return privacyButton;
+}
+private void connectCustomerNavigation() {
+
+    new CustomerNavigationController(
+        this,
+        Dashboardbutton1,
+        jCategoriesButton1,
+        productbutton1,
+        Mycartbutton1,
+        Wishlistbutton1,
+        Ordersbutton1,
+        Couponsbutton1,
+        ReturnandrefundsButton1,
+        Profilebutton1,
+        Settingsbutton1,
+        Logoutbutton1,
+        notificationButton1,
+        AccountButton1,
+        jButton3
+    );
 }
 }

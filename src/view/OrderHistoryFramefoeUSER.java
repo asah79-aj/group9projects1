@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
-
+import controller.OrderDetailsNavigationController;
 /**
  *
  * @author ASUS
@@ -17,6 +17,9 @@ public class OrderHistoryFramefoeUSER extends javax.swing.JFrame {
      */
     public OrderHistoryFramefoeUSER() {
         initComponents();
+        CancelButton2.addActionListener(e ->
+    OrderDetailsNavigationController.goBack(this)
+);
     }
 
     /**

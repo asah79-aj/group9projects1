@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
+import controller.CustomerNavigationController;
 import javax.swing.JScrollPane;
 import java.awt.Dimension;
 /**
@@ -16,12 +17,13 @@ public class ProductFeatureNew extends javax.swing.JFrame {
     /**
      * Creates new form ProductFeatureNew
      */
-   public ProductFeatureNew() {
+public ProductFeatureNew() {
     initComponents();
-    makeProductScrollable();
-    setLocationRelativeTo(null);
-}
 
+    setLocationRelativeTo(null);
+
+    connectCustomerNavigation();
+}
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -358,6 +360,25 @@ private void makeProductScrollable() {
     jPanel1.repaint();
 }
 
+private void connectCustomerNavigation() {
 
+    new CustomerNavigationController(
+        this,
+        Dashboardbutton1,
+        jCategoriesButton1,
+        productbutton1,
+        Mycartbutton1,
+        Wishlistbutton1,
+        Ordersbutton1,
+        Couponsbutton1,
+        ReturnandrefundsButton1,
+        Profilebutton1,
+        Settingsbutton1,
+        Logoutbutton1,
+        notificationButton1,
+        AccountButton1,
+        jButton3
+    );
+}
 
 }

@@ -5,6 +5,8 @@
 package view;
 import javax.swing.JScrollPane;
 import java.awt.Dimension;
+import controller.CouponNavigationController;
+import controller.CustomerNavigationController;
 /**
  *
  * @author ASUS
@@ -16,12 +18,46 @@ public class Couponsforuser_usedbutton extends javax.swing.JFrame {
     /**
      * Creates new form Couponsforuser_usedbutton
      */
- public Couponsforuser_usedbutton() {
+public Couponsforuser_usedbutton() {
     initComponents();
+
     makeCouponScrollable();
+
     setLocationRelativeTo(null);
+
+    connectCustomerNavigation();
+    connectCouponNavigation();
+}
+private void connectCustomerNavigation() {
+
+    new CustomerNavigationController(
+        this,
+        Dashboardbutton1,
+        jCategoriesButton1,
+        productbutton1,
+        Mycartbutton1,
+        Wishlistbutton1,
+        Ordersbutton1,
+        Couponsbutton1,
+        ReturnandrefundsButton1,
+        Profilebutton1,
+        Settingsbutton1,
+        Logoutbutton1,
+        notificationButton1,
+        AccountButton1,
+        jButton3
+    );
 }
 
+private void connectCouponNavigation() {
+
+    new CouponNavigationController(
+        this,
+        ActiveButton,
+        UsedButton,
+        ExpiredButton
+    );
+}
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
