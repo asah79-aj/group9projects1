@@ -23,7 +23,6 @@ public ADMINPROFILE() {
 
     // Close only Admin Profile, not the whole application.
 setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-    new controller.AdminProfileController(this);
 }
 
     /**
