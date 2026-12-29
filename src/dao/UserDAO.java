@@ -518,4 +518,31 @@ public boolean verifyCurrentPassword(int userId, String currentPassword) {
     }
 }
 
+    // GET TOTAL REGISTERED USERS
+    public int getTotalUsers() {
+
+        String sql = "SELECT COUNT(*) AS total FROM users";
+
+        try (Connection con = DataConnection.getConnection()) {
+
+            if (con == null) {
+                return 0;
+            }
+
+            try (PreparedStatement pst = con.prepareStatement(sql);
+                 ResultSet rs = pst.executeQuery()) {
+
+                if (rs.next()) {
+                    return rs.getInt("total");
+                }
+            }
+
+        } catch (SQLException e) {
+            System.out.println(
+                    "Get Total Users Error: " + e.getMessage());
+        }
+
+        return 0;
+    }
+
 }

@@ -12,7 +12,7 @@ import java.awt.Dimension;
 public class Dashboardforadmin extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Dashboardforadmin.class.getName());
-
+private controller.AdminDashboardController dashboardController;
     /**
      * Creates new form Dashboardforadmin
      */
@@ -369,6 +369,8 @@ private void makeDashboardScrollable() {
 
 // ADMIN DASHBOARD BUTTON GETTERS
 
+// ADMIN DASHBOARD BUTTON GETTERS
+
 public javax.swing.JButton getDashboardButton() {
     return Dashboardbutton1;
 }
@@ -420,8 +422,8 @@ public javax.swing.JButton getAccountButton() {
 public javax.swing.JButton getNotificationButton() {
     return jButton1;
 }
+
 public javax.swing.JLabel getTotalUsersLabel() {
     return totalusers;
 }
-private controller.AdminDashboardController dashboardController;
 }

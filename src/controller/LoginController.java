@@ -4,8 +4,6 @@ package controller;
 import model.LoginModel;
 import model.User;
 import model.UserSession;
-import model.AdminSession;
-import dao.AdminProfileDAO;
 
 import view.LoginFram;
 import view.SingnUpFram;
@@ -59,17 +57,6 @@ public class LoginController implements ActionListener {
 
             if (loginModel.isAdmin(email, password)) {
 
-                // Try to load admin database profile.
-                AdminProfileDAO.AdminProfile admin =
-                        loginModel.getAdminProfile(email);
-
-                // Store profile if available.
-                if (admin != null) {
-                    AdminSession.setCurrentAdmin(admin);
-                } else {
-                    AdminSession.clearSession();
-                }
-
                 UserSession.clearSession();
 
                 showMessage("Hello Chief, Welcome to NexaCart!");
@@ -84,13 +71,12 @@ public class LoginController implements ActionListener {
             return;
         }
 
-        // NORMAL USER LOGIN
+        // NORMAL CUSTOMER LOGIN
         User user = loginModel.loginUser(email, password);
 
         if (user != null) {
 
             UserSession.setCurrentUser(user);
-            AdminSession.clearSession();
 
             showMessage("Welcome to NexaCart!");
 
@@ -102,16 +88,19 @@ public class LoginController implements ActionListener {
         }
     }
 
+    // OPEN GOOGLE LOGIN
     public void openGoogleLogin() {
         new ContinuewithGooglefram().setVisible(true);
         view.dispose();
     }
 
+    // OPEN FORGOT PASSWORD
     public void openForgotPassword() {
         new ForgotpasswordwithemailFram().setVisible(true);
         view.dispose();
     }
 
+    // OPEN SIGNUP
     public void openSignup() {
         new SingnUpFram().setVisible(true);
         view.dispose();
@@ -130,3 +119,4 @@ public class LoginController implements ActionListener {
         );
     }
 }
+

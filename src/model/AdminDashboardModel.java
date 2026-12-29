@@ -1,13 +1,17 @@
 
 package model;
 
-import dao.AdminDashboardDAO;
+import dao.UserDAO;
 
 public class AdminDashboardModel {
 
-    private final AdminDashboardDAO dao = new AdminDashboardDAO();
+    private final UserDAO userDAO;
+
+    public AdminDashboardModel() {
+        this.userDAO = new UserDAO();
+    }
 
     public int getTotalUsers() {
-        return dao.getTotalUsers();
+        return userDAO.getTotalUsers();
     }
 }

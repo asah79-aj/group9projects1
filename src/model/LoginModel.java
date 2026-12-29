@@ -2,12 +2,10 @@
 package model;
 
 import dao.UserDAO;
-import dao.AdminProfileDAO;
 
 public class LoginModel {
 
     private final UserDAO userDAO;
-    private final AdminProfileDAO adminProfileDAO;
 
     private static final String ADMIN_EMAIL =
             "onlineshoppingnexcart@gmail.com";
@@ -17,7 +15,6 @@ public class LoginModel {
 
     public LoginModel() {
         userDAO = new UserDAO();
-        adminProfileDAO = new AdminProfileDAO();
     }
 
     // CHECK EMPTY FIELDS
@@ -47,12 +44,7 @@ public class LoginModel {
                 && password.equals(ADMIN_PASSWORD);
     }
 
-    // LOAD ADMIN DATABASE PROFILE
-    public AdminProfileDAO.AdminProfile getAdminProfile(String email) {
-        return adminProfileDAO.getAdminByEmail(email);
-    }
-
-    // NORMAL USER LOGIN
+    // NORMAL CUSTOMER LOGIN
     public User loginUser(String email, String password) {
         return userDAO.loginUser(email, password);
     }

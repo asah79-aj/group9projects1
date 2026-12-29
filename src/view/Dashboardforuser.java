@@ -380,7 +380,59 @@ public javax.swing.JButton getNotificationButton() {
 public javax.swing.JButton getSettingsButton() {
     return Settingsbutton1;
 }
+// CUSTOMER NAVIGATION BUTTONS
+public javax.swing.JButton getDashboardButton() {
+    return Dashboardbutton1;
+}
 
+public javax.swing.JButton getCategoriesSidebarButton() {
+    return jCategoriesButton1;
+}
+
+public javax.swing.JButton getProductsButton() {
+    return productbutton1;
+}
+
+public javax.swing.JButton getCartButton() {
+    return Mycartbutton1;
+}
+
+public javax.swing.JButton getWishlistButton() {
+    return Wishlistbutton1;
+}
+
+public javax.swing.JButton getOrdersButton() {
+    return Ordersbutton1;
+}
+
+public javax.swing.JButton getCouponsSidebarButton() {
+    return Couponsbutton1;
+}
+
+public javax.swing.JButton getReturnsButton() {
+    return ReturnandrefundsButton1;
+}
+
+public javax.swing.JButton getLogoutButton() {
+    return Logoutbutton1;
+}
+
+// DASHBOARD SHORTCUT BUTTONS
+public javax.swing.JButton getCategoriesShortcutButton() {
+    return CategoriesButton4;
+}
+
+public javax.swing.JButton getOrdersShortcutButton() {
+    return MyordersButton1;
+}
+
+public javax.swing.JButton getWishlistShortcutButton() {
+    return WhislistButton2;
+}
+
+public javax.swing.JButton getCouponsShortcutButton() {
+    return CouponsButton3;
+}
 
 
 }
