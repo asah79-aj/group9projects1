@@ -5,7 +5,8 @@ import dao.WishlistDAO;
 import model.Product;
 import model.UserSession;
 import view.Whislistforuserframe;
-
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
@@ -153,11 +154,50 @@ public class WishlistController {
                 }
             }
         });
-
         card.add(imageLabel, BorderLayout.NORTH);
-        card.add(infoPanel, BorderLayout.CENTER);
-        card.add(removeButton, BorderLayout.SOUTH);
+card.add(infoPanel, BorderLayout.CENTER);
+card.add(removeButton, BorderLayout.SOUTH);
 
-        view.getWishlistItemsPanel().add(card);
+// Make product card clickable
+card.setCursor(new Cursor(Cursor.HAND_CURSOR));
+imageLabel.setCursor(new Cursor(Cursor.HAND_CURSOR));
+infoPanel.setCursor(new Cursor(Cursor.HAND_CURSOR));
+
+// Open product details when customer clicks the product
+card.addMouseListener(new MouseAdapter() {
+    @Override
+    public void mouseClicked(MouseEvent e) {
+        openProductDetails(product);
     }
+});
+
+imageLabel.addMouseListener(new MouseAdapter() {
+    @Override
+    public void mouseClicked(MouseEvent e) {
+        openProductDetails(product);
+    }
+});
+
+infoPanel.addMouseListener(new MouseAdapter() {
+    @Override
+    public void mouseClicked(MouseEvent e) {
+        openProductDetails(product);
+    }
+});
+
+view.getWishlistItemsPanel().add(card);
+
+        
+    }
+    private void openProductDetails(Product product) {
+
+    view.ProductDetails details = new view.ProductDetails();
+
+    details.setProduct(product);
+
+    details.setLocationRelativeTo(null);
+    details.setVisible(true);
+
+    view.dispose();
+}
 }

@@ -3,7 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
-
+import model.Product;
+import model.ShippingInfo;
 /**
  *
  * @author ASUS
@@ -15,10 +16,40 @@ public class PaymentsforUser extends javax.swing.JFrame {
     /**
      * Creates new form PaymentsfoUser
      */
-    public PaymentsforUser() {
-        initComponents();
-    }
+   private Product checkoutProduct;
+private ShippingInfo shippingInfo;
+private String checkoutColour = "";
+private int checkoutQuantity = 1;
 
+public PaymentsforUser() {
+    this((ShippingInfo) null);
+}
+
+public PaymentsforUser(ShippingInfo shippingInfo) {
+    initComponents();
+
+    this.shippingInfo = shippingInfo;
+
+    setLocationRelativeTo(null);
+    setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+
+    new controller.PaymentController(this);
+}
+
+public PaymentsforUser(ShippingInfo shippingInfo, Product product,
+                       String colour, int quantity) {
+    initComponents();
+
+    this.shippingInfo = shippingInfo;
+    this.checkoutProduct = product;
+    this.checkoutColour = colour;
+    this.checkoutQuantity = quantity;
+
+    setLocationRelativeTo(null);
+    setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+
+    new controller.PaymentController(this, product, colour, quantity);
+}
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -60,17 +91,18 @@ public class PaymentsforUser extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         tableoderselectTable1 = new javax.swing.JTable();
         OrdersummaryLabel1 = new javax.swing.JLabel();
-        SubtotalTextField1 = new javax.swing.JTextField();
         priceofSubtotalTextField2 = new javax.swing.JTextField();
-        DeliveryTextField3 = new javax.swing.JTextField();
         priceofDeliveryTextField4 = new javax.swing.JTextField();
-        DiscountTextField5 = new javax.swing.JTextField();
         priceofDiscountTextField6 = new javax.swing.JTextField();
-        totalTextField1 = new javax.swing.JTextField();
         priceofTotalTextField1 = new javax.swing.JTextField();
         paybuttonandcomfirmButton1 = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
         jTextField1 = new javax.swing.JTextField();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        jLabel5 = new javax.swing.JLabel();
+        jLabel6 = new javax.swing.JLabel();
+        Cancel = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -186,7 +218,15 @@ public class PaymentsforUser extends javax.swing.JFrame {
             new String [] {
                 "", ""
             }
-        ));
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
         jScrollPane1.setViewportView(tableoderselectTable1);
 
         jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 30, 300, 140));
@@ -195,32 +235,19 @@ public class PaymentsforUser extends javax.swing.JFrame {
         OrdersummaryLabel1.setText("Order summary");
         jPanel1.add(OrdersummaryLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, -1, -1));
 
-        SubtotalTextField1.setBackground(new java.awt.Color(181, 212, 243));
-        SubtotalTextField1.setText("Subtotal");
-        jPanel1.add(SubtotalTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 240, -1, 20));
-
+        priceofSubtotalTextField2.setEditable(false);
         priceofSubtotalTextField2.setBackground(new java.awt.Color(197, 221, 245));
         jPanel1.add(priceofSubtotalTextField2, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 240, 80, -1));
 
-        DeliveryTextField3.setBackground(new java.awt.Color(151, 195, 239));
-        DeliveryTextField3.setText("Delivery");
-        DeliveryTextField3.addActionListener(this::DeliveryTextField3ActionPerformed);
-        jPanel1.add(DeliveryTextField3, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 270, -1, -1));
-
+        priceofDeliveryTextField4.setEditable(false);
         priceofDeliveryTextField4.setBackground(new java.awt.Color(181, 211, 242));
         jPanel1.add(priceofDeliveryTextField4, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 270, 80, -1));
 
-        DiscountTextField5.setBackground(new java.awt.Color(185, 216, 248));
-        DiscountTextField5.setText("Discount");
-        jPanel1.add(DiscountTextField5, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 310, -1, -1));
-
+        priceofDiscountTextField6.setEditable(false);
         priceofDiscountTextField6.setBackground(new java.awt.Color(175, 207, 239));
         jPanel1.add(priceofDiscountTextField6, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 310, 80, -1));
 
-        totalTextField1.setBackground(new java.awt.Color(184, 216, 248));
-        totalTextField1.setText("Total");
-        jPanel1.add(totalTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 350, -1, -1));
-
+        priceofTotalTextField1.setEditable(false);
         priceofTotalTextField1.setBackground(new java.awt.Color(183, 219, 255));
         jPanel1.add(priceofTotalTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 350, 90, -1));
 
@@ -234,6 +261,21 @@ public class PaymentsforUser extends javax.swing.JFrame {
 
         jTextField1.setText("Apply Promo code");
         jPanel1.add(jTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 210, -1, -1));
+
+        jLabel2.setText("Subtotal");
+        jPanel1.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 240, -1, -1));
+
+        jLabel4.setText("Delivery");
+        jPanel1.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 270, -1, -1));
+
+        jLabel5.setText("Discount");
+        jPanel1.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 300, -1, -1));
+
+        jLabel6.setText("Total");
+        jPanel1.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 340, -1, -1));
+
+        Cancel.setText("Cancel");
+        jPanel1.add(Cancel, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 460, -1, -1));
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 140, 320, 520));
 
@@ -251,10 +293,6 @@ public class PaymentsforUser extends javax.swing.JFrame {
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton3ActionPerformed
-
-    private void DeliveryTextField3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DeliveryTextField3ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_DeliveryTextField3ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -283,14 +321,12 @@ public class PaymentsforUser extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton AccountButton1;
+    private javax.swing.JButton Cancel;
     private javax.swing.JLabel CreditandDebitcardLabel1;
-    private javax.swing.JTextField DeliveryTextField3;
-    private javax.swing.JTextField DiscountTextField5;
     private javax.swing.JLabel KhaltiLabel1;
     private javax.swing.JLabel KhaltipromoLabel1;
     private javax.swing.JLabel OrdersummaryLabel1;
     private javax.swing.JLabel PaymentLabel;
-    private javax.swing.JTextField SubtotalTextField1;
     private javax.swing.JPanel cardPanel2;
     private javax.swing.JPanel cashondelivaryPanel1;
     private javax.swing.JLabel cashondeliveryLabel1;
@@ -299,7 +335,11 @@ public class PaymentsforUser extends javax.swing.JFrame {
     private javax.swing.JPanel headPanel4;
     private javax.swing.JButton jButton3;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTextField jTextField1;
@@ -324,6 +364,48 @@ public class PaymentsforUser extends javax.swing.JFrame {
     private javax.swing.JButton selectesewaButton1;
     private javax.swing.JButton selectkhaltiButton1;
     private javax.swing.JTable tableoderselectTable1;
-    private javax.swing.JTextField totalTextField1;
     // End of variables declaration//GEN-END:variables
+public javax.swing.JButton getEsewaButton() {
+    return selectesewaButton1;
+}
+
+public javax.swing.JButton getKhaltiButton() {
+    return selectkhaltiButton1;
+}
+
+public javax.swing.JButton getCashOnDeliveryButton() {
+    return selectcashondeliveryButton2;
+}
+
+public javax.swing.JButton getCardButton() {
+    return selectcardButton1;
+}
+
+public javax.swing.JButton getPayButton() {
+    return paybuttonandcomfirmButton1;
+}
+
+public javax.swing.JButton getCancelButton() {
+    return Cancel;
+}
+
+public javax.swing.JTable getOrderTable() {
+    return tableoderselectTable1;
+}
+
+public javax.swing.JTextField getSubtotalField() {
+    return priceofSubtotalTextField2;
+}
+
+public javax.swing.JTextField getDeliveryField() {
+    return priceofDeliveryTextField4;
+}
+
+public javax.swing.JTextField getDiscountField() {
+    return priceofDiscountTextField6;
+}
+
+public javax.swing.JTextField getTotalField() {
+    return priceofTotalTextField1;
+}
 }

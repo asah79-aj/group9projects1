@@ -24,8 +24,9 @@ public Shoppingcartforuser() {
 
     setLocationRelativeTo(null);
 
-    // Connect customer sidebar and header navigation
     connectCustomerNavigation();
+
+    new controller.CartController(this);
 }
     /**
      * This method is called from within the constructor to initialize the form.
@@ -59,6 +60,7 @@ public Shoppingcartforuser() {
         mycartPanel1 = new javax.swing.JPanel();
         MycartLabel2 = new javax.swing.JLabel();
         fulldetailcartPanel1 = new javax.swing.JPanel();
+        BUYALL = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -188,10 +190,13 @@ public Shoppingcartforuser() {
 
         MycartLabel2.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         MycartLabel2.setText("My cart");
-        mycartPanel1.add(MycartLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, -1, -1));
+        mycartPanel1.add(MycartLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, -1, -1));
 
         fulldetailcartPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
         mycartPanel1.add(fulldetailcartPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 60, 610, 90));
+
+        BUYALL.setText("BUY ALL");
+        mycartPanel1.add(BUYALL, new org.netbeans.lib.awtextra.AbsoluteConstraints(520, 20, -1, -1));
 
         getContentPane().add(mycartPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 60, 650, 640));
 
@@ -261,6 +266,7 @@ public Shoppingcartforuser() {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton AccountButton1;
+    private javax.swing.JButton BUYALL;
     private javax.swing.JButton Couponsbutton1;
     private javax.swing.JButton Dashboardbutton1;
     private javax.swing.JButton Logoutbutton1;
@@ -343,5 +349,12 @@ private void connectCustomerNavigation() {
         jButton3
     );
 }
+public javax.swing.JPanel getCartItemsPanel() {
+    return fulldetailcartPanel1;
+}
+public javax.swing.JButton getBuyAllButton() {
+    return BUYALL;
+}
+
 }
 

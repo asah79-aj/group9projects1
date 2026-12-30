@@ -15,11 +15,14 @@
             <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/CustomerProductController.java</file>
             <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/ProductDetails.java</file>
             <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/ProductDetailsController.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/Whislistforuserframe.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/dao/WishlistDAO.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/model/WishlistModel.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/WishlistController.java</file>
             <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/Shoppingcartforuser.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/model/CartItem.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/CheckoutForUSER.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/view/PaymentsforUser.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/CheckoutController.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/model/ShippingInfo.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/PaymentController.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/group9projects1/src/controller/CartController.java</file>
         </group>
     </open-files>
 </project-private>

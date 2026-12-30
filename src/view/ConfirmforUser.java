@@ -46,7 +46,6 @@ public class ConfirmforUser extends javax.swing.JFrame {
         ContinueshoppingButton1 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(810, 730));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         headPanel4.setBackground(new java.awt.Color(255, 255, 255));
@@ -81,7 +80,7 @@ public class ConfirmforUser extends javax.swing.JFrame {
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {"Order number", null},
-                {"Date", null},
+                {"Date", ""},
                 {"Payment method", null},
                 {"Estimated delivery", null},
                 {"Delivery address", null},
@@ -94,11 +93,20 @@ public class ConfirmforUser extends javax.swing.JFrame {
             new String [] {
                 "", ""
             }
-        ));
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
         jScrollPane1.setViewportView(jTable1);
 
         jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 10, 440, 360));
 
+        TotalpaidTextField1.setEditable(false);
         TotalpaidTextField1.setBackground(new java.awt.Color(192, 219, 245));
         TotalpaidTextField1.setText("Total paid");
         jPanel1.add(TotalpaidTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 380, -1, -1));
