@@ -429,6 +429,8 @@ public javax.swing.JTextField getSearchField() {
 }
 public void setSelectedCategory(String category) {
     this.selectedCategory = category;
+
+    getCategoryComboBox().setSelectedItem(category);
 }
 
 public String getSelectedCategory() {

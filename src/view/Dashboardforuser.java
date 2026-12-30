@@ -19,6 +19,7 @@ public class Dashboardforuser extends javax.swing.JFrame {
      */
    public Dashboardforuser() {
     initComponents();
+    new controller.CustomerDashboardShortcutController(this);
 
     dashboardScroll = new JScrollPane(dhasboardPanel1);
 
@@ -99,10 +100,8 @@ public javax.swing.JButton getNotificationButton() {
         popularproductsPanel1 = new javax.swing.JPanel();
         popularproductsPanel2 = new javax.swing.JPanel();
         popularproductsPanel3 = new javax.swing.JPanel();
-        offersbannerLabel = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(810, 730));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         sidepanel1.setBackground(new java.awt.Color(255, 255, 255));
@@ -268,9 +267,6 @@ public javax.swing.JButton getNotificationButton() {
         popularproductsPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
         dhasboardPanel1.add(popularproductsPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 210, 200, 170));
 
-        offersbannerLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/nexacart_offer_580x130.png banner.png"))); // NOI18N
-        dhasboardPanel1.add(offersbannerLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 410, 580, 120));
-
         getContentPane().add(dhasboardPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 60, 650, 640));
 
         pack();
@@ -374,7 +370,6 @@ public javax.swing.JButton getNotificationButton() {
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel logoLabel4;
     private javax.swing.JButton notificationButton1;
-    private javax.swing.JLabel offersbannerLabel;
     private javax.swing.JPanel popularproductsPanel1;
     private javax.swing.JPanel popularproductsPanel2;
     private javax.swing.JPanel popularproductsPanel3;
