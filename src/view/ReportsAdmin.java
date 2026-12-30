@@ -39,6 +39,11 @@ public class ReportsAdmin extends javax.swing.JFrame {
         Logoutbutton1
     );
     new controller.FeedbackAdminController(this);
+    new controller.AdminHeaderController(
+        this,
+        AccountButton1,
+        jButton1
+);
 }
 
     /**

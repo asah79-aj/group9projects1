@@ -39,6 +39,11 @@ public class ReturnAdmin extends javax.swing.JFrame {
         Logoutbutton1
     );
     new controller.AdminReturnController(this);
+    new controller.AdminHeaderController(
+        this,
+        AccountButton1,
+        jButton1
+);
 }
     /**
      * This method is called from within the constructor to initialize the form.

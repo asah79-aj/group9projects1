@@ -44,6 +44,11 @@ public Dashboardforadmin() {
         Settingsbutton1,
         Logoutbutton1
     );
+    new controller.AdminHeaderController(
+        this,
+        AccountButton1,
+        jButton1
+);
 }
 
     /**

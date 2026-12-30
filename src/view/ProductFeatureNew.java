@@ -11,7 +11,7 @@ import java.awt.Dimension;
  * @author gauravdangol
  */
 public class ProductFeatureNew extends javax.swing.JFrame {
-    
+    private String selectedCategory = "All Categories";
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ProductFeatureNew.class.getName());
 
     /**
@@ -427,7 +427,13 @@ public javax.swing.JTextField getPriceLabel() {
 public javax.swing.JTextField getSearchField() {
     return searchField4;
 }
+public void setSelectedCategory(String category) {
+    this.selectedCategory = category;
+}
 
+public String getSelectedCategory() {
+    return selectedCategory;
+}
 
 
 }

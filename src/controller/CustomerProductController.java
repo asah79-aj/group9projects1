@@ -55,6 +55,14 @@ public class CustomerProductController {
         for (String category : categories) {
             combo.addItem(category);
         }
+        for (String category : categories) {
+    combo.addItem(category);
+}
+        String selectedCategory = view.getSelectedCategory();
+
+if (selectedCategory != null) {
+    combo.setSelectedItem(selectedCategory);
+}
     }
 
     private void setupPriceRange() {

@@ -39,6 +39,11 @@ public class UsersADMIN extends javax.swing.JFrame {
         Logoutbutton1
     );
     new controller.UsersAdminController(this);
+    new controller.AdminHeaderController(
+        this,
+        AccountButton1,
+        jButton1
+);
 }
 
     /**

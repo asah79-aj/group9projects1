@@ -21,6 +21,7 @@ public Categoriesforusers() {
     initComponents();
     makeCategoriesScrollable();
     connectCustomerNavigation();
+    new controller.CustomerCategoryController(this);
     setLocationRelativeTo(null);
 }
 
@@ -364,6 +365,28 @@ private void connectCustomerNavigation() {
         jButton3
     );
 }
+public javax.swing.JButton getElectronicsButton() {
+    return ElectronicsButton1;
+}
 
+public javax.swing.JButton getFashionButton() {
+    return FashaionButton7;
+}
+
+public javax.swing.JButton getGroceriesButton() {
+    return GroceriesButton2;
+}
+
+public javax.swing.JButton getBooksButton() {
+    return BooksButton4;
+}
+
+public javax.swing.JButton getSportsButton() {
+    return SportsButton5;
+}
+
+public javax.swing.JButton getHomeButton() {
+    return HomeButton6;
+}
 
 }

@@ -42,6 +42,11 @@ new controller.ProductPageController(this);
         Settingsbutton1,
         Logoutbutton1
     );
+    new controller.AdminHeaderController(
+        this,
+        AccountButton1,
+        jButton1
+);
 }
     /**
      * This method is called from within the constructor to initialize the form.

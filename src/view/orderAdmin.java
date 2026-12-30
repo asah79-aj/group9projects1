@@ -40,6 +40,11 @@ public class orderAdmin extends javax.swing.JFrame {
         Logoutbutton1
     );
     new AdminOrdersController(this);
+    new controller.AdminHeaderController(
+        this,
+        AccountButton1,
+        jButton1
+);
 }
 
     /**

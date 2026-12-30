@@ -5,12 +5,15 @@ import view.Dashboardforadmin;
 import view.OrderSalesChart;
 import java.util.List;
 import model.Payment;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 
 public class AdminDashboardController {
 
     private final Dashboardforadmin view;
     private final AdminDashboardModel model;
     private OrderSalesChart salesChart;
+    private javax.swing.Timer refreshTimer;
 
     public AdminDashboardController(Dashboardforadmin view) {
 
@@ -38,6 +41,25 @@ view.getOverallSalesChartPanel().revalidate();
 view.getOverallSalesChartPanel().repaint();
 
 loadSalesChart();
+// Automatically refresh dashboard every 10 seconds
+refreshTimer = new javax.swing.Timer(10000, e -> {
+
+    loadDashboardData();
+    loadSalesChart();
+
+});
+
+refreshTimer.start();
+
+// Stop timer when dashboard closes
+view.addWindowListener(new WindowAdapter() {
+
+    @Override
+    public void windowClosed(WindowEvent e) {
+        refreshTimer.stop();
+    }
+
+});
     }
 
     private void loadDashboardData() {
