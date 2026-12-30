@@ -8,6 +8,8 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class UserDAO {
 
@@ -27,11 +29,9 @@ public class UserDAO {
 
         try (PreparedStatement pst = con.prepareStatement(sql)) {
 
-            if (email != null && !email.trim().isEmpty()) {
-                pst.setString(1, email.trim());
-            } else {
-                pst.setString(1, phone.trim());
-            }
+            pst.setString(1,
+                    email != null && !email.trim().isEmpty()
+                    ? email.trim() : phone.trim());
 
             try (ResultSet rs = pst.executeQuery()) {
                 if (rs.next()) {
@@ -43,12 +43,12 @@ public class UserDAO {
         return -1;
     }
 
-    // REGISTER USER
+    // REGISTER CUSTOMER
     public boolean registerUser(User user) {
 
         String sql = "INSERT INTO users "
-                + "(full_name, email, phone, password) "
-                + "VALUES (?, ?, ?, ?)";
+                + "(full_name, email, phone, password, role, status) "
+                + "VALUES (?, ?, ?, ?, 'Customer', 'Active')";
 
         try (Connection con = DataConnection.getConnection()) {
 
@@ -72,11 +72,12 @@ public class UserDAO {
         }
     }
 
-    // LOGIN USER
+    // LOGIN CUSTOMER OR ADMIN
     public User loginUser(String email, String password) {
 
         String sql = "SELECT * FROM users "
-                + "WHERE email = ? AND password = ?";
+                + "WHERE email = ? AND password = ? "
+                + "AND status = 'Active'";
 
         try (Connection con = DataConnection.getConnection()) {
 
@@ -100,6 +101,8 @@ public class UserDAO {
                         user.setEmail(rs.getString("email"));
                         user.setPhone(rs.getString("phone"));
                         user.setPassword(rs.getString("password"));
+                        user.setRole(rs.getString("role"));
+                        user.setStatus(rs.getString("status"));
 
                         return user;
                     }
@@ -116,7 +119,7 @@ public class UserDAO {
     // CHECK EMAIL
     public boolean emailExists(String email) {
 
-        String sql = "SELECT email FROM users WHERE email = ?";
+        String sql = "SELECT id FROM users WHERE email = ?";
 
         try (Connection con = DataConnection.getConnection()) {
 
@@ -190,7 +193,6 @@ public class UserDAO {
                 return false;
             }
 
-            // CHECK CURRENT PASSWORD
             try (PreparedStatement pst =
                     con.prepareStatement(currentSql)) {
 
@@ -204,7 +206,6 @@ public class UserDAO {
                 }
             }
 
-            // CHECK PREVIOUS PASSWORDS
             try (PreparedStatement pst =
                     con.prepareStatement(historySql)) {
 
@@ -217,8 +218,7 @@ public class UserDAO {
             }
 
         } catch (SQLException e) {
-            System.out.println(
-                    "Password History Error: " + e.getMessage());
+            System.out.println("Password History Error: " + e.getMessage());
         }
 
         return false;
@@ -252,7 +252,6 @@ public class UserDAO {
 
             if (userId == -1) {
                 con.rollback();
-                System.out.println("Password Update: User not found.");
                 return false;
             }
 
@@ -278,7 +277,6 @@ public class UserDAO {
                 return false;
             }
 
-            // SAVE OLD PASSWORD
             try (PreparedStatement pst =
                     con.prepareStatement(historySql)) {
 
@@ -287,38 +285,30 @@ public class UserDAO {
                 pst.executeUpdate();
             }
 
-            // UPDATE NEW PASSWORD
             try (PreparedStatement pst =
                     con.prepareStatement(updateSql)) {
 
                 pst.setString(1, newPassword);
                 pst.setInt(2, userId);
 
-                int rows = pst.executeUpdate();
-
-                if (rows > 0) {
+                if (pst.executeUpdate() > 0) {
                     con.commit();
-                    System.out.println(
-                            "Password updated successfully!");
                     return true;
-                } else {
-                    con.rollback();
-                    return false;
                 }
+
+                con.rollback();
+                return false;
             }
 
         } catch (SQLException e) {
 
-            System.out.println(
-                    "Update Password Error: " + e.getMessage());
+            System.out.println("Update Password Error: " + e.getMessage());
 
             if (con != null) {
                 try {
                     con.rollback();
-                } catch (SQLException rollbackError) {
-                    System.out.println(
-                            "Rollback Error: "
-                            + rollbackError.getMessage());
+                } catch (SQLException ex) {
+                    System.out.println("Rollback Error: " + ex.getMessage());
                 }
             }
 
@@ -331,8 +321,7 @@ public class UserDAO {
                     con.setAutoCommit(true);
                     con.close();
                 } catch (SQLException e) {
-                    System.out.println(
-                            "Database Close Error: " + e.getMessage());
+                    System.out.println("Database Close Error: " + e.getMessage());
                 }
             }
         }
@@ -414,7 +403,7 @@ public class UserDAO {
         }
     }
 
-    // SAVE PROFILE PHOTO IN DATABASE
+    // SAVE PROFILE PHOTO
     public boolean saveProfilePicture(int userId, byte[] imageData) {
 
         String sql = "UPDATE users SET profile_picture = ? WHERE id = ?";
@@ -439,7 +428,7 @@ public class UserDAO {
         }
     }
 
-    // LOAD PROFILE PHOTO FROM DATABASE
+    // LOAD PROFILE PHOTO
     public byte[] getProfilePicture(int userId) {
 
         String sql = "SELECT profile_picture FROM users WHERE id = ?";
@@ -468,57 +457,59 @@ public class UserDAO {
 
         return null;
     }
-// REMOVE PROFILE PHOTO FROM DATABASE
-public boolean removeProfilePicture(int userId) {
 
-    String sql = "UPDATE users SET profile_picture = NULL WHERE id = ?";
+    // REMOVE PROFILE PHOTO
+    public boolean removeProfilePicture(int userId) {
 
-    try (Connection con = DataConnection.getConnection()) {
+        String sql = "UPDATE users SET profile_picture = NULL WHERE id = ?";
 
-        if (con == null) {
-            return false;
-        }
+        try (Connection con = DataConnection.getConnection()) {
 
-        try (PreparedStatement pst = con.prepareStatement(sql)) {
-
-            pst.setInt(1, userId);
-
-            return pst.executeUpdate() > 0;
-        }
-
-    } catch (SQLException e) {
-        System.out.println("Remove Profile Picture Error: " + e.getMessage());
-        return false;
-    }
-}
-// VERIFY CURRENT PASSWORD FOR LOGGED-IN USER
-public boolean verifyCurrentPassword(int userId, String currentPassword) {
-
-    String sql = "SELECT id FROM users WHERE id = ? AND password = ?";
-
-    try (Connection con = DataConnection.getConnection()) {
-
-        if (con == null) {
-            return false;
-        }
-
-        try (PreparedStatement pst = con.prepareStatement(sql)) {
-
-            pst.setInt(1, userId);
-            pst.setString(2, currentPassword);
-
-            try (ResultSet rs = pst.executeQuery()) {
-                return rs.next();
+            if (con == null) {
+                return false;
             }
+
+            try (PreparedStatement pst = con.prepareStatement(sql)) {
+
+                pst.setInt(1, userId);
+
+                return pst.executeUpdate() > 0;
+            }
+
+        } catch (SQLException e) {
+            System.out.println("Remove Profile Picture Error: " + e.getMessage());
+            return false;
         }
-
-    } catch (SQLException e) {
-        System.out.println("Verify Password Error: " + e.getMessage());
-        return false;
     }
-}
 
-    // GET TOTAL REGISTERED USERS
+    // VERIFY CURRENT PASSWORD
+    public boolean verifyCurrentPassword(int userId, String currentPassword) {
+
+        String sql = "SELECT id FROM users WHERE id = ? AND password = ?";
+
+        try (Connection con = DataConnection.getConnection()) {
+
+            if (con == null) {
+                return false;
+            }
+
+            try (PreparedStatement pst = con.prepareStatement(sql)) {
+
+                pst.setInt(1, userId);
+                pst.setString(2, currentPassword);
+
+                try (ResultSet rs = pst.executeQuery()) {
+                    return rs.next();
+                }
+            }
+
+        } catch (SQLException e) {
+            System.out.println("Verify Password Error: " + e.getMessage());
+            return false;
+        }
+    }
+
+    // GET TOTAL USERS
     public int getTotalUsers() {
 
         String sql = "SELECT COUNT(*) AS total FROM users";
@@ -538,11 +529,168 @@ public boolean verifyCurrentPassword(int userId, String currentPassword) {
             }
 
         } catch (SQLException e) {
-            System.out.println(
-                    "Get Total Users Error: " + e.getMessage());
+            System.out.println("Get Total Users Error: " + e.getMessage());
         }
 
         return 0;
     }
 
+    // ADD NEW ADMIN
+    public boolean addAdmin(String fullName, String email, String password) {
+
+        String sql = "INSERT INTO users "
+                + "(full_name, email, phone, password, role, status) "
+                + "VALUES (?, ?, '', ?, 'Admin', 'Active')";
+
+        try (Connection con = DataConnection.getConnection()) {
+
+            if (con == null) {
+                return false;
+            }
+
+            try (PreparedStatement pst = con.prepareStatement(sql)) {
+
+                pst.setString(1, fullName.trim());
+                pst.setString(2, email.trim());
+                pst.setString(3, password);
+
+                return pst.executeUpdate() > 0;
+            }
+
+        } catch (SQLException e) {
+            System.out.println("Add Admin Error: " + e.getMessage());
+            return false;
+        }
+    }
+
+    // GET ALL CUSTOMERS AND ADMINS
+    public List<User> getAllUsers() {
+
+        List<User> users = new ArrayList<>();
+
+        String sql = "SELECT id, full_name, email, phone, role, status "
+                + "FROM users ORDER BY id DESC";
+
+        try (Connection con = DataConnection.getConnection()) {
+
+            if (con == null) {
+                return users;
+            }
+
+            try (PreparedStatement pst = con.prepareStatement(sql);
+                 ResultSet rs = pst.executeQuery()) {
+
+                while (rs.next()) {
+
+                    User user = new User();
+
+                    user.setId(rs.getInt("id"));
+                    user.setFullName(rs.getString("full_name"));
+                    user.setEmail(rs.getString("email"));
+                    user.setPhone(rs.getString("phone"));
+                    user.setRole(rs.getString("role"));
+                    user.setStatus(rs.getString("status"));
+
+                    users.add(user);
+                }
+            }
+
+        } catch (SQLException e) {
+            System.out.println("Get All Users Error: " + e.getMessage());
+        }
+
+        return users;
+    }
+
+    // PERMANENTLY DELETE USER
+    public boolean deleteUser(int userId, int currentAdminId) {
+
+        if (userId == currentAdminId) {
+            System.out.println("You cannot delete your own account.");
+            return false;
+        }
+
+        Connection con = null;
+
+        try {
+            con = DataConnection.getConnection();
+
+            if (con == null) {
+                return false;
+            }
+
+            con.setAutoCommit(false);
+
+            // Only allow deletion of an account, not an arbitrary ID.
+            String checkSql =
+                    "SELECT id FROM users WHERE id = ?";
+
+            try (PreparedStatement pst =
+                    con.prepareStatement(checkSql)) {
+
+                pst.setInt(1, userId);
+
+                try (ResultSet rs = pst.executeQuery()) {
+                    if (!rs.next()) {
+                        con.rollback();
+                        return false;
+                    }
+                }
+            }
+
+            // Remove password history first.
+            String historySql =
+                    "DELETE FROM password_history WHERE user_id = ?";
+
+            try (PreparedStatement pst =
+                    con.prepareStatement(historySql)) {
+
+                pst.setInt(1, userId);
+                pst.executeUpdate();
+            }
+
+            // Delete account.
+            String deleteSql =
+                    "DELETE FROM users WHERE id = ?";
+
+            try (PreparedStatement pst =
+                    con.prepareStatement(deleteSql)) {
+
+                pst.setInt(1, userId);
+
+                if (pst.executeUpdate() > 0) {
+                    con.commit();
+                    return true;
+                }
+
+                con.rollback();
+                return false;
+            }
+
+        } catch (SQLException e) {
+
+            System.out.println("Delete User Error: " + e.getMessage());
+
+            if (con != null) {
+                try {
+                    con.rollback();
+                } catch (SQLException ex) {
+                    System.out.println("Rollback Error: " + ex.getMessage());
+                }
+            }
+
+            return false;
+
+        } finally {
+
+            if (con != null) {
+                try {
+                    con.setAutoCommit(true);
+                    con.close();
+                } catch (SQLException e) {
+                    System.out.println("Database Close Error: " + e.getMessage());
+                }
+            }
+        }
+    }
 }

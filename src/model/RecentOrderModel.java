@@ -19,6 +19,10 @@ public class RecentOrderModel {
     private String deliveryAddress;
     private Date estimatedDeliveryDate;
 
+    // COUPON DETAILS
+    private String promoCode;
+    private double discountAmount;
+
     public RecentOrderModel() {
     }
 
@@ -117,4 +121,23 @@ public class RecentOrderModel {
     public void setEstimatedDeliveryDate(Date estimatedDeliveryDate) {
         this.estimatedDeliveryDate = estimatedDeliveryDate;
     }
+
+    // PROMO CODE
+    public String getPromoCode() {
+        return promoCode;
+    }
+
+    public void setPromoCode(String promoCode) {
+        this.promoCode = promoCode;
+    }
+
+    // DISCOUNT AMOUNT
+    public double getDiscountAmount() {
+        return discountAmount;
+    }
+
+    public void setDiscountAmount(double discountAmount) {
+        this.discountAmount = discountAmount;
+    }
+
 }

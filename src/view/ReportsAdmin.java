@@ -38,6 +38,7 @@ public class ReportsAdmin extends javax.swing.JFrame {
         Settingsbutton1,
         Logoutbutton1
     );
+    new controller.FeedbackAdminController(this);
 }
 
     /**
@@ -194,21 +195,21 @@ public class ReportsAdmin extends javax.swing.JFrame {
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null}
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
             },
             new String [] {
-                "S.N", "customer", "reports", "feedback", "describe ", "satutus", "rating"
+                "S.N", "customer", "Feedback Type", "Description", "Submitted Date"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, true, false
+                false, false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -293,4 +294,7 @@ public class ReportsAdmin extends javax.swing.JFrame {
     private javax.swing.JPanel sidepanel1;
     private javax.swing.JButton usersButton5;
     // End of variables declaration//GEN-END:variables
+public javax.swing.JTable getFeedbackTable() {
+    return jTable1;
+}
 }

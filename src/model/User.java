@@ -9,6 +9,8 @@ public class User {
     private String phone;
     private String password;
     private String deliveryAddress;
+    private String role;
+    private String status;
 
     public User() {
     }
@@ -20,6 +22,8 @@ public class User {
         this.email = email;
         this.phone = phone;
         this.password = password;
+        this.role = "Customer";
+        this.status = "Active";
     }
 
     public int getId() {
@@ -68,5 +72,21 @@ public class User {
 
     public void setDeliveryAddress(String deliveryAddress) {
         this.deliveryAddress = deliveryAddress;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
 }

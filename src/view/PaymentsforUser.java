@@ -88,8 +88,6 @@ public PaymentsforUser(ShippingInfo shippingInfo, Product product,
         CreditandDebitcardLabel1 = new javax.swing.JLabel();
         promocardLabel1 = new javax.swing.JLabel();
         jPanel1 = new javax.swing.JPanel();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        tableoderselectTable1 = new javax.swing.JTable();
         OrdersummaryLabel1 = new javax.swing.JLabel();
         priceofSubtotalTextField2 = new javax.swing.JTextField();
         priceofDeliveryTextField4 = new javax.swing.JTextField();
@@ -103,6 +101,9 @@ public PaymentsforUser(ShippingInfo shippingInfo, Product product,
         jLabel5 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
         Cancel = new javax.swing.JButton();
+        Applycoupns = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tableoderselectTable1 = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -113,7 +114,7 @@ public PaymentsforUser(ShippingInfo shippingInfo, Product product,
 
         logoLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/logo_154x50.png"))); // NOI18N
         logoLabel4.setRequestFocusEnabled(false);
-        headPanel4.add(logoLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(8, 2, -1, -1));
+        headPanel4.add(logoLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, -1, -1));
         headPanel4.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(798, 43, -1, -1));
 
         notificationButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/WhatsApp Image 2026-12-15 at 8.03.33 PM.jpeg"))); // NOI18N
@@ -206,31 +207,6 @@ public PaymentsforUser(ShippingInfo shippingInfo, Product product,
         jPanel1.setBackground(new java.awt.Color(184, 212, 241));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        tableoderselectTable1.setBackground(new java.awt.Color(181, 211, 242));
-        tableoderselectTable1.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null},
-                {null, null},
-                {null, null},
-                {null, null},
-                {null, null}
-            },
-            new String [] {
-                "", ""
-            }
-        ) {
-            boolean[] canEdit = new boolean [] {
-                false, false
-            };
-
-            public boolean isCellEditable(int rowIndex, int columnIndex) {
-                return canEdit [columnIndex];
-            }
-        });
-        jScrollPane1.setViewportView(tableoderselectTable1);
-
-        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 30, 300, 140));
-
         OrdersummaryLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         OrdersummaryLabel1.setText("Order summary");
         jPanel1.add(OrdersummaryLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, -1, -1));
@@ -258,9 +234,7 @@ public PaymentsforUser(ShippingInfo shippingInfo, Product product,
 
         jLabel1.setText("Discount coupons");
         jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 210, -1, -1));
-
-        jTextField1.setText("Apply Promo code");
-        jPanel1.add(jTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 210, -1, -1));
+        jPanel1.add(jTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 210, 110, -1));
 
         jLabel2.setText("Subtotal");
         jPanel1.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 240, -1, -1));
@@ -276,6 +250,34 @@ public PaymentsforUser(ShippingInfo shippingInfo, Product product,
 
         Cancel.setText("Cancel");
         jPanel1.add(Cancel, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 460, -1, -1));
+
+        Applycoupns.setText("Apply");
+        jPanel1.add(Applycoupns, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 210, -1, -1));
+
+        tableoderselectTable1.setBackground(new java.awt.Color(181, 211, 242));
+        tableoderselectTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null},
+                {null, null},
+                {null, null},
+                {null, null},
+                {null, null}
+            },
+            new String [] {
+                "", ""
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        jScrollPane1.setViewportView(tableoderselectTable1);
+
+        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 30, 300, 140));
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 140, 320, 520));
 
@@ -321,6 +323,7 @@ public PaymentsforUser(ShippingInfo shippingInfo, Product product,
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton AccountButton1;
+    private javax.swing.JButton Applycoupns;
     private javax.swing.JButton Cancel;
     private javax.swing.JLabel CreditandDebitcardLabel1;
     private javax.swing.JLabel KhaltiLabel1;
@@ -410,5 +413,12 @@ public javax.swing.JTextField getTotalField() {
 }
 public ShippingInfo getShippingInfo() {
     return shippingInfo;
+}
+public javax.swing.JButton getApplyCouponButton() {
+    return Applycoupns;
+}
+
+public javax.swing.JTextField getPromoCodeField() {
+    return jTextField1;
 }
 }

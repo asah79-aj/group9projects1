@@ -5,17 +5,24 @@
 package view;
 import model.User;
 import javax.swing.Icon;
+import model.AdminProfileModel;
+import javax.swing.ImageIcon;
+import java.awt.Image;
 /**
  *
  * @author ASUS
  */
 public class ADMINPROFILE extends javax.swing.JFrame {
-    
+    private controller.AdminProfileController profileController;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ADMINPROFILE.class.getName());
-
+private String originalName;
+private String originalPhone;
+private String originalPhotoPath;
+private String currentPhotoPath;
     /**
      * Creates new form ADMINPROFILE
      */
+
 public ADMINPROFILE() {
     initComponents();
 
@@ -25,6 +32,39 @@ public ADMINPROFILE() {
         javax.swing.WindowConstants.DISPOSE_ON_CLOSE
     );
 
+    // Load admin profile
+    profileController = new controller.AdminProfileController();
+changephotobutton1.addActionListener(evt -> changeProfilePhoto());
+removepic.addActionListener(evt -> removeProfilePhoto());
+    AdminProfileModel admin = profileController.loadAdminProfile();
+
+    if (admin != null) {
+
+        setAdminProfileDetails(
+                admin.getFullName(),
+                admin.getAdminEmail(),
+                admin.getPhone()
+        );
+
+        originalName = admin.getFullName();
+        originalPhone = admin.getPhone();
+        originalPhotoPath = admin.getProfilePicturePath();
+        currentPhotoPath = originalPhotoPath;
+        showProfilePhoto(currentPhotoPath);
+        // Change photo button
+changephotobutton1.addActionListener(evt -> changeProfilePhoto());
+removepic.addActionListener(evt -> removeProfilePhoto());
+    } else {
+        javax.swing.JOptionPane.showMessageDialog(
+                this,
+                "Unable to load admin profile."
+        );
+    }
+
+    // Admin email cannot be changed
+    emailaddresstextfield.setEditable(false);
+
+    // Existing navigation
     new controller.AdminNavigationController(
         this,
         Dashboardbutton1,
@@ -318,10 +358,64 @@ public ADMINPROFILE() {
 
     private void savechangesbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_savechangesbuttonActionPerformed
 
+    String name = getFullName();
+    String phone = getPhone();
+
+    if (name.isEmpty()) {
+        javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "Please enter your full name."
+        );
+        return;
+    }
+
+    boolean updated = profileController.updateAdminProfile(
+    name,
+    phone,
+    currentPhotoPath
+);
+
+    if (updated) {
+
+        originalName = name;
+        originalPhone = phone;
+        originalPhotoPath = currentPhotoPath;
+
+        yournamelabel.setText(name);
+        jLabel2.setText("Hi, Chief " + name);
+
+        javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "Admin profile updated successfully!"
+        );
+
+    } else {
+
+        javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "Failed to update admin profile."
+        );
+    }
     }//GEN-LAST:event_savechangesbuttonActionPerformed
 
     private void cancelbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cancelbuttonActionPerformed
+    AdminProfileModel admin = profileController.cancelChanges();
 
+    if (admin != null) {
+
+        fullnametextfield.setText(admin.getFullName());
+        phonenumbertextfield.setText(admin.getPhone());
+
+        yournamelabel.setText(admin.getFullName());
+        jLabel2.setText("Hi, Chief " + admin.getFullName());
+
+        // Restore original photo path
+        originalPhotoPath = admin.getProfilePicturePath();
+        currentPhotoPath = originalPhotoPath;
+
+        // Display original photo
+        showProfilePhoto(currentPhotoPath);
+    }
     }//GEN-LAST:event_cancelbuttonActionPerformed
 
     /**
@@ -451,4 +545,49 @@ public void setAdminProfileDetails(
     yournamelabel.setText(name);
     jLabel2.setText("Hi, Chief " + name);
 }
+
+private void showProfilePhoto(String photoPath) {
+
+    if (photoPath == null || photoPath.trim().isEmpty()) {
+        photofuserLabel4.setIcon(null);
+        return;
+    }
+
+    ImageIcon imageIcon = new ImageIcon(photoPath);
+
+    Image image = imageIcon.getImage().getScaledInstance(
+        photofuserLabel4.getWidth(),
+        photofuserLabel4.getHeight(),
+        Image.SCALE_SMOOTH
+    );
+
+    photofuserLabel4.setIcon(new ImageIcon(image));
+}
+
+private void changeProfilePhoto() {
+
+    String selectedPath = profileController.selectProfilePhoto();
+
+    if (selectedPath != null) {
+
+        currentPhotoPath = selectedPath;
+
+        showProfilePhoto(currentPhotoPath);
+    }
+}
+
+private void removeProfilePhoto() {
+
+    currentPhotoPath = null;
+
+    photofuserLabel4.setIcon(null);
+
+    javax.swing.JOptionPane.showMessageDialog(
+        this,
+        "Profile photo removed. Click Save Changes to confirm."
+    );
+}
+
+
+
 }

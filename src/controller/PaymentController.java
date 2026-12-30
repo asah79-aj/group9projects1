@@ -4,19 +4,21 @@ package controller;
 import view.Dashboardforuser;
 import view.PaymentsforUser;
 import view.ConfirmforUser;
-
+import java.util.ArrayList;
+import dao.CouponDAO;
 import dao.RecentOrderDAO;
+
+import model.Coupon;
 import model.RecentOrderModel;
-
-import javax.swing.JOptionPane;
-import javax.swing.table.DefaultTableModel;
-
 import model.CartModel;
 import model.CartItem;
 import model.Product;
 import model.User;
 import model.UserSession;
 import model.ShippingInfo;
+
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 
 import java.util.List;
 import java.text.SimpleDateFormat;
@@ -32,17 +34,25 @@ public class PaymentController {
     private int checkoutQuantity = 1;
 
     private double totalAmount = 0;
+    private double subtotalAmount = 0;
+    private double appliedDiscount = 0;
 
+    private int appliedCouponId = -1;
+    private String appliedPromoCode = null;
+
+    private final CouponDAO couponDAO = new CouponDAO();
     private final RecentOrderDAO orderDAO = new RecentOrderDAO();
 
-    // BUY ALL constructor
+    // BUY ALL CONSTRUCTOR
     public PaymentController(PaymentsforUser view) {
+
         this.view = view;
+
         attachListeners();
         loadCartOrderSummary();
     }
 
-    // BUY NOW constructor
+    // BUY NOW CONSTRUCTOR
     public PaymentController(
             PaymentsforUser view,
             Product product,
@@ -58,7 +68,7 @@ public class PaymentController {
         loadBuyNowOrderSummary();
     }
 
-    // Attach button actions
+    // ATTACH BUTTON ACTIONS
     private void attachListeners() {
 
         view.getEsewaButton().addActionListener(
@@ -78,9 +88,12 @@ public class PaymentController {
 
         view.getCancelButton().addActionListener(
                 e -> cancelPayment());
+
+        view.getApplyCouponButton().addActionListener(
+                e -> applyCoupon());
     }
 
-    // Select payment method
+    // SELECT PAYMENT METHOD
     private void selectPayment(String method) {
 
         selectedMethod = method;
@@ -91,6 +104,7 @@ public class PaymentController {
         view.getCardButton().setText("");
 
         switch (method) {
+
             case "eSewa":
                 view.getEsewaButton().setText("✓");
                 break;
@@ -109,16 +123,18 @@ public class PaymentController {
         }
     }
 
-    // Load selected product for BUY NOW
+    // LOAD BUY NOW ORDER SUMMARY
     private void loadBuyNowOrderSummary() {
 
         if (checkoutProduct == null) {
-            JOptionPane.showMessageDialog(view, "No product selected.");
+            JOptionPane.showMessageDialog(
+                    view, "No product selected.");
             return;
         }
 
         if (checkoutQuantity <= 0) {
-            JOptionPane.showMessageDialog(view, "Invalid product quantity.");
+            JOptionPane.showMessageDialog(
+                    view, "Invalid product quantity.");
             return;
         }
 
@@ -144,7 +160,7 @@ public class PaymentController {
         updateTotal(subtotal);
     }
 
-    // Load all cart products for BUY ALL
+    // LOAD BUY ALL ORDER SUMMARY
     private void loadCartOrderSummary() {
 
         User user = UserSession.getCurrentUser();
@@ -192,53 +208,156 @@ public class PaymentController {
 
             if (items.isEmpty()) {
                 JOptionPane.showMessageDialog(
-                        view,
-                        "Your cart is empty.");
+                        view, "Your cart is empty.");
             }
 
         } catch (Exception e) {
 
             JOptionPane.showMessageDialog(
                     view,
-                    "Unable to load order summary: " + e.getMessage());
+                    "Unable to load order summary: "
+                    + e.getMessage());
 
             e.printStackTrace();
         }
     }
 
-    // Calculate total amount
+    // CALCULATE TOTAL
     private void updateTotal(double subtotal) {
 
+        subtotalAmount = subtotal;
+        appliedDiscount = 0;
+        appliedCouponId = -1;
+        appliedPromoCode = null;
+
         double delivery = 0;
-        double discount = 0;
 
-        double total = subtotal + delivery - discount;
-
-        totalAmount = total;
+        totalAmount = subtotalAmount + delivery;
 
         view.getSubtotalField().setText(
-                String.format("Rs. %.2f", subtotal));
+                String.format("Rs. %.2f", subtotalAmount));
 
         view.getDeliveryField().setText(
                 String.format("Rs. %.2f", delivery));
 
         view.getDiscountField().setText(
-                String.format("Rs. %.2f", discount));
+                String.format("Rs. %.2f", appliedDiscount));
 
         view.getTotalField().setText(
-                String.format("Rs. %.2f", total));
+                String.format("Rs. %.2f", totalAmount));
     }
 
-    // Confirm payment and save order
+    // APPLY PROMO CODE
+    private void applyCoupon() {
+
+        String promoCode =
+                view.getPromoCodeField().getText().trim();
+
+        if (promoCode.isEmpty()) {
+
+            JOptionPane.showMessageDialog(
+                    view, "Please enter a promo code.");
+            return;
+        }
+
+        Coupon coupon =
+                couponDAO.getCouponByPromoCode(promoCode);
+
+        if (coupon == null) {
+
+            JOptionPane.showMessageDialog(
+                    view, "Invalid promo code.");
+            return;
+        }
+
+        if (!"Active".equalsIgnoreCase(coupon.getStatus())) {
+
+            JOptionPane.showMessageDialog(
+                    view, "This coupon is not active.");
+            return;
+        }
+
+        if (coupon.getExpiryDate() == null
+                || coupon.getExpiryDate().before(
+                        java.sql.Date.valueOf(
+                                java.time.LocalDate.now()))) {
+
+            JOptionPane.showMessageDialog(
+                    view, "This coupon has expired.");
+            return;
+        }
+
+        if (subtotalAmount < coupon.getMinOrders()) {
+
+            JOptionPane.showMessageDialog(
+                    view,
+                    "Minimum order amount is Rs. "
+                    + coupon.getMinOrders());
+            return;
+        }
+
+        double discount;
+
+        if ("Percentage".equalsIgnoreCase(coupon.getType())) {
+
+            discount =
+                    subtotalAmount * coupon.getDiscount() / 100;
+
+        } else if ("Fixed".equalsIgnoreCase(coupon.getType())) {
+
+            discount = coupon.getDiscount();
+
+        } else {
+
+            JOptionPane.showMessageDialog(
+                    view, "Invalid coupon discount type.");
+            return;
+        }
+
+        if (discount <= 0) {
+
+            JOptionPane.showMessageDialog(
+                    view, "Invalid coupon discount.");
+            return;
+        }
+
+        appliedDiscount =
+                Math.min(discount, subtotalAmount);
+
+        appliedCouponId = coupon.getId();
+        appliedPromoCode = coupon.getPromoCode();
+
+        double delivery = 0;
+
+        totalAmount =
+                subtotalAmount + delivery - appliedDiscount;
+
+        view.getDiscountField().setText(
+                String.format("Rs. %.2f", appliedDiscount));
+
+        view.getTotalField().setText(
+                String.format("Rs. %.2f", totalAmount));
+
+        JOptionPane.showMessageDialog(
+                view,
+                "Coupon applied successfully!\n"
+                + "Promo Code: " + appliedPromoCode + "\n"
+                + "Discount: Rs. "
+                + String.format("%.2f", appliedDiscount));
+    }
+
+    // CONFIRM PAYMENT AND SAVE ORDER
     private void confirmPayment() {
 
         if (selectedMethod.isEmpty()) {
+
             JOptionPane.showMessageDialog(
                     view, "Please select a payment method.");
             return;
         }
 
         if (totalAmount <= 0) {
+
             JOptionPane.showMessageDialog(
                     view,
                     "Your order amount is invalid or your cart is empty.");
@@ -248,6 +367,7 @@ public class PaymentController {
         User user = UserSession.getCurrentUser();
 
         if (user == null) {
+
             JOptionPane.showMessageDialog(
                     view, "Please log in before placing an order.");
             return;
@@ -256,12 +376,13 @@ public class PaymentController {
         ShippingInfo shippingInfo = view.getShippingInfo();
 
         if (shippingInfo == null) {
+
             JOptionPane.showMessageDialog(
                     view, "Delivery information is missing.");
             return;
         }
 
-        // Prepare delivery address
+        // PREPARE DELIVERY ADDRESS
         StringBuilder address = new StringBuilder();
 
         String[] addressParts = {
@@ -284,24 +405,36 @@ public class PaymentController {
             }
         }
 
-        // Prepare product details for database
+        // PREPARE PRODUCT DETAILS
         StringBuilder productDetails = new StringBuilder();
+
         int totalQuantity = 0;
+        List<CartItem> purchasedItems = new ArrayList<>();
 
         if (checkoutProduct != null) {
 
-            // BUY NOW: save only selected product
-            productDetails.append(checkoutProduct.getProductName())
+            // BUY NOW
+            productDetails.append(
+                    checkoutProduct.getProductName())
                     .append(" | Colour: ")
                     .append(checkoutColour)
                     .append(" | Qty: ")
                     .append(checkoutQuantity);
 
             totalQuantity = checkoutQuantity;
+            CartItem buyNowItem = new CartItem(
+        0,
+        user.getId(),
+        checkoutProduct,
+        checkoutColour,
+        checkoutQuantity
+);
+
+purchasedItems.add(buyNowItem);
 
         } else {
 
-            // BUY ALL: save all cart products
+            // BUY ALL
             try {
 
                 CartModel cartModel = new CartModel();
@@ -310,6 +443,7 @@ public class PaymentController {
                         cartModel.getCartItems(user.getId());
 
                 if (items == null || items.isEmpty()) {
+
                     JOptionPane.showMessageDialog(
                             view, "Your cart is empty.");
                     return;
@@ -329,6 +463,7 @@ public class PaymentController {
                             .append(item.getQuantity());
 
                     totalQuantity += item.getQuantity();
+                    purchasedItems.add(item);
                 }
 
             } catch (Exception e) {
@@ -340,7 +475,7 @@ public class PaymentController {
             }
         }
 
-        // Create order model
+        // CREATE ORDER MODEL
         RecentOrderModel order = new RecentOrderModel();
 
         order.setUserId(user.getId());
@@ -353,8 +488,13 @@ public class PaymentController {
         order.setPaymentMethod(selectedMethod);
         order.setDeliveryAddress(address.toString());
 
-        // Save order into MySQL
-        int savedOrderId = orderDAO.saveOrder(order);
+        // SAVE COUPON DETAILS WITH ORDER
+        order.setPromoCode(appliedPromoCode);
+        order.setDiscountAmount(appliedDiscount);
+
+        // SAVE ORDER
+        int savedOrderId =
+        orderDAO.saveOrderWithItems(order, purchasedItems);
 
         if (savedOrderId <= 0) {
 
@@ -365,13 +505,30 @@ public class PaymentController {
             return;
         }
 
+        // RECORD COUPON AS USED AFTER ORDER SAVES
+        if (appliedCouponId > 0) {
+
+            boolean couponRecorded =
+                    couponDAO.recordCouponUsage(
+                            user.getId(),
+                            appliedCouponId);
+
+            if (!couponRecorded) {
+
+                JOptionPane.showMessageDialog(
+                        view,
+                        "Your order was saved, but coupon usage "
+                        + "could not be recorded. Please contact support.");
+            }
+        }
+
+        // ORDER CONFIRMATION
         String orderNumber = "ORD" + savedOrderId;
 
         String orderDate =
                 new SimpleDateFormat("dd-MM-yyyy")
                         .format(new Date());
 
-        // Admin will set this date later
         String estimatedDelivery = "To be confirmed";
 
         ConfirmforUser confirmation = new ConfirmforUser(
@@ -389,7 +546,7 @@ public class PaymentController {
         view.dispose();
     }
 
-    // Cancel payment
+    // CANCEL PAYMENT
     private void cancelPayment() {
 
         int choice = JOptionPane.showConfirmDialog(

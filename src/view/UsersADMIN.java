@@ -38,6 +38,7 @@ public class UsersADMIN extends javax.swing.JFrame {
         Settingsbutton1,
         Logoutbutton1
     );
+    new controller.UsersAdminController(this);
 }
 
     /**
@@ -76,7 +77,6 @@ public class UsersADMIN extends javax.swing.JFrame {
         jTable1 = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(810, 730));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         headPanel4.setBackground(new java.awt.Color(255, 255, 255));
@@ -209,18 +209,18 @@ public class UsersADMIN extends javax.swing.JFrame {
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null}
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null}
             },
             new String [] {
-                "S.N", "Name", "email", "roles", "status"
+                "S.N", "Name", "email", "roles", "status", "action"
             }
         ));
         jScrollPane1.setViewportView(jTable1);
@@ -304,4 +304,21 @@ public class UsersADMIN extends javax.swing.JFrame {
     private javax.swing.JButton usersButton5;
     private javax.swing.JPanel userspanel;
     // End of variables declaration//GEN-END:variables
+// GETTERS FOR USERS ADMIN CONTROLLER
+
+public javax.swing.JTable getUsersTable() {
+    return jTable1;
 }
+
+public javax.swing.JTextField getSearchField() {
+    return Searchuserfiled;
+}
+
+public javax.swing.JButton getAddAdminButton() {
+    return AddADMINBUTTON;
+}
+
+
+}
+
+

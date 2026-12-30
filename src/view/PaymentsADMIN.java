@@ -38,6 +38,7 @@ public class PaymentsADMIN extends javax.swing.JFrame {
         Settingsbutton1,
         Logoutbutton1
     );
+    new controller.PaymentAdminController(this);
 }
     /**
      * This method is called from within the constructor to initialize the form.
@@ -285,4 +286,8 @@ public class PaymentsADMIN extends javax.swing.JFrame {
     private javax.swing.JPanel sidepanel1;
     private javax.swing.JButton usersButton5;
     // End of variables declaration//GEN-END:variables
+public javax.swing.JTable getPaymentsTable() {
+    return paymentsTable1;
+}
+
 }

@@ -418,28 +418,16 @@
             <Component class="javax.swing.JTable" name="jTable1">
               <Properties>
                 <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
-                  <Table columnCount="7" rowCount="8">
+                  <Table columnCount="5" rowCount="8">
                     <Column editable="false" title="S.N" type="java.lang.Object"/>
                     <Column editable="false" title="customer" type="java.lang.Object"/>
-                    <Column editable="false" title="reports" type="java.lang.Object"/>
-                    <Column editable="false" title="feedback" type="java.lang.Object"/>
-                    <Column editable="false" title="describe " type="java.lang.Object"/>
-                    <Column editable="true" title="satutus" type="java.lang.Object"/>
-                    <Column editable="false" title="rating" type="java.lang.Object"/>
+                    <Column editable="false" title="Feedback Type" type="java.lang.Object"/>
+                    <Column editable="false" title="Description" type="java.lang.Object"/>
+                    <Column editable="false" title="Submitted Date" type="java.lang.Object"/>
                   </Table>
                 </Property>
                 <Property name="columnModel" type="javax.swing.table.TableColumnModel" editor="org.netbeans.modules.form.editors2.TableColumnModelEditor">
                   <TableColumnModel selectionModel="0">
-                    <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
-                      <Title/>
-                      <Editor/>
-                      <Renderer/>
-                    </Column>
-                    <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
-                      <Title/>
-                      <Editor/>
-                      <Renderer/>
-                    </Column>
                     <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
                       <Title/>
                       <Editor/>

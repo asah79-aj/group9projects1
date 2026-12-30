@@ -313,4 +313,7 @@ public javax.swing.JRadioButton getHandoverButton() {
 public javax.swing.JRadioButton getReceivedButton() {
     return ReciveRadioButton1;
 }
+public javax.swing.JTextField getPromoCodeField() {
+    return jTextField1;
+}
 }

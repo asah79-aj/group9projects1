@@ -52,7 +52,7 @@ public class LoginController implements ActionListener {
             return;
         }
 
-        // ADMIN LOGIN
+        // EXISTING HARDCODED ADMIN LOGIN
         if (loginModel.isAdminEmail(email)) {
 
             if (loginModel.isAdmin(email, password)) {
@@ -71,10 +71,35 @@ public class LoginController implements ActionListener {
             return;
         }
 
-        // NORMAL CUSTOMER LOGIN
+        // DATABASE LOGIN
         User user = loginModel.loginUser(email, password);
 
-        if (user != null) {
+        if (user == null) {
+            showError("Invalid email or password!");
+            return;
+        }
+
+        // CHECK ACCOUNT STATUS
+        if (!"Active".equalsIgnoreCase(user.getStatus())) {
+            showError("Your account is inactive. Please contact the administrator.");
+            return;
+        }
+
+        // DATABASE ADMIN LOGIN
+        if ("Admin".equalsIgnoreCase(user.getRole())) {
+
+            UserSession.setCurrentUser(user);
+
+            showMessage("Welcome Admin, " + user.getFullName() + "!");
+
+            new Dashboardforadmin().setVisible(true);
+            view.dispose();
+
+            return;
+        }
+
+        // CUSTOMER LOGIN
+        if ("Customer".equalsIgnoreCase(user.getRole())) {
 
             UserSession.setCurrentUser(user);
 
@@ -84,7 +109,7 @@ public class LoginController implements ActionListener {
             view.dispose();
 
         } else {
-            showError("Invalid email or password!");
+            showError("Your account has an invalid role. Contact the administrator.");
         }
     }
 
@@ -119,4 +144,3 @@ public class LoginController implements ActionListener {
         );
     }
 }
-

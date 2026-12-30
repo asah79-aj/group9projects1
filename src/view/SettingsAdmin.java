@@ -35,6 +35,7 @@ public class SettingsAdmin extends javax.swing.JFrame {
         Settingsbutton1,
         Logoutbutton1
     );
+    new controller.AdminSettingsController(this);
 }
 
     /**

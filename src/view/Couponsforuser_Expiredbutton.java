@@ -27,6 +27,7 @@ public Couponsforuser_Expiredbutton() {
 
     connectCustomerNavigation();
     connectCouponNavigation();
+    new controller.CustomerExpiredCouponController(this);
 }
 private void connectCustomerNavigation() {
 
@@ -81,14 +82,7 @@ private void connectCouponNavigation() {
         ActiveButton = new javax.swing.JButton();
         UsedButton = new javax.swing.JButton();
         ExpiredButton = new javax.swing.JButton();
-        activecouponsPanel6 = new javax.swing.JPanel();
-        activecouponsPanel3 = new javax.swing.JPanel();
-        activecouponsPanel4 = new javax.swing.JPanel();
-        activecouponsPanel5 = new javax.swing.JPanel();
         activecouponsPanel1 = new javax.swing.JPanel();
-        activecouponsPanel2 = new javax.swing.JPanel();
-        checkoutbuttonButton = new javax.swing.JButton();
-        offersbannerLabel = new javax.swing.JLabel();
         sidepanel1 = new javax.swing.JPanel();
         Dashboardbutton1 = new javax.swing.JButton();
         productbutton1 = new javax.swing.JButton();
@@ -157,30 +151,8 @@ private void connectCouponNavigation() {
         ExpiredButton.setText("Expired");
         couponpagePanel.add(ExpiredButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 60, 170, 35));
 
-        activecouponsPanel6.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-        couponpagePanel.add(activecouponsPanel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 300, 150, 150));
-
-        activecouponsPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-        couponpagePanel.add(activecouponsPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 120, 150, 150));
-
-        activecouponsPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-        couponpagePanel.add(activecouponsPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 300, 150, 150));
-
-        activecouponsPanel5.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-        couponpagePanel.add(activecouponsPanel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 300, 150, 150));
-
         activecouponsPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
         couponpagePanel.add(activecouponsPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 120, 150, 150));
-
-        activecouponsPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-        couponpagePanel.add(activecouponsPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 120, 150, 150));
-
-        checkoutbuttonButton.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        checkoutbuttonButton.setText("Check out");
-        couponpagePanel.add(checkoutbuttonButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(430, 530, 120, 40));
-
-        offersbannerLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/nexacart_offer_580x130.png banner.png"))); // NOI18N
-        couponpagePanel.add(offersbannerLabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 470, 580, 120));
 
         getContentPane().add(couponpagePanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 60, 640, 640));
 
@@ -356,12 +328,6 @@ private void connectCouponNavigation() {
     private javax.swing.JButton UsedButton;
     private javax.swing.JButton Wishlistbutton1;
     private javax.swing.JPanel activecouponsPanel1;
-    private javax.swing.JPanel activecouponsPanel2;
-    private javax.swing.JPanel activecouponsPanel3;
-    private javax.swing.JPanel activecouponsPanel4;
-    private javax.swing.JPanel activecouponsPanel5;
-    private javax.swing.JPanel activecouponsPanel6;
-    private javax.swing.JButton checkoutbuttonButton;
     private javax.swing.JPanel couponpagePanel;
     private javax.swing.JPanel headPanel4;
     private javax.swing.JButton jButton3;
@@ -371,7 +337,6 @@ private void connectCouponNavigation() {
     private javax.swing.JLabel logoLabel4;
     private javax.swing.JLabel mainLabel;
     private javax.swing.JButton notificationButton1;
-    private javax.swing.JLabel offersbannerLabel;
     private javax.swing.JButton productbutton1;
     private javax.swing.JTextField searchField4;
     private javax.swing.JPanel sidepanel1;
@@ -409,5 +374,8 @@ private void makeCouponScrollable() {
 
     getContentPane().revalidate();
     getContentPane().repaint();
+}
+public javax.swing.JPanel getExpiredCouponsPanel() {
+    return activecouponsPanel1;
 }
 }

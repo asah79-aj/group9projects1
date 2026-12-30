@@ -26,8 +26,10 @@ public ReturnandRefundsforuser() {
 
     // Connect customer navigation
     connectCustomerNavigation();
-}
 
+    // Connect return and refund functionality
+    new controller.CustomerReturnController(this);
+}
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -59,13 +61,10 @@ public ReturnandRefundsforuser() {
         jButton3 = new javax.swing.JButton();
         returnandrefundPanel1 = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
-        afterdeliveryshowthercomfirmofPanel1 = new javax.swing.JPanel();
-        ReturnButton1 = new javax.swing.JButton();
-        ComfirmButton2 = new javax.swing.JButton();
-        isuess = new javax.swing.JTextField();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(810, 730));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         sidepanel1.setBackground(new java.awt.Color(255, 255, 255));
@@ -195,18 +194,28 @@ public ReturnandRefundsforuser() {
         jLabel2.setText("Return and refunds");
         returnandrefundPanel1.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, -1, -1));
 
-        afterdeliveryshowthercomfirmofPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
+            },
+            new String [] {
+                "S>N", "image", "problem describe", "price", "action"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false
+            };
 
-        ReturnButton1.setText("Return");
-        afterdeliveryshowthercomfirmofPanel1.add(ReturnButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 30, -1, -1));
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        jScrollPane1.setViewportView(jTable1);
 
-        ComfirmButton2.setText("Comfirm");
-        afterdeliveryshowthercomfirmofPanel1.add(ComfirmButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 30, -1, -1));
-
-        isuess.setText("isuess discribe");
-        afterdeliveryshowthercomfirmofPanel1.add(isuess, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 30, -1, -1));
-
-        returnandrefundPanel1.add(afterdeliveryshowthercomfirmofPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 70, 600, 80));
+        returnandrefundPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 80, 570, 490));
 
         getContentPane().add(returnandrefundPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 60, 650, 640));
 
@@ -276,25 +285,23 @@ public ReturnandRefundsforuser() {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton AccountButton1;
-    private javax.swing.JButton ComfirmButton2;
     private javax.swing.JButton Couponsbutton1;
     private javax.swing.JButton Dashboardbutton1;
     private javax.swing.JButton Logoutbutton1;
     private javax.swing.JButton Mycartbutton1;
     private javax.swing.JButton Ordersbutton1;
     private javax.swing.JButton Profilebutton1;
-    private javax.swing.JButton ReturnButton1;
     private javax.swing.JButton ReturnandrefundsButton1;
     private javax.swing.JButton Settingsbutton1;
     private javax.swing.JButton Wishlistbutton1;
-    private javax.swing.JPanel afterdeliveryshowthercomfirmofPanel1;
     private javax.swing.JPanel headPanel4;
-    private javax.swing.JTextField isuess;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jCategoriesButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTable jTable1;
     private javax.swing.JLabel logoLabel4;
     private javax.swing.JButton notificationButton1;
     private javax.swing.JButton productbutton1;
@@ -355,5 +362,12 @@ private void connectCustomerNavigation() {
         AccountButton1,
         jButton3
     );
+}
+public javax.swing.JTable getReturnTable() {
+    return jTable1;
+}
+
+public javax.swing.JPanel getReturnPanel() {
+    return returnandrefundPanel1;
 }
 }

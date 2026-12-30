@@ -26,6 +26,7 @@ public class CustomerOrderDetailsController {
         loadCustomerOrders();
     }
 
+    // LOAD CUSTOMER ORDERS
     private void loadCustomerOrders() {
 
         User user = UserSession.getCurrentUser();
@@ -39,19 +40,19 @@ public class CustomerOrderDetailsController {
         List<RecentOrderModel> orders =
                 orderDAO.getOrdersByUserId(user.getId());
 
-        if (orders.isEmpty()) {
+        if (orders == null || orders.isEmpty()) {
             JOptionPane.showMessageDialog(view,
                     "You have not placed any orders yet.");
             return;
         }
 
-        // Display latest order
+        // DISPLAY LATEST ORDER
         RecentOrderModel order = orders.get(0);
 
         view.getOrderIdField().setText(
                 "ORD" + order.getOrderId());
 
-        // Product details
+        // PRODUCT DETAILS
         DefaultTableModel tableModel =
                 new DefaultTableModel(
                         new String[]{"Product Details", "Value"}, 0) {
@@ -77,29 +78,49 @@ public class CustomerOrderDetailsController {
 
         view.getOrderTable().setModel(tableModel);
 
-        // Order summary
-        double subtotal = order.getTotalAmount();
+        // ORDER SUMMARY
+        double discount = order.getDiscountAmount();
+
+        double total = order.getTotalAmount();
+
+        // Recover subtotal from final total and saved discount.
+        double subtotal = total + discount;
 
         view.getSubtotalField().setText(
                 String.format("Rs. %.2f", subtotal));
 
         view.getDeliveryField().setText("Rs. 0.00");
-        view.getDiscountField().setText("Rs. 0.00");
+
+        view.getDiscountField().setText(
+                String.format("Rs. %.2f", discount));
 
         view.getTotalField().setText(
-                String.format("Rs. %.2f", order.getTotalAmount()));
+                String.format("Rs. %.2f", total));
 
-        // Delivery address and estimated date
+        // DISPLAY PROMO CODE
+        String promoCode = order.getPromoCode();
+
+        if (promoCode == null || promoCode.trim().isEmpty()) {
+
+            view.getPromoCodeField().setText("No coupon applied");
+
+        } else {
+
+            view.getPromoCodeField().setText(promoCode);
+        }
+
+        // DELIVERY ADDRESS AND ESTIMATED DATE
         JPanel addressPanel = view.getAddressPanel();
-        addressPanel.removeAll();
 
+        addressPanel.removeAll();
         addressPanel.setLayout(new BorderLayout());
 
         String address = order.getDeliveryAddress() == null
                 ? "Address not available"
                 : order.getDeliveryAddress();
 
-        String deliveryDate = order.getEstimatedDeliveryDate() == null
+        String deliveryDate =
+                order.getEstimatedDeliveryDate() == null
                 ? "To be confirmed"
                 : new SimpleDateFormat("dd-MM-yyyy")
                         .format(order.getEstimatedDeliveryDate());
@@ -119,10 +140,11 @@ public class CustomerOrderDetailsController {
         addressPanel.revalidate();
         addressPanel.repaint();
 
-        // Update progress according to admin status
+        // UPDATE ORDER PROGRESS
         updateOrderProgress(order.getOrderStatus());
     }
 
+    // UPDATE ORDER PROGRESS
     private void updateOrderProgress(String status) {
 
         JRadioButton[] progressButtons = {

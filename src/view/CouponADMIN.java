@@ -38,8 +38,8 @@ public class CouponADMIN extends javax.swing.JFrame {
         Settingsbutton1,
         Logoutbutton1
     );
+    new controller.CouponController(this);
 }
-
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -298,4 +298,11 @@ public class CouponADMIN extends javax.swing.JFrame {
     private javax.swing.JPanel sidepanel1;
     private javax.swing.JButton usersButton5;
     // End of variables declaration//GEN-END:variables
+public javax.swing.JTable getCouponsTable() {
+    return couponstable;
+}
+
+public javax.swing.JButton getAddCouponsButton() {
+    return jButton2;
+}
 }
