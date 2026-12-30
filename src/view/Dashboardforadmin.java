@@ -448,4 +448,16 @@ public javax.swing.JButton getNotificationButton() {
 public javax.swing.JLabel getTotalUsersLabel() {
     return totalusers;
 }
+public javax.swing.JLabel getTotalProductsLabel() {
+    return totalproducts;
+}
+public javax.swing.JLabel getTotalOrdersLabel() {
+    return totalorders;
+}
+public javax.swing.JLabel getTotalSalesLabel() {
+    return totalsalesprices3;
+}
+public javax.swing.JPanel getOverallSalesChartPanel() {
+    return overallsaleschartpanel;
+}
 }

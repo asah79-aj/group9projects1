@@ -145,5 +145,23 @@ public boolean deleteProduct(int productId) {
         return false;
     }
 }
+// GET TOTAL PRODUCTS COUNT
+public int getTotalProducts() {
 
+    String sql = "SELECT COUNT(*) FROM products";
+
+    try (Connection con = DataConnection.getConnection();
+         PreparedStatement pst = con.prepareStatement(sql);
+         ResultSet rs = pst.executeQuery()) {
+
+        if (rs.next()) {
+            return rs.getInt(1);
+        }
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+
+    return 0;
+}
 }

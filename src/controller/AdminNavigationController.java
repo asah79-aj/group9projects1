@@ -79,6 +79,7 @@ public class AdminNavigationController {
         nextPage.setLocationRelativeTo(currentView);
         nextPage.setVisible(true);
 
+        // Close the previous page after opening the new page.
         currentView.dispose();
     }
 }
