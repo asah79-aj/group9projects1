@@ -127,4 +127,23 @@ public List<Product> getPopularProducts() {
 
     return products;
 }
+
+// DELETE PRODUCT
+public boolean deleteProduct(int productId) {
+
+    String sql = "DELETE FROM products WHERE id = ?";
+
+    try (Connection con = DataConnection.getConnection();
+         PreparedStatement pst = con.prepareStatement(sql)) {
+
+        pst.setInt(1, productId);
+
+        return pst.executeUpdate() > 0;
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+        return false;
+    }
+}
+
 }

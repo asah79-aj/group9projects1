@@ -93,7 +93,6 @@ public Dashboardforadmin() {
         overallsaleschartpanel = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(810, 730));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         headPanel4.setBackground(new java.awt.Color(255, 255, 255));
@@ -195,6 +194,7 @@ public Dashboardforadmin() {
         ReportsButton3.setText("Reports");
         ReportsButton3.setBorder(null);
         ReportsButton3.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        ReportsButton3.addActionListener(this::ReportsButton3ActionPerformed);
         sidepanel1.add(ReportsButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 250, 150, 39));
 
         usersButton5.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
@@ -291,6 +291,10 @@ public Dashboardforadmin() {
     private void Settingsbutton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Settingsbutton1ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_Settingsbutton1ActionPerformed
+
+    private void ReportsButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ReportsButton3ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_ReportsButton3ActionPerformed
 
     /**
      * @param args the command line arguments
