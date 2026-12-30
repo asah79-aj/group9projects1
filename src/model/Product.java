@@ -11,6 +11,7 @@ public class Product {
     private String imagePath;
     private int stock;
     private String status;
+    private boolean popular;
 
     public Product() {
     }
@@ -91,4 +92,11 @@ public class Product {
     public void setStatus(String status) {
         this.status = status;
     }
+    public boolean isPopular() {
+    return popular;
+}
+
+public void setPopular(boolean popular) {
+    this.popular = popular;
+}
 }

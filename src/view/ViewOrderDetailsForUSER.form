@@ -54,7 +54,7 @@
             </Constraint>
           </Constraints>
         </Component>
-        <Component class="javax.swing.JTextField" name="oderidfiled">
+        <Component class="javax.swing.JTextField" name="oderid">
           <Constraints>
             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
               <AbsoluteConstraints x="630" y="20" width="150" height="30"/>
@@ -98,8 +98,8 @@
                 </Property>
                 <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                   <Table columnCount="2" rowCount="5">
-                    <Column editable="true" title="" type="java.lang.Object"/>
-                    <Column editable="true" title="" type="java.lang.Object"/>
+                    <Column editable="false" title="" type="java.lang.Object"/>
+                    <Column editable="false" title="" type="java.lang.Object"/>
                   </Table>
                 </Property>
                 <Property name="tableHeader" type="javax.swing.table.JTableHeader" editor="org.netbeans.modules.form.editors2.JTableHeaderEditor">
@@ -124,6 +124,7 @@
         </Component>
         <Component class="javax.swing.JTextField" name="SubtotalTextField1">
           <Properties>
+            <Property name="editable" type="boolean" value="false"/>
             <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="f3" green="d4" red="b5" type="rgb"/>
             </Property>
@@ -137,6 +138,7 @@
         </Component>
         <Component class="javax.swing.JTextField" name="priceofSubtotalTextField2">
           <Properties>
+            <Property name="editable" type="boolean" value="false"/>
             <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="f5" green="dd" red="c5" type="rgb"/>
             </Property>
@@ -149,6 +151,7 @@
         </Component>
         <Component class="javax.swing.JTextField" name="DeliveryTextField3">
           <Properties>
+            <Property name="editable" type="boolean" value="false"/>
             <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="ef" green="c3" red="97" type="rgb"/>
             </Property>
@@ -165,6 +168,7 @@
         </Component>
         <Component class="javax.swing.JTextField" name="priceofDeliveryTextField4">
           <Properties>
+            <Property name="editable" type="boolean" value="false"/>
             <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="f2" green="d3" red="b5" type="rgb"/>
             </Property>
@@ -177,6 +181,7 @@
         </Component>
         <Component class="javax.swing.JTextField" name="DiscountTextField5">
           <Properties>
+            <Property name="editable" type="boolean" value="false"/>
             <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="f8" green="d8" red="b9" type="rgb"/>
             </Property>
@@ -190,6 +195,7 @@
         </Component>
         <Component class="javax.swing.JTextField" name="priceofDiscountTextField6">
           <Properties>
+            <Property name="editable" type="boolean" value="false"/>
             <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="ef" green="cf" red="af" type="rgb"/>
             </Property>
@@ -202,6 +208,7 @@
         </Component>
         <Component class="javax.swing.JTextField" name="totalTextField1">
           <Properties>
+            <Property name="editable" type="boolean" value="false"/>
             <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="f8" green="d8" red="b8" type="rgb"/>
             </Property>
@@ -215,6 +222,7 @@
         </Component>
         <Component class="javax.swing.JTextField" name="priceofTotalTextField1">
           <Properties>
+            <Property name="editable" type="boolean" value="false"/>
             <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="ff" green="db" red="b7" type="rgb"/>
             </Property>
@@ -237,6 +245,7 @@
         </Component>
         <Component class="javax.swing.JTextField" name="jTextField1">
           <Properties>
+            <Property name="editable" type="boolean" value="false"/>
             <Property name="text" type="java.lang.String" value="Apply Promo code"/>
           </Properties>
           <Constraints>
@@ -372,7 +381,7 @@
           </Properties>
           <Constraints>
             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-              <AbsoluteConstraints x="0" y="0" width="-1" height="-1"/>
+              <AbsoluteConstraints x="10" y="10" width="-1" height="-1"/>
             </Constraint>
           </Constraints>
         </Component>

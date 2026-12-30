@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
+import controller.CustomerOrderTrackingController;
 import controller.OrderDetailsNavigationController;
 /**
  *
@@ -15,12 +16,17 @@ public class OrderTrackingFrameforUSER extends javax.swing.JFrame {
     /**
      * Creates new form OrderTrackingFrameforUSER
      */
-    public OrderTrackingFrameforUSER() {
-        initComponents();
+   public OrderTrackingFrameforUSER() {
+    initComponents();
+
     CancelButton2.addActionListener(e ->
-    OrderDetailsNavigationController.goBack(this)
-);
-    }
+        OrderDetailsNavigationController.goBack(this)
+    );
+
+    new CustomerOrderTrackingController(this);
+
+    setLocationRelativeTo(null);
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -41,7 +47,7 @@ public class OrderTrackingFrameforUSER extends javax.swing.JFrame {
         HandoverdeliveryboyRadioButton3 = new javax.swing.JRadioButton();
         ReciveRadioButton1 = new javax.swing.JRadioButton();
         mapPanel1 = new javax.swing.JPanel();
-        orderidPanel1 = new javax.swing.JPanel();
+        orderID = new javax.swing.JPanel();
         CancelButton2 = new javax.swing.JButton();
         oderdate = new javax.swing.JTextField();
         deliverydate = new javax.swing.JTextField();
@@ -49,7 +55,6 @@ public class OrderTrackingFrameforUSER extends javax.swing.JFrame {
         jLabel3 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(810, 730));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
@@ -88,17 +93,19 @@ public class OrderTrackingFrameforUSER extends javax.swing.JFrame {
         mapPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
         getContentPane().add(mapPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 330, 650, 300));
 
-        orderidPanel1.setBackground(new java.awt.Color(255, 255, 255));
-        orderidPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-        getContentPane().add(orderidPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 70, 240, 40));
+        orderID.setBackground(new java.awt.Color(255, 255, 255));
+        orderID.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        getContentPane().add(orderID, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 70, 240, 40));
 
         CancelButton2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         CancelButton2.setText("Back");
         getContentPane().add(CancelButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 640, 200, 35));
 
+        oderdate.setEditable(false);
         oderdate.setText("oder date");
         getContentPane().add(oderdate, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 130, 120, -1));
 
+        deliverydate.setEditable(false);
         deliverydate.setText("delivery date");
         getContentPane().add(deliverydate, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 200, 150, -1));
 
@@ -156,6 +163,41 @@ public class OrderTrackingFrameforUSER extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel3;
     private javax.swing.JPanel mapPanel1;
     private javax.swing.JTextField oderdate;
-    private javax.swing.JPanel orderidPanel1;
+    private javax.swing.JPanel orderID;
     // End of variables declaration//GEN-END:variables
+public javax.swing.JPanel getMapPanel() {
+    return mapPanel1;
+}
+
+public javax.swing.JPanel getOrderIDPanel() {
+    return orderID;
+}
+
+public javax.swing.JTextField getOrderDateField() {
+    return oderdate;
+}
+
+public javax.swing.JTextField getDeliveryDateField() {
+    return deliverydate;
+}
+
+public javax.swing.JRadioButton getOrderPlacedButton() {
+    return OrderplacedRadioButton5;
+}
+
+public javax.swing.JRadioButton getOrderPackingButton() {
+    return OrderpackingRadioButton1;
+}
+
+public javax.swing.JRadioButton getReadyShippingButton() {
+    return Ready_to_shippingRadioButton2;
+}
+
+public javax.swing.JRadioButton getHandoverButton() {
+    return HandoverdeliveryboyRadioButton3;
+}
+
+public javax.swing.JRadioButton getReceivedButton() {
+    return ReciveRadioButton1;
+}
 }

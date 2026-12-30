@@ -5,7 +5,7 @@ import dao.ProductDAO;
 import model.Product;
 import view.productsforADMIN;
 import view.AddproductsAdmin;
-
+import view.EditproductsAdmin;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.DefaultTableCellRenderer;
@@ -24,7 +24,7 @@ public class ProductPageController {
         this.productDAO = new ProductDAO();
 
         view.getAddProductButton().addActionListener(e -> openAddProduct());
-
+        view.getEditProductButton().addActionListener(e -> openEditProducts());
         loadProducts();
     }
 
@@ -100,4 +100,13 @@ public class ProductPageController {
             return label;
         }
     }
+    private void openEditProducts() {
+
+    EditproductsAdmin editPage = new EditproductsAdmin();
+
+    editPage.setLocationRelativeTo(view);
+    editPage.setVisible(true);
+
+    view.dispose();
+}
 }

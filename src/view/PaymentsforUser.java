@@ -408,4 +408,7 @@ public javax.swing.JTextField getDiscountField() {
 public javax.swing.JTextField getTotalField() {
     return priceofTotalTextField1;
 }
+public ShippingInfo getShippingInfo() {
+    return shippingInfo;
+}
 }

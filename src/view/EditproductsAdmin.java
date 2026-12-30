@@ -3,7 +3,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
-
+import controller.EditProductsController;
+import javax.swing.JTable;
+import javax.swing.JButton;
 /**
  *
  * @author ASUS
@@ -16,8 +18,13 @@ public class EditproductsAdmin extends javax.swing.JFrame {
      * Creates new form EditproductsAdmin
      */
     public EditproductsAdmin() {
-        initComponents();
-    }
+    initComponents();
+
+    setLocationRelativeTo(null);
+    setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+
+    new EditProductsController(this);
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -99,4 +106,11 @@ public class EditproductsAdmin extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable showsallproduct;
     // End of variables declaration//GEN-END:variables
+public JTable getProductTable() {
+    return showsallproduct;
+}
+
+public JButton getBackButton() {
+    return CancelButton2;
+}
 }

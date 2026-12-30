@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
+import controller.CustomerOrderHistoryController;
 import controller.OrderDetailsNavigationController;
 /**
  *
@@ -15,12 +16,17 @@ public class OrderHistoryFramefoeUSER extends javax.swing.JFrame {
     /**
      * Creates new form OrderHistoryFramefoeUSER
      */
-    public OrderHistoryFramefoeUSER() {
-        initComponents();
-        CancelButton2.addActionListener(e ->
-    OrderDetailsNavigationController.goBack(this)
-);
-    }
+  public OrderHistoryFramefoeUSER() {
+    initComponents();
+
+    CancelButton2.addActionListener(e ->
+        OrderDetailsNavigationController.goBack(this)
+    );
+
+    new CustomerOrderHistoryController(this);
+
+    setLocationRelativeTo(null);
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -38,7 +44,6 @@ public class OrderHistoryFramefoeUSER extends javax.swing.JFrame {
         CancelButton2 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(810, 730));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
@@ -64,13 +69,21 @@ public class OrderHistoryFramefoeUSER extends javax.swing.JFrame {
             new String [] {
                 "S.N ", "image", "product name", "product price", "product status"
             }
-        ));
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
         jScrollPane1.setViewportView(oderhistoryTable1);
         if (oderhistoryTable1.getColumnModel().getColumnCount() > 0) {
             oderhistoryTable1.getColumnModel().getColumn(0).setPreferredWidth(40);
         }
 
-        getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 90, 730, 470));
+        getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 100, 730, 470));
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel2.setText("All");
@@ -115,4 +128,7 @@ public class OrderHistoryFramefoeUSER extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable oderhistoryTable1;
     // End of variables declaration//GEN-END:variables
+public javax.swing.JTable getOrderHistoryTable() {
+    return oderhistoryTable1;
+}
 }

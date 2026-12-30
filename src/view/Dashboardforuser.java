@@ -5,6 +5,7 @@
 package view;
 import javax.swing.JScrollPane;
 import controller.CustomerNavigationController;
+import controller.CustomerPopularProductsController;
 /**
  *
  * @author ASUS
@@ -49,6 +50,7 @@ public class Dashboardforuser extends javax.swing.JFrame {
 
     // Connect all customer navigation buttons
     connectCustomerNavigation();
+    new CustomerPopularProductsController(this);
 }
 // PROFILE BUTTON GETTER
 public javax.swing.JButton getProfileButton() {
@@ -457,5 +459,15 @@ private void connectCustomerNavigation() {
         jButton3
     );
 }
+public javax.swing.JPanel getPopularPanel1() {
+    return popularproductsPanel1;
+}
 
+public javax.swing.JPanel getPopularPanel2() {
+    return popularproductsPanel2;
+}
+
+public javax.swing.JPanel getPopularPanel3() {
+    return popularproductsPanel3;
+}
 }

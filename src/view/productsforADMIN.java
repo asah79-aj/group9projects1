@@ -5,6 +5,7 @@
 package view;
 import javax.swing.JScrollPane;
 import java.awt.Dimension;
+import javax.swing.JButton;
 /**
  *
  * @author ASUS
@@ -356,7 +357,9 @@ public javax.swing.JButton getAddProductButton() {
 public javax.swing.JTable getProductTable() {
     return productTable1;
 }
-
+public JButton getEditProductButton() {
+    return jButton3;
+}
 
 
 }

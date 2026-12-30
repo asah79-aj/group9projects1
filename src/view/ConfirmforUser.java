@@ -3,7 +3,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
-
+import javax.swing.table.DefaultTableModel;
+import view.Dashboardforuser;
+import view.OrderTrackingFrameforUSER;
 /**
  *
  * @author ASUS
@@ -15,9 +17,52 @@ public class ConfirmforUser extends javax.swing.JFrame {
     /**
      * Creates new form ConfirmforUser
      */
-    public ConfirmforUser() {
-        initComponents();
-    }
+      public ConfirmforUser(
+        String orderNumber,
+        String orderDate,
+        String paymentMethod,
+        String estimatedDelivery,
+        String deliveryAddress,
+        double totalPaid) {
+
+    initComponents();
+
+    setLocationRelativeTo(null);
+    setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+
+    DefaultTableModel model =
+            (DefaultTableModel) jTable1.getModel();
+
+    model.setValueAt(orderNumber, 0, 1);
+    model.setValueAt(orderDate, 1, 1);
+    model.setValueAt(paymentMethod, 2, 1);
+    model.setValueAt(estimatedDelivery, 3, 1);
+    model.setValueAt(deliveryAddress, 4, 1);
+
+    priceofTotalpaidTextField1.setText(
+            String.format("Rs. %.2f", totalPaid));
+
+    priceofTotalpaidTextField1.setEditable(false);
+
+    // Continue shopping
+    ContinueshoppingButton1.addActionListener(e -> {
+        Dashboardforuser dashboard = new Dashboardforuser();
+        dashboard.setLocationRelativeTo(null);
+        dashboard.setVisible(true);
+        this.dispose();
+    });
+
+    // Track order
+    TrackorderButton1.addActionListener(e -> {
+        OrderTrackingFrameforUSER tracking =
+                new OrderTrackingFrameforUSER();
+
+        tracking.setLocationRelativeTo(null);
+        tracking.setVisible(true);
+        this.dispose();
+    });
+}
+   
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -178,7 +223,18 @@ public class ConfirmforUser extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new ConfirmforUser().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> {
+    ConfirmforUser frame = new ConfirmforUser(
+            "ORD-DEMO",
+            "30-12-2026",
+            "Cash on Delivery",
+            "To be confirmed",
+            "Kathmandu, Nepal",
+            1500.00
+    );
+
+    frame.setVisible(true);
+});
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

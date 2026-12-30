@@ -3,6 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
+import controller.AdminOrdersController;
+import javax.swing.JTable;
 /**
  *
  * @author ASUS
@@ -37,6 +39,7 @@ public class orderAdmin extends javax.swing.JFrame {
         Settingsbutton1,
         Logoutbutton1
     );
+    new AdminOrdersController(this);
 }
 
     /**
@@ -289,4 +292,11 @@ public class orderAdmin extends javax.swing.JFrame {
     private javax.swing.JPanel sidepanel1;
     private javax.swing.JButton usersButton5;
     // End of variables declaration//GEN-END:variables
+public JTable getOrdersTable() {
+    return jTable1;
+}
+
+public javax.swing.JTextField getSearchOrdersField() {
+    return searchorders;
+}
 }

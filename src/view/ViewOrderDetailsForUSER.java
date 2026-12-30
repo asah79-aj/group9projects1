@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
+import controller.CustomerOrderDetailsController;
 import controller.OrderDetailsNavigationController;
 /**
  *
@@ -15,12 +16,18 @@ public class ViewOrderDetailsForUSER extends javax.swing.JFrame {
     /**
      * Creates new form ViewOrderDetailsForUSER
      */
-    public ViewOrderDetailsForUSER() {
-        initComponents();
+ public ViewOrderDetailsForUSER() {
+    initComponents();
+
     CancelButton2.addActionListener(e ->
-    OrderDetailsNavigationController.goBack(this)
-);
-    }
+        OrderDetailsNavigationController.goBack(this)
+    );
+
+    new CustomerOrderDetailsController(this);
+
+    setLocationRelativeTo(null);
+}
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -33,7 +40,7 @@ public class ViewOrderDetailsForUSER extends javax.swing.JFrame {
 
         jPanel1 = new javax.swing.JPanel();
         OrderDetailsLabel1 = new javax.swing.JLabel();
-        oderidfiled = new javax.swing.JTextField();
+        oderid = new javax.swing.JTextField();
         jPanel2 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         tableoderselectTable1 = new javax.swing.JTable();
@@ -61,7 +68,6 @@ public class ViewOrderDetailsForUSER extends javax.swing.JFrame {
         CancelButton2 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(810, 730));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
@@ -70,7 +76,7 @@ public class ViewOrderDetailsForUSER extends javax.swing.JFrame {
         OrderDetailsLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         OrderDetailsLabel1.setText("Order Details");
         jPanel1.add(OrderDetailsLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 20, -1, -1));
-        jPanel1.add(oderidfiled, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 20, 150, 30));
+        jPanel1.add(oderid, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 20, 150, 30));
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 10, 800, 70));
 
@@ -89,7 +95,15 @@ public class ViewOrderDetailsForUSER extends javax.swing.JFrame {
             new String [] {
                 "", ""
             }
-        ));
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
         jScrollPane1.setViewportView(tableoderselectTable1);
 
         jPanel2.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 30, 300, 140));
@@ -98,38 +112,47 @@ public class ViewOrderDetailsForUSER extends javax.swing.JFrame {
         OrdersummaryLabel1.setText("Order summary");
         jPanel2.add(OrdersummaryLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, -1, -1));
 
+        SubtotalTextField1.setEditable(false);
         SubtotalTextField1.setBackground(new java.awt.Color(181, 212, 243));
         SubtotalTextField1.setText("Subtotal");
         jPanel2.add(SubtotalTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 240, -1, 20));
 
+        priceofSubtotalTextField2.setEditable(false);
         priceofSubtotalTextField2.setBackground(new java.awt.Color(197, 221, 245));
         jPanel2.add(priceofSubtotalTextField2, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 240, 80, -1));
 
+        DeliveryTextField3.setEditable(false);
         DeliveryTextField3.setBackground(new java.awt.Color(151, 195, 239));
         DeliveryTextField3.setText("Delivery");
         DeliveryTextField3.addActionListener(this::DeliveryTextField3ActionPerformed);
         jPanel2.add(DeliveryTextField3, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 270, -1, -1));
 
+        priceofDeliveryTextField4.setEditable(false);
         priceofDeliveryTextField4.setBackground(new java.awt.Color(181, 211, 242));
         jPanel2.add(priceofDeliveryTextField4, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 270, 80, -1));
 
+        DiscountTextField5.setEditable(false);
         DiscountTextField5.setBackground(new java.awt.Color(185, 216, 248));
         DiscountTextField5.setText("Discount");
         jPanel2.add(DiscountTextField5, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 310, -1, -1));
 
+        priceofDiscountTextField6.setEditable(false);
         priceofDiscountTextField6.setBackground(new java.awt.Color(175, 207, 239));
         jPanel2.add(priceofDiscountTextField6, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 310, 80, -1));
 
+        totalTextField1.setEditable(false);
         totalTextField1.setBackground(new java.awt.Color(184, 216, 248));
         totalTextField1.setText("Total");
         jPanel2.add(totalTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 350, -1, -1));
 
+        priceofTotalTextField1.setEditable(false);
         priceofTotalTextField1.setBackground(new java.awt.Color(183, 219, 255));
         jPanel2.add(priceofTotalTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 350, 90, -1));
 
         jLabel1.setText("Discount coupons");
         jPanel2.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 210, -1, -1));
 
+        jTextField1.setEditable(false);
         jTextField1.setText("Apply Promo code");
         jPanel2.add(jTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 210, -1, -1));
 
@@ -169,7 +192,7 @@ public class ViewOrderDetailsForUSER extends javax.swing.JFrame {
 
         jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel3.setText("Address");
-        DeliveryadressPanel3.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
+        DeliveryadressPanel3.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, -1, -1));
 
         getContentPane().add(DeliveryadressPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 120, 220, 220));
 
@@ -235,7 +258,7 @@ public class ViewOrderDetailsForUSER extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField oderidfiled;
+    private javax.swing.JTextField oderid;
     private javax.swing.JTextField priceofDeliveryTextField4;
     private javax.swing.JTextField priceofDiscountTextField6;
     private javax.swing.JTextField priceofSubtotalTextField2;
@@ -243,4 +266,51 @@ public class ViewOrderDetailsForUSER extends javax.swing.JFrame {
     private javax.swing.JTable tableoderselectTable1;
     private javax.swing.JTextField totalTextField1;
     // End of variables declaration//GEN-END:variables
+public javax.swing.JTextField getOrderIdField() {
+    return oderid;
+}
+
+public javax.swing.JTable getOrderTable() {
+    return tableoderselectTable1;
+}
+
+public javax.swing.JTextField getSubtotalField() {
+    return priceofSubtotalTextField2;
+}
+
+public javax.swing.JTextField getDeliveryField() {
+    return priceofDeliveryTextField4;
+}
+
+public javax.swing.JTextField getDiscountField() {
+    return priceofDiscountTextField6;
+}
+
+public javax.swing.JTextField getTotalField() {
+    return priceofTotalTextField1;
+}
+
+public javax.swing.JPanel getAddressPanel() {
+    return DeliveryadressPanel3;
+}
+
+public javax.swing.JRadioButton getOrderPlacedButton() {
+    return OrderplacedRadioButton4;
+}
+
+public javax.swing.JRadioButton getOrderPackingButton() {
+    return OrderpackingRadioButton1;
+}
+
+public javax.swing.JRadioButton getReadyShippingButton() {
+    return Ready_to_shippingRadioButton2;
+}
+
+public javax.swing.JRadioButton getHandoverButton() {
+    return HandoverdeliveryboyRadioButton3;
+}
+
+public javax.swing.JRadioButton getReceivedButton() {
+    return ReciveRadioButton1;
+}
 }

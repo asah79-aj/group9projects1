@@ -63,6 +63,7 @@ public class ProductDAO {
                 product.setImagePath(rs.getString("image_path"));
                 product.setStock(rs.getInt("stock"));
                 product.setStatus(rs.getString("status"));
+                product.setPopular(rs.getBoolean("popular"));
 
                 products.add(product);
             }
@@ -73,4 +74,57 @@ public class ProductDAO {
 
         return products;
     }
+    // UPDATE POPULAR STATUS
+public boolean updatePopularStatus(int productId, boolean popular) {
+
+    String sql = "UPDATE products SET popular = ? WHERE id = ?";
+
+    try (Connection con = DataConnection.getConnection();
+         PreparedStatement pst = con.prepareStatement(sql)) {
+
+        pst.setBoolean(1, popular);
+        pst.setInt(2, productId);
+
+        return pst.executeUpdate() > 0;
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+        return false;
+    }
+}
+
+// GET ONLY POPULAR PRODUCTS
+public List<Product> getPopularProducts() {
+
+    List<Product> products = new ArrayList<>();
+
+    String sql = "SELECT * FROM products WHERE popular = TRUE ORDER BY id DESC";
+
+    try (Connection con = DataConnection.getConnection();
+         PreparedStatement pst = con.prepareStatement(sql);
+         ResultSet rs = pst.executeQuery()) {
+
+        while (rs.next()) {
+
+            Product product = new Product();
+
+            product.setId(rs.getInt("id"));
+            product.setProductName(rs.getString("product_name"));
+            product.setDescription(rs.getString("description"));
+            product.setCategory(rs.getString("category"));
+            product.setPrice(rs.getDouble("price"));
+            product.setImagePath(rs.getString("image_path"));
+            product.setStock(rs.getInt("stock"));
+            product.setStatus(rs.getString("status"));
+            product.setPopular(rs.getBoolean("popular"));
+
+            products.add(product);
+        }
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+
+    return products;
+}
 }
