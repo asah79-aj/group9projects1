@@ -1,10 +1,8 @@
-
 package controller;
 
 import dao.UserDAO;
 import model.User;
 import model.UserSession;
-import model.UserProfileModel;
 import view.Accountsettingforuserbutton_S;
 import view.Settingforuser;
 
@@ -21,15 +19,14 @@ import javax.imageio.ImageIO;
 public class AccountSettingsController {
 
     private final Accountsettingforuserbutton_S view;
-    private final UserProfileModel profileModel;
     private final UserDAO userDAO;
 
     private int currentUserId;
 
-    public AccountSettingsController(Accountsettingforuserbutton_S view) {
+    public AccountSettingsController(
+            Accountsettingforuserbutton_S view) {
 
         this.view = view;
-        this.profileModel = new UserProfileModel();
         this.userDAO = new UserDAO();
 
         loadAccountDetails();
@@ -51,20 +48,33 @@ public class AccountSettingsController {
         );
     }
 
-    // LOAD CUSTOMER DETAILS AND EXISTING PHOTO
     private void loadAccountDetails() {
 
-        User user = profileModel.loadProfile();
+        User currentUser = UserSession.getCurrentUser();
 
-        if (user == null) {
-            JOptionPane.showMessageDialog(
-                    view,
-                    profileModel.getErrorMessage(),
-                    "Account Settings Error",
-                    JOptionPane.ERROR_MESSAGE
+        if (currentUser == null) {
+
+            showError(
+                    "No user is currently logged in!",
+                    "Account Settings Error"
             );
+
             return;
         }
+
+        User user = userDAO.getUserProfile(currentUser.getId());
+
+        if (user == null) {
+
+            showError(
+                    "Unable to load account information!",
+                    "Account Settings Error"
+            );
+
+            return;
+        }
+
+        UserSession.setCurrentUser(user);
 
         currentUserId = user.getId();
 
@@ -79,45 +89,123 @@ public class AccountSettingsController {
                 userDAO.getProfilePicture(currentUserId);
 
         if (photoData != null && photoData.length > 0) {
+
             displayPhoto(photoData);
+
         } else {
+
             view.showNoProfilePhoto();
         }
     }
 
-    // SAVE CUSTOMER DETAILS
     private void saveChanges() {
 
-        boolean updated = profileModel.updateProfile(
-                view.getFullName(),
-                view.getEmail(),
-                view.getPhone(),
-                view.getDeliveryAddress()
+        User currentUser = UserSession.getCurrentUser();
+
+        if (currentUser == null) {
+
+            showError(
+                    "Please log in first!",
+                    "Update Failed"
+            );
+
+            return;
+        }
+
+        String fullName = view.getFullName().trim();
+        String email = view.getEmail().trim().toLowerCase();
+        String phone = view.getPhone().trim();
+        String deliveryAddress =
+                view.getDeliveryAddress().trim();
+
+        String validationError = validateProfile(
+                fullName,
+                email,
+                phone,
+                deliveryAddress
         );
 
-        if (updated) {
+        if (validationError != null) {
 
-            JOptionPane.showMessageDialog(
-                    view,
-                    "Account details updated successfully!",
-                    "Success",
-                    JOptionPane.INFORMATION_MESSAGE
-            );
-
-            loadAccountDetails();
-
-        } else {
-
-            JOptionPane.showMessageDialog(
-                    view,
-                    profileModel.getErrorMessage(),
-                    "Update Failed",
-                    JOptionPane.WARNING_MESSAGE
-            );
+            showError(validationError, "Update Failed");
+            return;
         }
+
+        boolean updated = userDAO.updateUserProfile(
+                currentUser.getId(),
+                fullName,
+                email,
+                phone,
+                deliveryAddress
+        );
+
+        if (!updated) {
+
+            showError(
+                    "Profile update failed. Email may already be in use "
+                    + "or a database error occurred!",
+                    "Update Failed"
+            );
+
+            return;
+        }
+
+        currentUser.setFullName(fullName);
+        currentUser.setEmail(email);
+        currentUser.setPhone(phone);
+        currentUser.setDeliveryAddress(deliveryAddress);
+
+        UserSession.setCurrentUser(currentUser);
+
+        JOptionPane.showMessageDialog(
+                view,
+                "Account details updated successfully!",
+                "Success",
+                JOptionPane.INFORMATION_MESSAGE
+        );
+
+        loadAccountDetails();
     }
 
-    // CANCEL CHANGES
+    private String validateProfile(
+            String fullName,
+            String email,
+            String phone,
+            String deliveryAddress) {
+
+        if (fullName.isEmpty()
+                || email.isEmpty()
+                || phone.isEmpty()
+                || deliveryAddress.isEmpty()) {
+
+            return "Please fill in all profile fields!";
+        }
+
+        if (!fullName.matches("[a-zA-Z ]+")) {
+
+            return "Name must contain only letters and spaces!";
+        }
+
+        if (!email.matches(
+                "^[A-Za-z0-9._%+-]+@gmail\\.com$")) {
+
+            return "Please enter a valid Gmail address!";
+        }
+
+        String digits = phone.replaceAll("[^0-9]", "");
+
+        if (digits.startsWith("977") && digits.length() == 13) {
+            digits = digits.substring(3);
+        }
+
+        if (!digits.matches("[0-9]{10}")) {
+
+            return "Please enter a valid 10-digit phone number!";
+        }
+
+        return null;
+    }
+
     private void cancelChanges() {
 
         loadAccountDetails();
@@ -128,20 +216,23 @@ public class AccountSettingsController {
         );
     }
 
-    // CHANGE PROFILE PHOTO
     private void chooseProfilePhoto() {
 
         if (currentUserId <= 0) {
-            JOptionPane.showMessageDialog(
-                    view,
-                    "Please log in first!"
+
+            showError(
+                    "Please log in first!",
+                    "Account Settings Error"
             );
+
             return;
         }
 
         JFileChooser chooser = new JFileChooser();
 
-        chooser.setDialogTitle("Choose Profile Picture");
+        chooser.setDialogTitle(
+                "Choose Profile Picture"
+        );
 
         chooser.setFileFilter(
                 new FileNameExtensionFilter(
@@ -163,10 +254,12 @@ public class AccountSettingsController {
             BufferedImage image = ImageIO.read(selectedFile);
 
             if (image == null) {
-                JOptionPane.showMessageDialog(
-                        view,
-                        "Please select a valid image!"
+
+                showError(
+                        "Please select a valid image!",
+                        "Invalid Image"
                 );
+
                 return;
             }
 
@@ -188,26 +281,22 @@ public class AccountSettingsController {
 
             } else {
 
-                JOptionPane.showMessageDialog(
-                        view,
+                showError(
                         "Unable to save profile picture!",
-                        "Database Error",
-                        JOptionPane.ERROR_MESSAGE
+                        "Database Error"
                 );
             }
 
         } catch (IOException e) {
 
-            JOptionPane.showMessageDialog(
-                    view,
-                    "Unable to read selected image: " + e.getMessage(),
-                    "Image Error",
-                    JOptionPane.ERROR_MESSAGE
+            showError(
+                    "Unable to read selected image: "
+                    + e.getMessage(),
+                    "Image Error"
             );
         }
     }
 
-    // CONVERT IMAGE TO JPEG BYTE ARRAY
     private byte[] convertImage(BufferedImage original)
             throws IOException {
 
@@ -218,12 +307,19 @@ public class AccountSettingsController {
 
         double scale = Math.min(
                 1.0,
-                (double) maxSize /
-                Math.max(originalWidth, originalHeight)
+                (double) maxSize
+                / Math.max(originalWidth, originalHeight)
         );
 
-        int width = Math.max(1, (int) (originalWidth * scale));
-        int height = Math.max(1, (int) (originalHeight * scale));
+        int width = Math.max(
+                1,
+                (int) (originalWidth * scale)
+        );
+
+        int height = Math.max(
+                1,
+                (int) (originalHeight * scale)
+        );
 
         Image resized = original.getScaledInstance(
                 width,
@@ -237,7 +333,9 @@ public class AccountSettingsController {
                 BufferedImage.TYPE_INT_RGB
         );
 
-        java.awt.Graphics2D graphics = outputImage.createGraphics();
+        java.awt.Graphics2D graphics =
+                outputImage.createGraphics();
+
         graphics.drawImage(resized, 0, 0, null);
         graphics.dispose();
 
@@ -249,7 +347,6 @@ public class AccountSettingsController {
         return output.toByteArray();
     }
 
-    // DISPLAY PROFILE PHOTO
     private void displayPhoto(byte[] imageData) {
 
         try {
@@ -259,6 +356,7 @@ public class AccountSettingsController {
             );
 
             if (image == null) {
+
                 view.showNoProfilePhoto();
                 return;
             }
@@ -284,10 +382,19 @@ public class AccountSettingsController {
         }
     }
 
-    // BACK TO SETTINGS PAGE
     private void goBack() {
 
         new Settingforuser().setVisible(true);
         view.dispose();
+    }
+
+    private void showError(String message, String title) {
+
+        JOptionPane.showMessageDialog(
+                view,
+                message,
+                title,
+                JOptionPane.ERROR_MESSAGE
+        );
     }
 }

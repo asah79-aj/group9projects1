@@ -1,7 +1,7 @@
-
 package controller;
 
-import model.ForgotPasswordModel;
+import dao.UserDAO;
+import model.PasswordResetSession;
 
 import view.Forgetpasswordwithphonenumberfram;
 import view.ForgotpasswordwithemailFram;
@@ -18,7 +18,7 @@ import javax.swing.text.DocumentFilter;
 public class ForgotPasswordPhoneController {
 
     private final Forgetpasswordwithphonenumberfram view;
-    private final ForgotPasswordModel forgotPasswordModel;
+    private final UserDAO userDAO;
 
     private static final String PREFIX = "+977 ";
 
@@ -26,14 +26,10 @@ public class ForgotPasswordPhoneController {
             Forgetpasswordwithphonenumberfram view) {
 
         this.view = view;
-        this.forgotPasswordModel = new ForgotPasswordModel();
+        this.userDAO = new UserDAO();
 
         setupPhoneNumberValidation();
     }
-
-    // =====================================
-    // OPEN LOGIN PAGE
-    // =====================================
 
     public void openLogin() {
 
@@ -41,19 +37,11 @@ public class ForgotPasswordPhoneController {
         view.dispose();
     }
 
-    // =====================================
-    // OPEN EMAIL RECOVERY PAGE
-    // =====================================
-
     public void openEmailRecovery() {
 
         new ForgotpasswordwithemailFram().setVisible(true);
         view.dispose();
     }
-
-    // =====================================
-    // SELECT PHONE RECOVERY
-    // =====================================
 
     public void selectPhoneRecovery() {
 
@@ -67,12 +55,6 @@ public class ForgotPasswordPhoneController {
 
         view.getPhoneNumberField().requestFocusInWindow();
     }
-
-    // =====================================
-    // PHONE NUMBER INPUT VALIDATION
-    // FIXED +977 PREFIX
-    // MAXIMUM 10 DIGITS
-    // =====================================
 
     private void setupPhoneNumberValidation() {
 
@@ -103,7 +85,6 @@ public class ForgotPasswordPhoneController {
                         )
                         .toString();
 
-                // PREFIX CANNOT BE REMOVED
                 if (!newText.startsWith(PREFIX)) {
                     return;
                 }
@@ -112,7 +93,6 @@ public class ForgotPasswordPhoneController {
                         PREFIX.length()
                 );
 
-                // ONLY 0-10 DIGITS ALLOWED
                 if (digits.matches("[0-9]{0,10}")) {
 
                     fb.replace(
@@ -148,7 +128,6 @@ public class ForgotPasswordPhoneController {
                     int length)
                     throws BadLocationException {
 
-                // PROTECT +977 PREFIX
                 if (offset < PREFIX.length()) {
                     return;
                 }
@@ -162,10 +141,6 @@ public class ForgotPasswordPhoneController {
         field.setCaretPosition(PREFIX.length());
     }
 
-    // =====================================
-    // SEND PHONE OTP
-    // =====================================
-
     public void sendCode() {
 
         String phone = view.getPhoneNumberField()
@@ -174,8 +149,7 @@ public class ForgotPasswordPhoneController {
                 .replaceAll("[^0-9]", "")
                 .trim();
 
-        // VALIDATE PHONE NUMBER
-        if (!forgotPasswordModel.isValidPhone(phone)) {
+        if (!isValidPhone(phone)) {
 
             JOptionPane.showMessageDialog(
                     view,
@@ -187,8 +161,7 @@ public class ForgotPasswordPhoneController {
             return;
         }
 
-        // CHECK REGISTERED PHONE
-        if (!forgotPasswordModel.phoneExists(phone)) {
+        if (!userDAO.phoneExists(phone)) {
 
             JOptionPane.showMessageDialog(
                     view,
@@ -200,8 +173,7 @@ public class ForgotPasswordPhoneController {
             return;
         }
 
-        // GENERATE OTP
-        String otp = forgotPasswordModel.generatePhoneOTP(phone);
+        String otp = PasswordResetSession.generatePhoneOTP(phone);
 
         if (otp == null) {
 
@@ -215,16 +187,20 @@ public class ForgotPasswordPhoneController {
             return;
         }
 
-        // DEMO OTP
         JOptionPane.showMessageDialog(
                 view,
                 "Your demo OTP is: " + otp
                 + "\nThis code expires in 5 minutes."
         );
 
-        // OPEN PHONE OTP VERIFICATION PAGE
         new Verifycodewithphonenumberfram().setVisible(true);
 
         view.dispose();
+    }
+
+    private boolean isValidPhone(String phone) {
+
+        return phone != null
+                && phone.matches("[0-9]{10}");
     }
 }

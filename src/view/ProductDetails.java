@@ -28,7 +28,6 @@ public ProductDetails() {
 
     // Make product information read-only
     priceanddiccountallTextField1.setEditable(false);
-    autogentrestarsTextField1.setEditable(false);
     productdescribeshort.setEditable(false);
 
     // Initialize controller
@@ -45,10 +44,9 @@ public ProductDetails() {
 
         jLayeredPane1 = new javax.swing.JLayeredPane();
         jSpinner1 = new javax.swing.JSpinner();
+        jButton1 = new javax.swing.JButton();
         topsearchpanel = new javax.swing.JPanel();
         logo = new javax.swing.JLabel();
-        Wishlist = new javax.swing.JButton();
-        Profile = new javax.swing.JButton();
         lblProductImage = new javax.swing.JPanel();
         Iphoneimage = new javax.swing.JLabel();
         Dashboard = new javax.swing.JLabel();
@@ -65,14 +63,15 @@ public ProductDetails() {
         minus = new javax.swing.JButton();
         plus = new javax.swing.JButton();
         number = new javax.swing.JLabel();
-        Productdescriptionall = new javax.swing.JPanel();
         btnWishlist = new javax.swing.JButton();
         btnAddCart = new javax.swing.JButton();
         btnBuyNow = new javax.swing.JButton();
-        autogentrestarsTextField1 = new javax.swing.JTextField();
         priceanddiccountallTextField1 = new javax.swing.JTextField();
         jScrollPane1 = new javax.swing.JScrollPane();
         productdescribeshort = new javax.swing.JTextArea();
+        Cancel = new javax.swing.JButton();
+
+        jButton1.setText("jButton1");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -86,12 +85,6 @@ public ProductDetails() {
         logo.setText("  ");
         logo.setName("logo"); // NOI18N
         topsearchpanel.add(logo, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 250, 40));
-
-        Wishlist.addActionListener(this::WishlistActionPerformed);
-        topsearchpanel.add(Wishlist, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 10, 40, 40));
-
-        Profile.addActionListener(this::ProfileActionPerformed);
-        topsearchpanel.add(Profile, new org.netbeans.lib.awtextra.AbsoluteConstraints(740, 10, 40, 40));
 
         getContentPane().add(topsearchpanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 799, 60));
 
@@ -128,94 +121,83 @@ public ProductDetails() {
         productnamefiled.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
         productnamefiled.setForeground(new java.awt.Color(18, 48, 90));
         productnamefiled.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-        productinformation.add(productnamefiled, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 90, 340, 35));
+        productinformation.add(productnamefiled, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 50, 340, 35));
 
         stockORnotstock.setForeground(new java.awt.Color(11, 111, 214));
         stockORnotstock.addActionListener(this::stockORnotstockActionPerformed);
-        productinformation.add(stockORnotstock, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 230, 130, 20));
+        productinformation.add(stockORnotstock, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 210, 130, 20));
 
         Colour.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         Colour.setForeground(new java.awt.Color(18, 48, 90));
         Colour.setText("Colour");
-        productinformation.add(Colour, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 270, 40, -1));
+        productinformation.add(Colour, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 250, 40, -1));
 
         black.setBackground(new java.awt.Color(227, 244, 255));
         black.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
         black.setForeground(new java.awt.Color(18, 48, 90));
         black.setText("● Black");
         black.addActionListener(this::blackActionPerformed);
-        productinformation.add(black, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 260, 100, 30));
+        productinformation.add(black, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 240, 100, 30));
 
         White.setFont(new java.awt.Font("Segoe UI", 0, 16)); // NOI18N
         White.setText("○ White");
         White.addActionListener(this::WhiteActionPerformed);
-        productinformation.add(White, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 260, 90, 30));
+        productinformation.add(White, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 240, 90, 30));
 
         Quantity.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         Quantity.setForeground(new java.awt.Color(18, 48, 90));
         Quantity.setText("Quantity");
-        productinformation.add(Quantity, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 310, 60, -1));
+        productinformation.add(Quantity, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 290, 60, -1));
 
         minus.setBackground(new java.awt.Color(188, 229, 255));
         minus.setForeground(new java.awt.Color(18, 48, 90));
         minus.setText("-");
         minus.addActionListener(this::minusActionPerformed);
-        productinformation.add(minus, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 310, -1, -1));
+        productinformation.add(minus, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 290, -1, -1));
 
         plus.setBackground(new java.awt.Color(188, 229, 255));
         plus.setForeground(new java.awt.Color(18, 48, 90));
         plus.setText("+");
         plus.addActionListener(this::plusActionPerformed);
-        productinformation.add(plus, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 310, -1, -1));
+        productinformation.add(plus, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 290, -1, -1));
 
         number.setForeground(new java.awt.Color(18, 48, 90));
         number.setText("1");
-        productinformation.add(number, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 310, 10, 20));
-
-        Productdescriptionall.setBackground(new java.awt.Color(227, 244, 255));
-        Productdescriptionall.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-        productinformation.add(Productdescriptionall, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 350, 360, 110));
+        productinformation.add(number, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 290, 10, 20));
 
         btnWishlist.setForeground(new java.awt.Color(18, 48, 90));
         btnWishlist.setText("♡ Wishlist");
         btnWishlist.addActionListener(this::btnWishlistActionPerformed);
-        productinformation.add(btnWishlist, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 470, 100, 40));
+        productinformation.add(btnWishlist, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 350, 100, 40));
 
         btnAddCart.setBackground(new java.awt.Color(34, 181, 255));
         btnAddCart.setForeground(new java.awt.Color(11, 36, 71));
         btnAddCart.setText("🛒 Add Cart");
         btnAddCart.addActionListener(this::btnAddCartActionPerformed);
-        productinformation.add(btnAddCart, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 470, 130, 40));
+        productinformation.add(btnAddCart, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 350, 130, 40));
 
         btnBuyNow.setBackground(new java.awt.Color(188, 229, 255));
         btnBuyNow.setForeground(new java.awt.Color(18, 48, 90));
         btnBuyNow.setText("Buy Now");
         btnBuyNow.addActionListener(this::btnBuyNowActionPerformed);
-        productinformation.add(btnBuyNow, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 470, 90, 40));
-        productinformation.add(autogentrestarsTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 50, 120, 30));
-        productinformation.add(priceanddiccountallTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 180, 200, 40));
+        productinformation.add(btnBuyNow, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 350, 90, 40));
+        productinformation.add(priceanddiccountallTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 160, 200, 40));
 
         productdescribeshort.setColumns(20);
+        productdescribeshort.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         productdescribeshort.setRows(5);
         jScrollPane1.setViewportView(productdescribeshort);
 
-        productinformation.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 130, 310, 40));
+        productinformation.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 90, 340, 60));
+
+        Cancel.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        Cancel.setText("Cancel");
+        productinformation.add(Cancel, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 420, 350, 40));
 
         getContentPane().add(productinformation, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 60, 420, 640));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
-    private void WishlistActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_WishlistActionPerformed
-    
-
-
-    }//GEN-LAST:event_WishlistActionPerformed
-
-    private void ProfileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ProfileActionPerformed
- 
-
-    }//GEN-LAST:event_ProfileActionPerformed
 
     private void ProductbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ProductbuttonActionPerformed
         // TODO add your handling code here:
@@ -266,22 +248,20 @@ public ProductDetails() {
      */
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton Cancel;
     private javax.swing.JLabel Colour;
     private javax.swing.JLabel Dashboard;
     private javax.swing.JLabel Iphoneimage;
     private javax.swing.JLabel Product;
     private javax.swing.JButton Productbutton;
-    private javax.swing.JPanel Productdescriptionall;
-    private javax.swing.JButton Profile;
     private javax.swing.JLabel Quantity;
     private javax.swing.JButton White;
-    private javax.swing.JButton Wishlist;
-    private javax.swing.JTextField autogentrestarsTextField1;
     private javax.swing.JButton black;
     private javax.swing.JButton btnAddCart;
     private javax.swing.JButton btnBuyNow;
     private javax.swing.JButton btnWishlist;
     private javax.swing.JLabel imageofproductLabel1;
+    private javax.swing.JButton jButton1;
     private javax.swing.JLayeredPane jLayeredPane1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JSpinner jSpinner1;
@@ -387,5 +367,7 @@ public void setProduct(Product product) {
     // Pass selected product to controller
     controller.setProduct(product);
 }
-
+public javax.swing.JButton getCancelButton() {
+    return Cancel;
+}
 }

@@ -1,8 +1,7 @@
-
 package controller;
 
-import model.VerifyEmailOTPModel;
 import model.PasswordResetSession;
+import model.EmailService;
 
 import view.Verifycodeinemailfram;
 import view.Createnewpasswordfram;
@@ -24,27 +23,18 @@ import java.awt.event.FocusEvent;
 public class VerifyEmailOTPController {
 
     private final Verifycodeinemailfram view;
-    private final VerifyEmailOTPModel model;
 
     public VerifyEmailOTPController(Verifycodeinemailfram view) {
-
         this.view = view;
-        this.model = new VerifyEmailOTPModel();
 
         setupOTPFields();
 
-        // DISPLAY REGISTERED EMAIL
-        String email = model.getEmail();
+        String email = PasswordResetSession.getEmail();
 
         if (email != null) {
             view.setEmailMessage(email);
         }
     }
-
-    // =====================================
-    // OTP FIELD SETUP
-    // SIX DIGITS
-    // =====================================
 
     private void setupOTPFields() {
 
@@ -55,7 +45,6 @@ public class VerifyEmailOTPController {
             final int index = i;
             JTextField field = fields[i];
 
-            // ALLOW ONLY ONE DIGIT
             ((AbstractDocument) field.getDocument())
                     .setDocumentFilter(new DocumentFilter() {
 
@@ -85,7 +74,6 @@ public class VerifyEmailOTPController {
                         throws BadLocationException {
 
                     if (text == null || text.isEmpty()) {
-
                         fb.replace(offset, length, text, attr);
                         return;
                     }
@@ -98,17 +86,13 @@ public class VerifyEmailOTPController {
                 }
             });
 
-            // SELECT DIGIT WHEN FIELD GETS FOCUS
             field.addFocusListener(new FocusAdapter() {
-
                 @Override
                 public void focusGained(FocusEvent e) {
-
                     field.selectAll();
                 }
             });
 
-            // AUTOMATIC FIELD NAVIGATION
             field.addKeyListener(new KeyAdapter() {
 
                 @Override
@@ -134,22 +118,15 @@ public class VerifyEmailOTPController {
             });
         }
 
-        // FIRST OTP FIELD FOCUS
         if (fields.length > 0) {
-
             fields[0].requestFocusInWindow();
         }
     }
-
-    // =====================================
-    // VERIFY OTP
-    // =====================================
 
     public void verifyCode() {
 
         String enteredOTP = view.getEnteredOTP();
 
-        // CHECK SIX DIGITS
         if (enteredOTP == null
                 || !enteredOTP.matches("[0-9]{6}")) {
 
@@ -161,8 +138,7 @@ public class VerifyEmailOTPController {
             return;
         }
 
-        // VERIFY THROUGH MODEL
-        if (model.verifyOTP(enteredOTP)) {
+        if (PasswordResetSession.verifyOTP(enteredOTP)) {
 
             JOptionPane.showMessageDialog(
                     view,
@@ -170,7 +146,6 @@ public class VerifyEmailOTPController {
             );
 
             new Createnewpasswordfram().setVisible(true);
-
             view.dispose();
 
         } else {
@@ -184,13 +159,11 @@ public class VerifyEmailOTPController {
         }
     }
 
-    // =====================================
-    // RESEND OTP
-    // =====================================
-
     public void resendCode() {
 
-        if (model.getEmail() == null) {
+        String email = PasswordResetSession.getEmail();
+
+        if (email == null) {
 
             JOptionPane.showMessageDialog(
                     view,
@@ -200,7 +173,8 @@ public class VerifyEmailOTPController {
             return;
         }
 
-        boolean sent = model.resendOTP();
+        String newOTP = PasswordResetSession.generateEmailOTP(email);
+        boolean sent = EmailService.sendOTP(email, newOTP);
 
         if (sent) {
 
@@ -224,27 +198,17 @@ public class VerifyEmailOTPController {
         }
     }
 
-    // =====================================
-    // CHANGE EMAIL
-    // =====================================
-
     public void changeEmail() {
 
         new ForgotpasswordwithemailFram().setVisible(true);
-
         view.dispose();
     }
-
-    // =====================================
-    // BACK TO LOGIN
-    // =====================================
 
     public void openLogin() {
 
         PasswordResetSession.clear();
 
         new LoginFram().setVisible(true);
-
         view.dispose();
     }
 }

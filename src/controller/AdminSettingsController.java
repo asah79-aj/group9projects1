@@ -14,33 +14,27 @@ public class AdminSettingsController {
     public AdminSettingsController(SettingsAdmin view) {
         this.view = view;
 
-        // Account Settings - open profile and close Settings
+        // Account Settings
         view.getAccountSettingsButton().addActionListener(e -> {
             ADMINPROFILE profile = new ADMINPROFILE();
-
             profile.setDefaultCloseOperation(
                     javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-
             profile.setLocationRelativeTo(view);
             profile.setVisible(true);
-
             view.dispose();
         });
 
-        // Address - open profile and close Settings
+        // Address
         view.getAddressButton().addActionListener(e -> {
             ADMINPROFILE profile = new ADMINPROFILE();
-
             profile.setDefaultCloseOperation(
                     javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-
             profile.setLocationRelativeTo(view);
             profile.setVisible(true);
-
             view.dispose();
         });
 
-        // Notifications - keep Settings open
+        // Notifications
         view.getNotificationsButton().addActionListener(e -> {
             JOptionPane.showMessageDialog(
                     view,
@@ -50,20 +44,17 @@ public class AdminSettingsController {
             );
         });
 
-        // Payment Methods - open payments and close Settings
+        // Payment Methods
         view.getPaymentMethodsButton().addActionListener(e -> {
             PaymentsADMIN payments = new PaymentsADMIN();
-
             payments.setDefaultCloseOperation(
                     javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-
             payments.setLocationRelativeTo(view);
             payments.setVisible(true);
-
             view.dispose();
         });
 
-        // Privacy Policy - keep Settings open
+        // Privacy Policy
         view.getPrivacyButton().addActionListener(e -> {
 
             String policy =
@@ -114,6 +105,14 @@ public class AdminSettingsController {
                     "NexaCart - Customer Privacy Policy",
                     JOptionPane.INFORMATION_MESSAGE
             );
+        });
+
+        // Customer Reviews Popup
+        AdminProductReviewController reviewController =
+                new AdminProductReviewController(view);
+
+        view.getReviewsButton().addActionListener(e -> {
+            reviewController.showReviews();
         });
 
         // Security intentionally has no action

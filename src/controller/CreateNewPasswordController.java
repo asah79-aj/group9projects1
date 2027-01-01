@@ -1,7 +1,8 @@
-
 package controller;
 
+import dao.UserDAO;
 import model.ForgotPasswordModel;
+import model.PasswordResetSession;
 
 import view.Createnewpasswordfram;
 import view.LoginFram;
@@ -11,31 +12,25 @@ import javax.swing.JOptionPane;
 public class CreateNewPasswordController {
 
     private final Createnewpasswordfram view;
-    private final ForgotPasswordModel forgotPasswordModel;
+    private final UserDAO userDAO;
 
     public CreateNewPasswordController(
             Createnewpasswordfram view) {
 
         this.view = view;
-        this.forgotPasswordModel = new ForgotPasswordModel();
+        this.userDAO = new UserDAO();
     }
-
-    // =====================================
-    // RESET PASSWORD
-    // =====================================
 
     public void resetPassword() {
 
-        // CHECK OTP VERIFICATION
-        if (!forgotPasswordModel.isOTPVerified()) {
+        if (!PasswordResetSession.isVerified()) {
 
             showError("Please verify your OTP first!");
             return;
         }
 
-        // GET USER INFORMATION
-        String email = forgotPasswordModel.getResetEmail();
-        String phone = forgotPasswordModel.getResetPhone();
+        String email = PasswordResetSession.getEmail();
+        String phone = PasswordResetSession.getPhone();
 
         if ((email == null || email.isEmpty())
                 && (phone == null || phone.isEmpty())) {
@@ -44,20 +39,27 @@ public class CreateNewPasswordController {
             return;
         }
 
-        // GET PASSWORDS FROM VIEW
-        String newPassword = view.getNewPassword();
-        String confirmPassword = view.getConfirmPassword();
+        ForgotPasswordModel passwordModel =
+                new ForgotPasswordModel(
+                        email,
+                        phone,
+                        view.getNewPassword(),
+                        view.getConfirmPassword()
+                );
 
-        // CHECK EMPTY FIELDS
-        if (!forgotPasswordModel.arePasswordsFilled(
-                newPassword, confirmPassword)) {
+        String newPassword = passwordModel.getNewPassword();
+        String confirmPassword =
+                passwordModel.getConfirmPassword();
+
+        if (!arePasswordsFilled(
+                newPassword,
+                confirmPassword)) {
 
             showError("Please fill in both password fields!");
             return;
         }
 
-        // VALIDATE PASSWORD STRENGTH
-        if (!forgotPasswordModel.isValidPassword(newPassword)) {
+        if (!isValidPassword(newPassword)) {
 
             showError(
                     "Password must contain:\n"
@@ -70,17 +72,18 @@ public class CreateNewPasswordController {
             return;
         }
 
-        // CHECK PASSWORD CONFIRMATION
-        if (!forgotPasswordModel.passwordsMatch(
-                newPassword, confirmPassword)) {
+        if (!passwordsMatch(
+                newPassword,
+                confirmPassword)) {
 
             showError("Passwords do not match!");
             return;
         }
 
-        // PREVENT PASSWORD REUSE
-        if (forgotPasswordModel.isPasswordPreviouslyUsed(
-                email, phone, newPassword)) {
+        if (userDAO.isPasswordPreviouslyUsed(
+                email,
+                phone,
+                newPassword)) {
 
             showError(
                     "You cannot reuse your current or previous password!"
@@ -89,22 +92,21 @@ public class CreateNewPasswordController {
             return;
         }
 
-        // UPDATE PASSWORD IN DATABASE
-        boolean updated = forgotPasswordModel.updatePassword(
-                email, phone, newPassword
+        boolean updated = userDAO.updatePassword(
+                email,
+                phone,
+                newPassword
         );
 
         if (updated) {
 
-            // CLEAR RESET SESSION
-            forgotPasswordModel.clearResetSession();
+            PasswordResetSession.clear();
 
             JOptionPane.showMessageDialog(
                     view,
                     "Password changed successfully!"
             );
 
-            // OPEN LOGIN PAGE
             new LoginFram().setVisible(true);
 
             view.dispose();
@@ -117,22 +119,40 @@ public class CreateNewPasswordController {
         }
     }
 
-    // =====================================
-    // RETURN TO LOGIN
-    // =====================================
-
     public void openLogin() {
 
-        forgotPasswordModel.clearResetSession();
+        PasswordResetSession.clear();
 
         new LoginFram().setVisible(true);
 
         view.dispose();
     }
 
-    // =====================================
-    // ERROR MESSAGE
-    // =====================================
+    private boolean isValidPassword(String password) {
+
+        return password != null
+                && password.matches(
+                        "^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,}$"
+                );
+    }
+
+    private boolean arePasswordsFilled(
+            String password,
+            String confirmPassword) {
+
+        return password != null
+                && confirmPassword != null
+                && !password.isEmpty()
+                && !confirmPassword.isEmpty();
+    }
+
+    private boolean passwordsMatch(
+            String password,
+            String confirmPassword) {
+
+        return password != null
+                && password.equals(confirmPassword);
+    }
 
     private void showError(String message) {
 

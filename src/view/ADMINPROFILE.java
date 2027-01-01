@@ -1,85 +1,42 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package view;
-import model.User;
-import javax.swing.Icon;
-import model.AdminProfileModel;
+
+import controller.AdminNavigationController;
+import controller.AdminProfileController;
 import javax.swing.ImageIcon;
 import java.awt.Image;
-/**
- *
- * @author ASUS
- */
+
 public class ADMINPROFILE extends javax.swing.JFrame {
-    private controller.AdminProfileController profileController;
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ADMINPROFILE.class.getName());
-private String originalName;
-private String originalPhone;
-private String originalPhotoPath;
-private String currentPhotoPath;
-    /**
-     * Creates new form ADMINPROFILE
-     */
 
-public ADMINPROFILE() {
-    initComponents();
+    private static final java.util.logging.Logger logger =
+            java.util.logging.Logger.getLogger(ADMINPROFILE.class.getName());
 
-    setLocationRelativeTo(null);
+    private AdminProfileController profileController;
 
-    setDefaultCloseOperation(
-        javax.swing.WindowConstants.DISPOSE_ON_CLOSE
-    );
+    public ADMINPROFILE() {
+        initComponents();
 
-    // Load admin profile
-    profileController = new controller.AdminProfileController();
-changephotobutton1.addActionListener(evt -> changeProfilePhoto());
-removepic.addActionListener(evt -> removeProfilePhoto());
-    AdminProfileModel admin = profileController.loadAdminProfile();
+        setLocationRelativeTo(null);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
-    if (admin != null) {
+        emailaddresstextfield.setEditable(false);
 
-        setAdminProfileDetails(
-                admin.getFullName(),
-                admin.getAdminEmail(),
-                admin.getPhone()
-        );
-
-        originalName = admin.getFullName();
-        originalPhone = admin.getPhone();
-        originalPhotoPath = admin.getProfilePicturePath();
-        currentPhotoPath = originalPhotoPath;
-        showProfilePhoto(currentPhotoPath);
-        // Change photo button
-changephotobutton1.addActionListener(evt -> changeProfilePhoto());
-removepic.addActionListener(evt -> removeProfilePhoto());
-    } else {
-        javax.swing.JOptionPane.showMessageDialog(
+        new AdminNavigationController(
                 this,
-                "Unable to load admin profile."
+                Dashboardbutton1,
+                productbutton1,
+                Ordersbutton1,
+                Couponsbutton1,
+                ReturnandrefundsButton1,
+                usersButton5,
+                paymentsButton2,
+                ReportsButton3,
+                Profilebutton1,
+                Settingsbutton1,
+                Logoutbutton1
         );
+
+        profileController = new AdminProfileController(this);
     }
-
-    // Admin email cannot be changed
-    emailaddresstextfield.setEditable(false);
-
-    // Existing navigation
-    new controller.AdminNavigationController(
-        this,
-        Dashboardbutton1,
-        productbutton1,
-        Ordersbutton1,
-        Couponsbutton1,
-        ReturnandrefundsButton1,
-        usersButton5,
-        paymentsButton2,
-        ReportsButton3,
-        Profilebutton1,
-        Settingsbutton1,
-        Logoutbutton1
-    );
-}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -352,96 +309,22 @@ removepic.addActionListener(evt -> removeProfilePhoto());
     }//GEN-LAST:event_AccountButton1ActionPerformed
 
     private void fullnametextfieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fullnametextfieldActionPerformed
-        // TODO aemailaddresstextfield.requestFocusInWindow();
+        emailaddresstextfield.requestFocusInWindow(); // TODO aemailaddresstextfield.requestFocusInWindow();
 
     }//GEN-LAST:event_fullnametextfieldActionPerformed
 
     private void savechangesbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_savechangesbuttonActionPerformed
 
-    String name = getFullName();
-    String phone = getPhone();
-
-    if (name.isEmpty()) {
-        javax.swing.JOptionPane.showMessageDialog(
-            this,
-            "Please enter your full name."
-        );
-        return;
-    }
-
-    boolean updated = profileController.updateAdminProfile(
-    name,
-    phone,
-    currentPhotoPath
-);
-
-    if (updated) {
-
-        originalName = name;
-        originalPhone = phone;
-        originalPhotoPath = currentPhotoPath;
-
-        yournamelabel.setText(name);
-        jLabel2.setText("Hi, Chief " + name);
-
-        javax.swing.JOptionPane.showMessageDialog(
-            this,
-            "Admin profile updated successfully!"
-        );
-
-    } else {
-
-        javax.swing.JOptionPane.showMessageDialog(
-            this,
-            "Failed to update admin profile."
-        );
-    }
     }//GEN-LAST:event_savechangesbuttonActionPerformed
 
     private void cancelbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cancelbuttonActionPerformed
-    AdminProfileModel admin = profileController.cancelChanges();
-
-    if (admin != null) {
-
-        fullnametextfield.setText(admin.getFullName());
-        phonenumbertextfield.setText(admin.getPhone());
-
-        yournamelabel.setText(admin.getFullName());
-        jLabel2.setText("Hi, Chief " + admin.getFullName());
-
-        // Restore original photo path
-        originalPhotoPath = admin.getProfilePicturePath();
-        currentPhotoPath = originalPhotoPath;
-
-        // Display original photo
-        showProfilePhoto(currentPhotoPath);
-    }
+   
     }//GEN-LAST:event_cancelbuttonActionPerformed
 
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new ADMINPROFILE().setVisible(true));
-    }
+ 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton AccountButton1;
@@ -479,115 +362,97 @@ removepic.addActionListener(evt -> removeProfilePhoto());
     private javax.swing.JButton usersButton5;
     private javax.swing.JLabel yournamelabel;
     // End of variables declaration//GEN-END:variables
-// Display admin details
-public void displayUserDetails(User user) {
-    fullnametextfield.setText(user.getFullName());
-    emailaddresstextfield.setText(user.getEmail());
-    phonenumbertextfield.setText(user.getPhone());
-
-    yournamelabel.setText(user.getFullName());
-    jLabel2.setText("Hi, Chief " + user.getFullName());
-}
-
-// Get profile details
-public String getFullName() {
-    return fullnametextfield.getText().trim();
-}
-
-public String getEmail() {
-    return emailaddresstextfield.getText().trim();
-}
-
-public String getPhone() {
-    return phonenumbertextfield.getText().trim();
-}
-
-// Get buttons
-public javax.swing.JButton getChangePhotoButton() {
-    return changephotobutton1;
-}
-
-public javax.swing.JButton getRemovePhotoButton() {
-    return removepic;
-}
-
-public javax.swing.JButton getSaveChangesButton() {
-    return savechangesbutton;
-}
-
-public javax.swing.JButton getCancelButton() {
-    return cancelbutton;
-}
-
-// Profile photo methods
-public Icon getDefaultProfilePhoto() {
-    return photofuserLabel4.getIcon();
-}
-
-public void displayProfilePhoto(Icon photo) {
-    photofuserLabel4.setIcon(photo);
-}
-
-public int getProfilePhotoWidth() {
-    return photofuserLabel4.getWidth();
-}
-
-public int getProfilePhotoHeight() {
-    return photofuserLabel4.getHeight();
-}
-public void setAdminProfileDetails(
-        String name, String email, String phone) {
-
-    fullnametextfield.setText(name);
-    emailaddresstextfield.setText(email);
-    phonenumbertextfield.setText(phone);
-
-    yournamelabel.setText(name);
-    jLabel2.setText("Hi, Chief " + name);
-}
-
-private void showProfilePhoto(String photoPath) {
-
-    if (photoPath == null || photoPath.trim().isEmpty()) {
-        photofuserLabel4.setIcon(null);
-        return;
+  public String getFullName() {
+        return fullnametextfield.getText().trim();
     }
 
-    ImageIcon imageIcon = new ImageIcon(photoPath);
-
-    Image image = imageIcon.getImage().getScaledInstance(
-        photofuserLabel4.getWidth(),
-        photofuserLabel4.getHeight(),
-        Image.SCALE_SMOOTH
-    );
-
-    photofuserLabel4.setIcon(new ImageIcon(image));
-}
-
-private void changeProfilePhoto() {
-
-    String selectedPath = profileController.selectProfilePhoto();
-
-    if (selectedPath != null) {
-
-        currentPhotoPath = selectedPath;
-
-        showProfilePhoto(currentPhotoPath);
+    public String getEmail() {
+        return emailaddresstextfield.getText().trim();
     }
-}
 
-private void removeProfilePhoto() {
+    public String getPhone() {
+        return phonenumbertextfield.getText().trim();
+    }
 
-    currentPhotoPath = null;
+    public javax.swing.JButton getChangePhotoButton() {
+        return changephotobutton1;
+    }
 
-    photofuserLabel4.setIcon(null);
+    public javax.swing.JButton getRemovePhotoButton() {
+        return removepic;
+    }
 
-    javax.swing.JOptionPane.showMessageDialog(
-        this,
-        "Profile photo removed. Click Save Changes to confirm."
-    );
-}
+    public javax.swing.JButton getSaveChangesButton() {
+        return savechangesbutton;
+    }
 
+    public javax.swing.JButton getCancelButton() {
+        return cancelbutton;
+    }
 
+    public void setAdminProfileDetails(
+            String name,
+            String email,
+            String phone) {
 
+        fullnametextfield.setText(name == null ? "" : name);
+        emailaddresstextfield.setText(email == null ? "" : email);
+        phonenumbertextfield.setText(phone == null ? "" : phone);
+
+        yournamelabel.setText(name == null ? "" : name);
+        jLabel2.setText("Hi, Chief " + (name == null ? "" : name));
+    }
+
+    public void displayProfilePhotoPath(String photoPath) {
+
+        if (photoPath == null || photoPath.trim().isEmpty()) {
+            photofuserLabel4.setIcon(null);
+            return;
+        }
+
+        ImageIcon imageIcon = new ImageIcon(photoPath);
+
+        if (imageIcon.getIconWidth() <= 0) {
+            photofuserLabel4.setIcon(null);
+            return;
+        }
+
+        int width = photofuserLabel4.getWidth();
+        int height = photofuserLabel4.getHeight();
+
+        if (width <= 0 || height <= 0) {
+            width = 100;
+            height = 80;
+        }
+
+        Image image = imageIcon.getImage().getScaledInstance(
+                width,
+                height,
+                Image.SCALE_SMOOTH
+        );
+
+        photofuserLabel4.setIcon(new ImageIcon(image));
+    }
+
+    public static void main(String args[]) {
+
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info :
+                    javax.swing.UIManager.getInstalledLookAndFeels()) {
+
+                if ("Nimbus".equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (ReflectiveOperationException |
+                 javax.swing.UnsupportedLookAndFeelException ex) {
+
+            logger.log(java.util.logging.Level.SEVERE, null, ex);
+        }
+
+        java.awt.EventQueue.invokeLater(() ->
+                new ADMINPROFILE().setVisible(true)
+        );
+    }
 }

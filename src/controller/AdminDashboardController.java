@@ -1,91 +1,115 @@
 package controller;
 
+import dao.OrderDAO;
+import dao.PaymentDAO;
+import dao.ProductDAO;
+import dao.UserDAO;
 import model.AdminDashboardModel;
+import model.Payment;
 import view.Dashboardforadmin;
 import view.OrderSalesChart;
-import java.util.List;
-import model.Payment;
+
+import java.awt.BorderLayout;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+import java.util.List;
+import javax.swing.Timer;
 
 public class AdminDashboardController {
 
     private final Dashboardforadmin view;
     private final AdminDashboardModel model;
-    private OrderSalesChart salesChart;
-    private javax.swing.Timer refreshTimer;
+
+    private final UserDAO userDAO;
+    private final ProductDAO productDAO;
+    private final OrderDAO orderDAO;
+    private final PaymentDAO paymentDAO;
+
+    private final OrderSalesChart salesChart;
+    private final Timer refreshTimer;
 
     public AdminDashboardController(Dashboardforadmin view) {
 
         this.view = view;
+
         this.model = new AdminDashboardModel();
+
+        this.userDAO = new UserDAO();
+        this.productDAO = new ProductDAO();
+        this.orderDAO = new OrderDAO();
+        this.paymentDAO = new PaymentDAO();
+
+        this.salesChart = new OrderSalesChart();
 
         view.getDashboardButton().addActionListener(e -> {
             view.setVisible(true);
             view.toFront();
         });
 
+        view.getOverallSalesChartPanel().setLayout(
+                new BorderLayout()
+        );
+
+        view.getOverallSalesChartPanel().add(
+                salesChart,
+                BorderLayout.CENTER
+        );
+
+        view.getOverallSalesChartPanel().revalidate();
+        view.getOverallSalesChartPanel().repaint();
+
         loadDashboardData();
-        salesChart = new OrderSalesChart();
+        loadSalesChart();
 
-view.getOverallSalesChartPanel().setLayout(
-        new java.awt.BorderLayout()
-);
+        refreshTimer = new Timer(10000, e -> {
+            loadDashboardData();
+            loadSalesChart();
+        });
 
-view.getOverallSalesChartPanel().add(
-        salesChart,
-        java.awt.BorderLayout.CENTER
-);
+        refreshTimer.start();
 
-view.getOverallSalesChartPanel().revalidate();
-view.getOverallSalesChartPanel().repaint();
+        view.addWindowListener(new WindowAdapter() {
 
-loadSalesChart();
-// Automatically refresh dashboard every 10 seconds
-refreshTimer = new javax.swing.Timer(10000, e -> {
-
-    loadDashboardData();
-    loadSalesChart();
-
-});
-
-refreshTimer.start();
-
-// Stop timer when dashboard closes
-view.addWindowListener(new WindowAdapter() {
-
-    @Override
-    public void windowClosed(WindowEvent e) {
-        refreshTimer.stop();
-    }
-
-});
+            @Override
+            public void windowClosed(WindowEvent e) {
+                refreshTimer.stop();
+            }
+        });
     }
 
     private void loadDashboardData() {
 
-        // Total Users
+        model.setTotalUsers(userDAO.getTotalUsers());
+
+        model.setTotalProducts(productDAO.getTotalProducts());
+
+        model.setTotalOrders(orderDAO.getTotalOrders());
+
+        model.setTotalSales(paymentDAO.getTotalSales());
+
         view.getTotalUsersLabel().setText(
-                String.valueOf(model.getTotalUsers()));
+                String.valueOf(model.getTotalUsers())
+        );
 
-        // Total Products
         view.getTotalProductsLabel().setText(
-                String.valueOf(model.getTotalProducts()));
+                String.valueOf(model.getTotalProducts())
+        );
 
-        // Total Orders
         view.getTotalOrdersLabel().setText(
-                String.valueOf(model.getTotalOrders()));
-
-        // Total Sales
-        double totalSales = model.getTotalSales();
+                String.valueOf(model.getTotalOrders())
+        );
 
         view.getTotalSalesLabel().setText(
-                String.format("Rs. %.2f", totalSales));
+                String.format("Rs. %.2f", model.getTotalSales())
+        );
     }
+
     private void loadSalesChart() {
 
-    List<Payment> sales = model.getSalesByOrder();
+        List<Payment> sales = paymentDAO.getSalesByOrder();
 
-    salesChart.setSales(sales);
-}
+        model.setSalesByOrder(sales);
+
+        salesChart.setSales(model.getSalesByOrder());
+    }
 }

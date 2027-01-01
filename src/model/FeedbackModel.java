@@ -1,57 +1,47 @@
-
 package model;
-
-import dao.FeedbackDAO;
 
 public class FeedbackModel {
 
-    private final FeedbackDAO feedbackDAO;
-    private String errorMessage;
+    private String customerName;
+    private String feedbackType;
+    private String feedbackText;
 
     public FeedbackModel() {
-        feedbackDAO = new FeedbackDAO();
     }
 
-    public boolean submitFeedback(String name, String type, String message) {
-
-        errorMessage = null;
-
-        if (name == null || name.trim().isEmpty()
-                || type == null || type.trim().isEmpty()
-                || message == null || message.trim().isEmpty()) {
-
-            errorMessage = "Please fill in all fields!";
-            return false;
-        }
-
-        if (!name.trim().matches("[a-zA-Z ]+")) {
-            errorMessage = "Please enter a valid name!";
-            return false;
-        }
-        if (!type.equals("Normal")
-        && !type.equals("Medium")
-        && !type.equals("hard")) {
-
-    errorMessage = "Please select a valid feedback type!";
-    return false;
-}
-        
-
-        boolean saved = feedbackDAO.saveFeedback(
-                name.trim(),
-                type.trim(),
-                message.trim()
-        );
-
-        if (!saved) {
-            errorMessage = "Unable to submit feedback. Please try again!";
-            return false;
-        }
-
-        return true;
+    public FeedbackModel(String customerName, String feedbackType, String feedbackText) {
+        this.customerName = customerName;
+        this.feedbackType = feedbackType;
+        this.feedbackText = feedbackText;
     }
 
-    public String getErrorMessage() {
-        return errorMessage;
+    public String getCustomerName() {
+        return customerName;
+    }
+
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
+    }
+
+    public String getFeedbackType() {
+        return feedbackType;
+    }
+
+    public void setFeedbackType(String feedbackType) {
+        this.feedbackType = feedbackType;
+    }
+
+    public String getFeedbackText() {
+        return feedbackText;
+    }
+
+    public void setFeedbackText(String feedbackText) {
+        this.feedbackText = feedbackText;
+    }
+
+    public void clear() {
+        customerName = null;
+        feedbackType = null;
+        feedbackText = null;
     }
 }

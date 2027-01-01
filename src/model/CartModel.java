@@ -1,36 +1,52 @@
-
 package model;
 
-import dao.CartDAO;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class CartModel {
 
-    private final CartDAO cartDAO;
+    private List<CartItem> items;
 
     public CartModel() {
-        cartDAO = new CartDAO();
+        this.items = new ArrayList<>();
     }
 
-    public boolean addProduct(int userId, int productId,
-            String colour, int quantity) {
-
-        return cartDAO.addToCart(
-                userId, productId, colour, quantity);
+    public CartModel(List<CartItem> items) {
+        setItems(items);
     }
 
-    public List<CartItem> getCartItems(int userId) {
-        return cartDAO.getCartItems(userId);
+    public List<CartItem> getItems() {
+        return Collections.unmodifiableList(items);
     }
 
-    public boolean removeProduct(int userId, int cartId) {
-        return cartDAO.removeFromCart(userId, cartId);
+    public void setItems(List<CartItem> items) {
+        this.items = items == null
+                ? new ArrayList<>()
+                : new ArrayList<>(items);
     }
 
-    public boolean updateQuantity(int userId, int cartId,
-            int quantity) {
+    public double getTotalAmount() {
+        double total = 0;
 
-        return cartDAO.updateQuantity(
-                userId, cartId, quantity);
+        for (CartItem item : items) {
+            total += item.getSubtotal();
+        }
+
+        return total;
+    }
+
+    public boolean isEmpty() {
+        return items.isEmpty();
+    }
+
+    public int getTotalQuantity() {
+        int total = 0;
+
+        for (CartItem item : items) {
+            total += item.getQuantity();
+        }
+
+        return total;
     }
 }

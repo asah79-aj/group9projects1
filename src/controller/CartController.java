@@ -1,8 +1,7 @@
-
 package controller;
 
+import dao.CartDAO;
 import model.CartItem;
-import model.CartModel;
 import model.UserSession;
 import view.Shoppingcartforuser;
 import view.CheckoutForUSER;
@@ -16,13 +15,13 @@ import java.util.List;
 public class CartController {
 
     private final Shoppingcartforuser view;
-    private final CartModel cartModel;
+    private final CartDAO cartDAO;
     private int userId;
 
     public CartController(Shoppingcartforuser view) {
 
         this.view = view;
-        this.cartModel = new CartModel();
+        this.cartDAO = new CartDAO();
 
         if (UserSession.getCurrentUser() == null) {
             JOptionPane.showMessageDialog(view,
@@ -33,10 +32,8 @@ public class CartController {
 
         userId = UserSession.getCurrentUser().getId();
 
-        // Connect BUY ALL button
         view.getBuyAllButton().addActionListener(e -> buyAll());
 
-        // Set cart layout
         view.getCartItemsPanel().setLayout(
                 new BoxLayout(view.getCartItemsPanel(), BoxLayout.Y_AXIS));
 
@@ -46,13 +43,12 @@ public class CartController {
         loadCart();
     }
 
-    // Load all cart products
     private void loadCart() {
 
         JPanel panel = view.getCartItemsPanel();
         panel.removeAll();
 
-        List<CartItem> items = cartModel.getCartItems(userId);
+        List<CartItem> items = cartDAO.getCartItems(userId);
 
         if (items == null || items.isEmpty()) {
 
@@ -94,7 +90,6 @@ public class CartController {
         panel.repaint();
     }
 
-    // Create individual cart product card
     private JPanel createCartCard(CartItem item) {
 
         JPanel card = new JPanel(new BorderLayout(12, 8));
@@ -109,7 +104,6 @@ public class CartController {
         card.setMaximumSize(new Dimension(580, 155));
         card.setPreferredSize(new Dimension(580, 155));
 
-        // Product image
         JLabel imageLabel = new JLabel();
 
         imageLabel.setPreferredSize(
@@ -140,7 +134,6 @@ public class CartController {
 
         card.add(imageLabel, BorderLayout.WEST);
 
-        // Product information
         JPanel details = new JPanel();
 
         details.setLayout(
@@ -176,7 +169,6 @@ public class CartController {
 
         card.add(details, BorderLayout.CENTER);
 
-        // Quantity and remove controls
         JPanel controls = new JPanel();
 
         controls.setLayout(
@@ -221,7 +213,6 @@ public class CartController {
         return card;
     }
 
-    // Update product quantity
     private void changeQuantity(CartItem item, int newQuantity) {
 
         if (newQuantity < 1) {
@@ -241,7 +232,7 @@ public class CartController {
             return;
         }
 
-        boolean updated = cartModel.updateQuantity(
+        boolean updated = cartDAO.updateQuantity(
                 userId, item.getId(), newQuantity);
 
         if (updated) {
@@ -252,7 +243,6 @@ public class CartController {
         }
     }
 
-    // Remove product from cart
     private void removeItem(CartItem item) {
 
         int choice = JOptionPane.showConfirmDialog(
@@ -263,7 +253,7 @@ public class CartController {
 
         if (choice == JOptionPane.YES_OPTION) {
 
-            boolean removed = cartModel.removeProduct(
+            boolean removed = cartDAO.removeFromCart(
                     userId, item.getId());
 
             if (removed) {
@@ -281,10 +271,9 @@ public class CartController {
         }
     }
 
-    // BUY ALL: Open checkout with all cart products
     private void buyAll() {
 
-        List<CartItem> items = cartModel.getCartItems(userId);
+        List<CartItem> items = cartDAO.getCartItems(userId);
 
         if (items == null || items.isEmpty()) {
 
@@ -294,15 +283,12 @@ public class CartController {
             return;
         }
 
-        // Pass current cart page to checkout
         CheckoutForUSER checkoutPage =
                 new CheckoutForUSER(view);
 
         checkoutPage.setLocationRelativeTo(null);
         checkoutPage.setVisible(true);
 
-        // Hide cart page
-        // Checkout Cancel will reopen this page
         view.setVisible(false);
     }
 }

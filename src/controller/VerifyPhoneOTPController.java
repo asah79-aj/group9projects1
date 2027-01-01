@@ -1,7 +1,5 @@
-
 package controller;
 
-import model.VerifyPhoneOTPModel;
 import model.PasswordResetSession;
 
 import view.Verifycodewithphonenumberfram;
@@ -24,27 +22,20 @@ import java.awt.event.FocusEvent;
 public class VerifyPhoneOTPController {
 
     private final Verifycodewithphonenumberfram view;
-    private final VerifyPhoneOTPModel model;
 
     public VerifyPhoneOTPController(
             Verifycodewithphonenumberfram view) {
 
         this.view = view;
-        this.model = new VerifyPhoneOTPModel();
 
         setupOTPFields();
 
-        // DISPLAY PHONE NUMBER
-        String phone = model.getPhone();
+        String phone = PasswordResetSession.getPhone();
 
         if (phone != null) {
             view.setPhoneMessage(phone);
         }
     }
-
-    // =====================================
-    // CONFIGURE OTP FIELDS
-    // =====================================
 
     private void setupOTPFields() {
 
@@ -55,7 +46,6 @@ public class VerifyPhoneOTPController {
             final int index = i;
             JTextField field = fields[i];
 
-            // ALLOW ONLY ONE DIGIT
             ((AbstractDocument) field.getDocument())
                     .setDocumentFilter(new DocumentFilter() {
 
@@ -98,17 +88,13 @@ public class VerifyPhoneOTPController {
                 }
             });
 
-            // SELECT DIGIT ON FOCUS
             field.addFocusListener(new FocusAdapter() {
-
                 @Override
                 public void focusGained(FocusEvent e) {
-
                     field.selectAll();
                 }
             });
 
-            // AUTOMATIC FIELD MOVEMENT
             field.addKeyListener(new KeyAdapter() {
 
                 @Override
@@ -134,22 +120,15 @@ public class VerifyPhoneOTPController {
             });
         }
 
-        // FIRST FIELD FOCUS
         if (fields.length > 0) {
-
             fields[0].requestFocusInWindow();
         }
     }
-
-    // =====================================
-    // VERIFY OTP
-    // =====================================
 
     public void verifyCode() {
 
         String enteredOTP = view.getEnteredOTP();
 
-        // CHECK SIX DIGITS
         if (enteredOTP == null
                 || !enteredOTP.matches("[0-9]{6}")) {
 
@@ -161,8 +140,7 @@ public class VerifyPhoneOTPController {
             return;
         }
 
-        // VERIFY THROUGH MODEL
-        if (model.verifyOTP(enteredOTP)) {
+        if (PasswordResetSession.verifyOTP(enteredOTP)) {
 
             JOptionPane.showMessageDialog(
                     view,
@@ -170,7 +148,6 @@ public class VerifyPhoneOTPController {
             );
 
             new Createnewpasswordfram().setVisible(true);
-
             view.dispose();
 
         } else {
@@ -184,13 +161,11 @@ public class VerifyPhoneOTPController {
         }
     }
 
-    // =====================================
-    // RESEND DEMO OTP
-    // =====================================
-
     public void resendCode() {
 
-        if (model.getPhone() == null) {
+        String phone = PasswordResetSession.getPhone();
+
+        if (phone == null) {
 
             JOptionPane.showMessageDialog(
                     view,
@@ -200,7 +175,7 @@ public class VerifyPhoneOTPController {
             return;
         }
 
-        String otp = model.resendOTP();
+        String otp = PasswordResetSession.generatePhoneOTP(phone);
 
         if (otp != null) {
 
@@ -223,27 +198,17 @@ public class VerifyPhoneOTPController {
         }
     }
 
-    // =====================================
-    // CHANGE PHONE NUMBER
-    // =====================================
-
     public void changePhoneNumber() {
 
         new Forgetpasswordwithphonenumberfram().setVisible(true);
-
         view.dispose();
     }
-
-    // =====================================
-    // BACK TO LOGIN
-    // =====================================
 
     public void openLogin() {
 
         PasswordResetSession.clear();
 
         new LoginFram().setVisible(true);
-
         view.dispose();
     }
 }

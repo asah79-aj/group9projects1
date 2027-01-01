@@ -1,4 +1,3 @@
-
 package controller;
 
 import view.Dashboardforuser;
@@ -7,10 +6,10 @@ import view.ConfirmforUser;
 import java.util.ArrayList;
 import dao.CouponDAO;
 import dao.RecentOrderDAO;
+import dao.CartDAO;
 
 import model.Coupon;
 import model.RecentOrderModel;
-import model.CartModel;
 import model.CartItem;
 import model.Product;
 import model.User;
@@ -43,7 +42,6 @@ public class PaymentController {
     private final CouponDAO couponDAO = new CouponDAO();
     private final RecentOrderDAO orderDAO = new RecentOrderDAO();
 
-    // BUY ALL CONSTRUCTOR
     public PaymentController(PaymentsforUser view) {
 
         this.view = view;
@@ -52,7 +50,6 @@ public class PaymentController {
         loadCartOrderSummary();
     }
 
-    // BUY NOW CONSTRUCTOR
     public PaymentController(
             PaymentsforUser view,
             Product product,
@@ -68,7 +65,6 @@ public class PaymentController {
         loadBuyNowOrderSummary();
     }
 
-    // ATTACH BUTTON ACTIONS
     private void attachListeners() {
 
         view.getEsewaButton().addActionListener(
@@ -93,7 +89,6 @@ public class PaymentController {
                 e -> applyCoupon());
     }
 
-    // SELECT PAYMENT METHOD
     private void selectPayment(String method) {
 
         selectedMethod = method;
@@ -123,7 +118,6 @@ public class PaymentController {
         }
     }
 
-    // LOAD BUY NOW ORDER SUMMARY
     private void loadBuyNowOrderSummary() {
 
         if (checkoutProduct == null) {
@@ -160,7 +154,6 @@ public class PaymentController {
         updateTotal(subtotal);
     }
 
-    // LOAD BUY ALL ORDER SUMMARY
     private void loadCartOrderSummary() {
 
         User user = UserSession.getCurrentUser();
@@ -174,10 +167,10 @@ public class PaymentController {
 
         try {
 
-            CartModel cartModel = new CartModel();
+            CartDAO cartDAO = new CartDAO();
 
             List<CartItem> items =
-                    cartModel.getCartItems(user.getId());
+                    cartDAO.getCartItems(user.getId());
 
             DefaultTableModel tableModel =
                     new DefaultTableModel(
@@ -222,7 +215,6 @@ public class PaymentController {
         }
     }
 
-    // CALCULATE TOTAL
     private void updateTotal(double subtotal) {
 
         subtotalAmount = subtotal;
@@ -247,7 +239,6 @@ public class PaymentController {
                 String.format("Rs. %.2f", totalAmount));
     }
 
-    // APPLY PROMO CODE
     private void applyCoupon() {
 
         String promoCode =
@@ -346,7 +337,6 @@ public class PaymentController {
                 + String.format("%.2f", appliedDiscount));
     }
 
-    // CONFIRM PAYMENT AND SAVE ORDER
     private void confirmPayment() {
 
         if (selectedMethod.isEmpty()) {
@@ -382,7 +372,6 @@ public class PaymentController {
             return;
         }
 
-        // PREPARE DELIVERY ADDRESS
         StringBuilder address = new StringBuilder();
 
         String[] addressParts = {
@@ -405,7 +394,6 @@ public class PaymentController {
             }
         }
 
-        // PREPARE PRODUCT DETAILS
         StringBuilder productDetails = new StringBuilder();
 
         int totalQuantity = 0;
@@ -413,7 +401,6 @@ public class PaymentController {
 
         if (checkoutProduct != null) {
 
-            // BUY NOW
             productDetails.append(
                     checkoutProduct.getProductName())
                     .append(" | Colour: ")
@@ -422,25 +409,25 @@ public class PaymentController {
                     .append(checkoutQuantity);
 
             totalQuantity = checkoutQuantity;
-            CartItem buyNowItem = new CartItem(
-        0,
-        user.getId(),
-        checkoutProduct,
-        checkoutColour,
-        checkoutQuantity
-);
 
-purchasedItems.add(buyNowItem);
+            CartItem buyNowItem = new CartItem(
+                    0,
+                    user.getId(),
+                    checkoutProduct,
+                    checkoutColour,
+                    checkoutQuantity
+            );
+
+            purchasedItems.add(buyNowItem);
 
         } else {
 
-            // BUY ALL
             try {
 
-                CartModel cartModel = new CartModel();
+                CartDAO cartDAO = new CartDAO();
 
                 List<CartItem> items =
-                        cartModel.getCartItems(user.getId());
+                        cartDAO.getCartItems(user.getId());
 
                 if (items == null || items.isEmpty()) {
 
@@ -475,7 +462,6 @@ purchasedItems.add(buyNowItem);
             }
         }
 
-        // CREATE ORDER MODEL
         RecentOrderModel order = new RecentOrderModel();
 
         order.setUserId(user.getId());
@@ -488,13 +474,11 @@ purchasedItems.add(buyNowItem);
         order.setPaymentMethod(selectedMethod);
         order.setDeliveryAddress(address.toString());
 
-        // SAVE COUPON DETAILS WITH ORDER
         order.setPromoCode(appliedPromoCode);
         order.setDiscountAmount(appliedDiscount);
 
-        // SAVE ORDER
         int savedOrderId =
-        orderDAO.saveOrderWithItems(order, purchasedItems);
+                orderDAO.saveOrderWithItems(order, purchasedItems);
 
         if (savedOrderId <= 0) {
 
@@ -505,7 +489,6 @@ purchasedItems.add(buyNowItem);
             return;
         }
 
-        // RECORD COUPON AS USED AFTER ORDER SAVES
         if (appliedCouponId > 0) {
 
             boolean couponRecorded =
@@ -522,7 +505,6 @@ purchasedItems.add(buyNowItem);
             }
         }
 
-        // ORDER CONFIRMATION
         String orderNumber = "ORD" + savedOrderId;
 
         String orderDate =
@@ -546,7 +528,6 @@ purchasedItems.add(buyNowItem);
         view.dispose();
     }
 
-    // CANCEL PAYMENT
     private void cancelPayment() {
 
         int choice = JOptionPane.showConfirmDialog(

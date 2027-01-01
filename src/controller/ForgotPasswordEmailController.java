@@ -1,7 +1,8 @@
-
 package controller;
 
-import model.ForgotPasswordModel;
+import dao.UserDAO;
+import model.EmailService;
+import model.PasswordResetSession;
 
 import view.ForgotpasswordwithemailFram;
 import view.LoginFram;
@@ -14,18 +15,14 @@ import java.awt.Color;
 public class ForgotPasswordEmailController {
 
     private final ForgotpasswordwithemailFram view;
-    private final ForgotPasswordModel forgotPasswordModel;
+    private final UserDAO userDAO;
 
     public ForgotPasswordEmailController(
             ForgotpasswordwithemailFram view) {
 
         this.view = view;
-        this.forgotPasswordModel = new ForgotPasswordModel();
+        this.userDAO = new UserDAO();
     }
-
-    // =====================================
-    // OPEN LOGIN PAGE
-    // =====================================
 
     public void openLogin() {
 
@@ -33,19 +30,11 @@ public class ForgotPasswordEmailController {
         view.dispose();
     }
 
-    // =====================================
-    // OPEN PHONE RECOVERY PAGE
-    // =====================================
-
     public void openPhoneRecovery() {
 
         new Forgetpasswordwithphonenumberfram().setVisible(true);
         view.dispose();
     }
-
-    // =====================================
-    // SELECT EMAIL RECOVERY
-    // =====================================
 
     public void selectEmailRecovery() {
 
@@ -60,16 +49,11 @@ public class ForgotPasswordEmailController {
         );
     }
 
-    // =====================================
-    // SEND EMAIL OTP
-    // =====================================
-
     public void sendCode() {
 
         String email = view.getEmailAddressField()
                 .getText().trim();
 
-        // CHECK EMPTY EMAIL
         if (email.isEmpty()) {
 
             JOptionPane.showMessageDialog(
@@ -80,8 +64,7 @@ public class ForgotPasswordEmailController {
             return;
         }
 
-        // VALIDATE GMAIL
-        if (!forgotPasswordModel.isValidGmail(email)) {
+        if (!isValidGmail(email)) {
 
             JOptionPane.showMessageDialog(
                     view,
@@ -93,8 +76,7 @@ public class ForgotPasswordEmailController {
             return;
         }
 
-        // CHECK REGISTERED EMAIL
-        if (!forgotPasswordModel.emailExists(email)) {
+        if (!userDAO.emailExists(email)) {
 
             JOptionPane.showMessageDialog(
                     view,
@@ -106,8 +88,9 @@ public class ForgotPasswordEmailController {
             return;
         }
 
-        // GENERATE AND SEND OTP
-        boolean sent = forgotPasswordModel.sendEmailOTP(email);
+        String otp = PasswordResetSession.generateEmailOTP(email);
+
+        boolean sent = EmailService.sendOTP(email, otp);
 
         if (sent) {
 
@@ -122,6 +105,8 @@ public class ForgotPasswordEmailController {
 
         } else {
 
+            PasswordResetSession.clear();
+
             JOptionPane.showMessageDialog(
                     view,
                     "Unable to send the verification code."
@@ -130,5 +115,13 @@ public class ForgotPasswordEmailController {
                     JOptionPane.ERROR_MESSAGE
             );
         }
+    }
+
+    private boolean isValidGmail(String email) {
+
+        return email != null
+                && email.matches(
+                        "^[A-Za-z0-9][A-Za-z0-9._%+-]*@gmail\\.com$"
+                );
     }
 }

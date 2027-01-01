@@ -1,26 +1,46 @@
-
 package model;
 
-import dao.WishlistDAO;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class WishlistModel {
 
-    private final WishlistDAO wishlistDAO;
+    private List<Product> products;
 
     public WishlistModel() {
-        wishlistDAO = new WishlistDAO();
+        products = new ArrayList<>();
     }
 
-    public boolean addProduct(int userId, int productId) {
-        return wishlistDAO.addToWishlist(userId, productId);
+    public WishlistModel(List<Product> products) {
+        setProducts(products);
     }
 
-    public List<Product> getWishlist(int userId) {
-        return wishlistDAO.getWishlistProducts(userId);
+    public List<Product> getProducts() {
+        return Collections.unmodifiableList(products);
     }
 
-    public boolean removeProduct(int userId, int productId) {
-        return wishlistDAO.removeFromWishlist(userId, productId);
+    public void setProducts(List<Product> products) {
+        this.products = products == null
+                ? new ArrayList<>()
+                : new ArrayList<>(products);
+    }
+
+    public boolean isEmpty() {
+        return products.isEmpty();
+    }
+
+    public int getProductCount() {
+        return products.size();
+    }
+
+    public boolean containsProduct(int productId) {
+        for (Product product : products) {
+            if (product.getId() == productId) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

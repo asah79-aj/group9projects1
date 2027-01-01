@@ -79,6 +79,7 @@ public class SettingsAdmin extends javax.swing.JFrame {
         paymentmethondsButton = new javax.swing.JButton();
         privacyButton = new javax.swing.JButton();
         Accountsettingsbutton = new javax.swing.JButton();
+        reviewsbutton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -239,6 +240,13 @@ public class SettingsAdmin extends javax.swing.JFrame {
         Accountsettingsbutton.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         settingsmainPanel.add(Accountsettingsbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 80, 600, 30));
 
+        reviewsbutton.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        reviewsbutton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/reviews_star_gold_30x30.png"))); // NOI18N
+        reviewsbutton.setText("Reviews");
+        reviewsbutton.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        reviewsbutton.addActionListener(this::reviewsbuttonActionPerformed);
+        settingsmainPanel.add(reviewsbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 323, 600, 30));
+
         getContentPane().add(settingsmainPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 60, 640, 640));
 
         pack();
@@ -263,6 +271,10 @@ public class SettingsAdmin extends javax.swing.JFrame {
     private void Settingsbutton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Settingsbutton1ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_Settingsbutton1ActionPerformed
+
+    private void reviewsbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_reviewsbuttonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_reviewsbuttonActionPerformed
 
     /**
      * @param args the command line arguments
@@ -313,6 +325,7 @@ public class SettingsAdmin extends javax.swing.JFrame {
     private javax.swing.JButton paymentsButton2;
     private javax.swing.JButton privacyButton;
     private javax.swing.JButton productbutton1;
+    private javax.swing.JButton reviewsbutton;
     private javax.swing.JLabel secondseetingsLabel;
     private javax.swing.JPanel settingsmainPanel;
     private javax.swing.JPanel sidepanel1;
@@ -348,6 +361,9 @@ public javax.swing.JButton getDashboardButton() {
 
 public javax.swing.JButton getProfileButton() {
     return Profilebutton1;
+}
+public javax.swing.JButton getReviewsButton() {
+    return reviewsbutton;
 }
 
 }

@@ -344,18 +344,24 @@ private javax.swing.JPanel productsPanel2;
     private javax.swing.JComboBox<String> sortbyComboBox1;
     private javax.swing.JLabel sortbyLabel1;
     // End of variables declaration//GEN-END:variables
+
 private void makeProductScrollable() {
 
     productsPanel2 = new javax.swing.JPanel();
 
-   productsPanel2.setLayout(
-    new java.awt.FlowLayout(
-        java.awt.FlowLayout.LEFT, 15, 15
-    )
-);
+    // Display exactly 3 products in each row
+    productsPanel2.setLayout(
+        new java.awt.GridLayout(0, 3, 15, 15)
+    );
 
     productsPanel2.setBackground(
         new java.awt.Color(178, 224, 248)
+    );
+
+    productsPanel2.setBorder(
+        javax.swing.BorderFactory.createEmptyBorder(
+            15, 15, 15, 15
+        )
     );
 
     jPanel1.remove(productshoes);
@@ -364,11 +370,11 @@ private void makeProductScrollable() {
             new JScrollPane(productsPanel2);
 
     productScroll.setVerticalScrollBarPolicy(
-            JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED
+        JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED
     );
 
     productScroll.setHorizontalScrollBarPolicy(
-            JScrollPane.HORIZONTAL_SCROLLBAR_NEVER
+        JScrollPane.HORIZONTAL_SCROLLBAR_NEVER
     );
 
     productScroll.getVerticalScrollBar()
@@ -384,6 +390,7 @@ private void makeProductScrollable() {
     jPanel1.revalidate();
     jPanel1.repaint();
 }
+
 private void connectCustomerNavigation() {
 
     new CustomerNavigationController(

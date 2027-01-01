@@ -1,7 +1,8 @@
-
 package controller;
 
+import dao.UserDAO;
 import model.SignUpModel;
+import model.User;
 
 import view.SingnUpFram;
 import view.LoginFram;
@@ -16,23 +17,20 @@ import javax.swing.text.DocumentFilter;
 public class SignUpController {
 
     private final SingnUpFram view;
-    private final SignUpModel signUpModel;
+    private final UserDAO userDAO;
 
     private boolean termsAccepted = false;
 
     public SignUpController(SingnUpFram view) {
 
         this.view = view;
-        this.signUpModel = new SignUpModel();
+        this.userDAO = new UserDAO();
 
-        // PHONE NUMBER PREFIX
         view.getPhoneNumberField().setText("+977 ");
-        setPhoneNumberValidation();
 
-        // FULL NAME VALIDATION
+        setPhoneNumberValidation();
         setFullNameValidation();
 
-        // TERMS AND CONDITIONS
         view.getTermsButton().addActionListener(e -> {
 
             termsAccepted = !termsAccepted;
@@ -43,44 +41,43 @@ public class SignUpController {
         });
     }
 
-    // =====================================
-    // REGISTER USER
-    // =====================================
-
     public void registerUser() {
 
-        String name = view.getFullNameField()
-                .getText().trim();
-
-        String email = view.getEmailField()
-                .getText().trim();
-
-        String phone = view.getPhoneNumberField()
-                .getText()
-                .replace("+977", "")
-                .replaceAll("[^0-9]", "")
-                .trim();
-
-        String password = new String(
-                view.getPasswordField().getPassword()
-        );
-
-        String confirmPassword = new String(
-                view.getConfirmPasswordField().getPassword()
-        );
-
-        // CALL SIGNUP MODEL
-        String result = signUpModel.register(
-                name,
-                email,
-                phone,
-                password,
-                confirmPassword,
+        SignUpModel signUpModel = new SignUpModel(
+                view.getFullNameField().getText().trim(),
+                view.getEmailField().getText().trim(),
+                view.getPhoneNumberField()
+                        .getText()
+                        .replace("+977", "")
+                        .replaceAll("[^0-9]", "")
+                        .trim(),
+                new String(view.getPasswordField().getPassword()),
+                new String(view.getConfirmPasswordField().getPassword()),
                 termsAccepted
         );
 
-        // REGISTRATION SUCCESS
-        if ("SUCCESS".equals(result)) {
+        String validationMessage = validateRegistration(signUpModel);
+
+        if (validationMessage != null) {
+
+            JOptionPane.showMessageDialog(
+                    view,
+                    validationMessage,
+                    "Registration Failed",
+                    JOptionPane.ERROR_MESSAGE
+            );
+
+            return;
+        }
+
+        User user = new User(
+                signUpModel.getName().trim(),
+                signUpModel.getEmail().trim(),
+                signUpModel.getPhone().trim(),
+                signUpModel.getPassword()
+        );
+
+        if (userDAO.registerUser(user)) {
 
             JOptionPane.showMessageDialog(
                     view,
@@ -92,19 +89,78 @@ public class SignUpController {
 
         } else {
 
-            // REGISTRATION FAILED
             JOptionPane.showMessageDialog(
                     view,
-                    result,
+                    "Registration failed! Check your database connection.",
                     "Registration Failed",
                     JOptionPane.ERROR_MESSAGE
             );
         }
     }
 
-    // =====================================
-    // GOOGLE LOGIN NAVIGATION
-    // =====================================
+    private String validateRegistration(SignUpModel model) {
+
+        String name = model.getName();
+        String email = model.getEmail();
+        String phone = model.getPhone();
+        String password = model.getPassword();
+        String confirmPassword = model.getConfirmPassword();
+
+        if (name == null || name.trim().isEmpty()
+                || email == null || email.trim().isEmpty()
+                || phone == null || phone.trim().isEmpty()
+                || password == null || password.isEmpty()
+                || confirmPassword == null || confirmPassword.isEmpty()) {
+
+            return "Please fill in all fields!";
+        }
+
+        name = name.trim();
+        email = email.trim();
+        phone = phone.trim();
+
+        if (!name.matches("^[A-Za-z]+(?: [A-Za-z]+)*$")) {
+            return "Please enter a valid name using letters only!";
+        }
+
+        if (!email.matches(
+                "^[A-Za-z0-9][A-Za-z0-9._%+-]*@gmail\\.com$")) {
+
+            return "Please enter a valid Gmail address!";
+        }
+
+        if (!phone.matches("[0-9]{10}")) {
+            return "Enter a valid 10-digit phone number!";
+        }
+
+        if (password.length() < 8
+                || !password.matches(".*[A-Z].*")
+                || !password.matches(".*[a-z].*")
+                || !password.matches(".*[0-9].*")
+                || !password.matches(".*[@#$%!&*].*")) {
+
+            return "Password must contain at least 8 characters, "
+                    + "uppercase, lowercase, number and special character!";
+        }
+
+        if (!password.equals(confirmPassword)) {
+            return "Passwords do not match!";
+        }
+
+        if (!model.isTermsAccepted()) {
+            return "Please accept Terms and Conditions!";
+        }
+
+        if (userDAO.emailExists(email)) {
+            return "This email is already registered!";
+        }
+
+        if (userDAO.phoneExists(phone)) {
+            return "This phone number is already registered!";
+        }
+
+        return null;
+    }
 
     public void openGoogleLogin() {
 
@@ -112,20 +168,11 @@ public class SignUpController {
         view.dispose();
     }
 
-    // =====================================
-    // LOGIN NAVIGATION
-    // =====================================
-
     public void openLogin() {
 
         new LoginFram().setVisible(true);
         view.dispose();
     }
-
-    // =====================================
-    // FULL NAME VALIDATION
-    // ONLY LETTERS AND SPACES
-    // =====================================
 
     private void setFullNameValidation() {
 
@@ -142,7 +189,6 @@ public class SignUpController {
                     throws BadLocationException {
 
                 if (text != null && text.matches("[a-zA-Z ]+")) {
-
                     fb.insertString(offset, text, attr);
                 }
             }
@@ -165,12 +211,6 @@ public class SignUpController {
         });
     }
 
-    // =====================================
-    // PHONE NUMBER VALIDATION
-    // FIXED +977 PREFIX
-    // MAXIMUM 10 DIGITS
-    // =====================================
-
     private void setPhoneNumberValidation() {
 
         ((AbstractDocument) view.getPhoneNumberField()
@@ -191,7 +231,6 @@ public class SignUpController {
                     return;
                 }
 
-                // PROTECT PREFIX
                 if (offset < PREFIX.length()) {
                     return;
                 }
@@ -200,9 +239,7 @@ public class SignUpController {
                         fb.getDocument().getLength()
                         - PREFIX.length();
 
-                // MAXIMUM 10 DIGITS
                 if (currentDigits + text.length() <= 10) {
-
                     fb.insertString(offset, text, attr);
                 }
             }
@@ -216,7 +253,6 @@ public class SignUpController {
                     AttributeSet attr)
                     throws BadLocationException {
 
-                // PROTECT PREFIX
                 if (offset < PREFIX.length()) {
                     return;
                 }
@@ -225,7 +261,6 @@ public class SignUpController {
                     text = "";
                 }
 
-                // ONLY NUMBERS ALLOWED
                 if (!text.matches("[0-9]*")) {
                     return;
                 }
@@ -243,7 +278,6 @@ public class SignUpController {
                         )
                 );
 
-                // MAXIMUM 10 DIGITS
                 if (currentDigits - selectedDigits
                         + text.length() <= 10) {
 
@@ -258,9 +292,7 @@ public class SignUpController {
                     int length)
                     throws BadLocationException {
 
-                // PREFIX CANNOT BE DELETED
                 if (offset >= PREFIX.length()) {
-
                     fb.remove(offset, length);
                 }
             }

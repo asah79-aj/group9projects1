@@ -1,127 +1,56 @@
-
 package model;
-
-import dao.UserDAO;
 
 public class UserProfileModel {
 
-    private final UserDAO userDAO;
-    private String errorMessage;
+    private String fullName;
+    private String email;
+    private String phone;
+    private String deliveryAddress;
 
     public UserProfileModel() {
-        userDAO = new UserDAO();
     }
 
-    // LOAD LOGGED-IN USER PROFILE
-    public User loadProfile() {
-
-        User currentUser = UserSession.getCurrentUser();
-
-        if (currentUser == null) {
-            errorMessage = "No user is currently logged in!";
-            return null;
-        }
-
-        User user = userDAO.getUserProfile(currentUser.getId());
-
-        if (user == null) {
-            errorMessage = "Unable to load profile information!";
-            return null;
-        }
-
-        // UPDATE CURRENT SESSION
-        UserSession.setCurrentUser(user);
-
-        return user;
-    }
-
-    // VALIDATE AND UPDATE PROFILE
-    public boolean updateProfile(
+    public UserProfileModel(
             String fullName,
             String email,
             String phone,
             String deliveryAddress) {
 
-        errorMessage = null;
-
-        User currentUser = UserSession.getCurrentUser();
-
-        if (currentUser == null) {
-            errorMessage = "Please log in first!";
-            return false;
-        }
-
-        // CHECK EMPTY FIELDS
-        if (fullName == null || fullName.trim().isEmpty()
-                || email == null || email.trim().isEmpty()
-                || phone == null || phone.trim().isEmpty()
-                || deliveryAddress == null
-                || deliveryAddress.trim().isEmpty()) {
-
-            errorMessage = "Please fill in all profile fields!";
-            return false;
-        }
-
-        fullName = fullName.trim();
-        email = email.trim().toLowerCase();
-        phone = phone.trim();
-        deliveryAddress = deliveryAddress.trim();
-
-        // VALIDATE NAME
-        if (!fullName.matches("[a-zA-Z ]+")) {
-            errorMessage = "Name must contain only letters and spaces!";
-            return false;
-        }
-
-        // VALIDATE GMAIL
-        if (!email.matches(
-                "^[A-Za-z0-9._%+-]+@gmail\\.com$")) {
-
-            errorMessage = "Please enter a valid Gmail address!";
-            return false;
-        }
-
-        // VALIDATE NEPALI PHONE NUMBER
-        String digits = phone.replaceAll("[^0-9]", "");
-
-        if (digits.startsWith("977") && digits.length() == 13) {
-            digits = digits.substring(3);
-        }
-
-        if (!digits.matches("[0-9]{10}")) {
-            errorMessage = "Please enter a valid 10-digit phone number!";
-            return false;
-        }
-
-        // UPDATE DATABASE
-        boolean updated = userDAO.updateUserProfile(
-                currentUser.getId(),
-                fullName,
-                email,
-                phone,
-                deliveryAddress
-        );
-
-        if (!updated) {
-            errorMessage =
-                    "Profile update failed. Email may already be in use "
-                    + "or a database error occurred!";
-            return false;
-        }
-
-        // UPDATE CURRENT SESSION DATA
-        currentUser.setFullName(fullName);
-        currentUser.setEmail(email);
-        currentUser.setPhone(phone);
-        currentUser.setDeliveryAddress(deliveryAddress);
-
-        UserSession.setCurrentUser(currentUser);
-
-        return true;
+        this.fullName = fullName;
+        this.email = email;
+        this.phone = phone;
+        this.deliveryAddress = deliveryAddress;
     }
 
-    // GET ERROR MESSAGE
-    public String getErrorMessage() {
-        return errorMessage;
+    public String getFullName() {
+        return fullName;
+    }
+
+    public void setFullName(String fullName) {
+        this.fullName = fullName;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
+
+    public String getDeliveryAddress() {
+        return deliveryAddress;
+    }
+
+    public void setDeliveryAddress(String deliveryAddress) {
+        this.deliveryAddress = deliveryAddress;
     }
 }

@@ -1,23 +1,22 @@
-
 package controller;
 
+import dao.CartDAO;
+import dao.WishlistDAO;
 import model.Product;
-import model.WishlistModel;
 import model.UserSession;
-import model.CartModel;
-
 import view.ProductDetails;
 import view.Whislistforuserframe;
 import view.Shoppingcartforuser;
 import view.CheckoutForUSER;
+import view.Dashboardforuser;
 
 import javax.swing.JOptionPane;
 
 public class ProductDetailsController {
 
     private final ProductDetails view;
-    private final WishlistModel wishlistModel;
-    private final CartModel cartModel;
+    private final WishlistDAO wishlistDAO;
+    private final CartDAO cartDAO;
 
     private Product selectedProduct;
     private String selectedColour = "";
@@ -26,8 +25,8 @@ public class ProductDetailsController {
     public ProductDetailsController(ProductDetails view) {
 
         this.view = view;
-        this.wishlistModel = new WishlistModel();
-        this.cartModel = new CartModel();
+        this.wishlistDAO = new WishlistDAO();
+        this.cartDAO = new CartDAO();
 
         view.getBlackButton().addActionListener(e -> selectBlack());
         view.getWhiteButton().addActionListener(e -> selectWhite());
@@ -38,21 +37,27 @@ public class ProductDetailsController {
         view.getWishlistButton().addActionListener(e -> addToWishlist());
         view.getAddCartButton().addActionListener(e -> addToCart());
         view.getBuyNowButton().addActionListener(e -> buyNow());
+        
+        view.getCancelButton().addActionListener(e -> openDashboard());
     }
 
     public void setProduct(Product product) {
+
         selectedProduct = product;
         quantity = 1;
         selectedColour = "";
+
         view.updateQuantity(quantity);
     }
 
     private void selectBlack() {
+
         selectedColour = "Black";
         view.setSelectedColour("Black");
     }
 
     private void selectWhite() {
+
         selectedColour = "White";
         view.setSelectedColour("White");
     }
@@ -64,9 +69,12 @@ public class ProductDetailsController {
         }
 
         if (quantity < selectedProduct.getStock()) {
+
             quantity++;
             view.updateQuantity(quantity);
+
         } else {
+
             JOptionPane.showMessageDialog(
                     view,
                     "You cannot select more than available stock."
@@ -77,6 +85,7 @@ public class ProductDetailsController {
     private void decreaseQuantity() {
 
         if (quantity > 1) {
+
             quantity--;
             view.updateQuantity(quantity);
         }
@@ -85,27 +94,38 @@ public class ProductDetailsController {
     private boolean validateSelection() {
 
         if (selectedProduct == null) {
-            JOptionPane.showMessageDialog(view,
-                    "Product not selected.");
+
+            JOptionPane.showMessageDialog(
+                    view,
+                    "Product not selected."
+            );
+
             return false;
         }
 
         if (selectedColour.isEmpty()) {
-            JOptionPane.showMessageDialog(view,
-                    "Please select a colour.");
+
+            JOptionPane.showMessageDialog(
+                    view,
+                    "Please select a colour."
+            );
+
             return false;
         }
 
         if (quantity < 1 || quantity > selectedProduct.getStock()) {
-            JOptionPane.showMessageDialog(view,
-                    "Invalid quantity.");
+
+            JOptionPane.showMessageDialog(
+                    view,
+                    "Invalid quantity."
+            );
+
             return false;
         }
 
         return true;
     }
 
-    // Add product to wishlist
     private void addToWishlist() {
 
         if (!validateSelection()) {
@@ -113,20 +133,29 @@ public class ProductDetailsController {
         }
 
         if (UserSession.getCurrentUser() == null) {
-            JOptionPane.showMessageDialog(view,
-                    "Please login first.");
+
+            JOptionPane.showMessageDialog(
+                    view,
+                    "Please login first."
+            );
+
             return;
         }
 
         int userId = UserSession.getCurrentUser().getId();
         int productId = selectedProduct.getId();
 
-        boolean saved = wishlistModel.addProduct(userId, productId);
+        boolean saved = wishlistDAO.addToWishlist(
+                userId,
+                productId
+        );
 
         if (saved) {
 
-            JOptionPane.showMessageDialog(view,
-                    "Product added to your Wishlist successfully!");
+            JOptionPane.showMessageDialog(
+                    view,
+                    "Product added to your Wishlist successfully!"
+            );
 
             Whislistforuserframe wishlistPage =
                     new Whislistforuserframe();
@@ -138,26 +167,31 @@ public class ProductDetailsController {
 
         } else {
 
-            JOptionPane.showMessageDialog(view,
+            JOptionPane.showMessageDialog(
+                    view,
                     "This product may already be in your Wishlist "
                     + "or could not be saved.",
                     "Wishlist",
-                    JOptionPane.WARNING_MESSAGE);
+                    JOptionPane.WARNING_MESSAGE
+            );
         }
     }
 
-    // Add product to cart
     private boolean saveProductToCart() {
 
         if (UserSession.getCurrentUser() == null) {
-            JOptionPane.showMessageDialog(view,
-                    "Please login first.");
+
+            JOptionPane.showMessageDialog(
+                    view,
+                    "Please login first."
+            );
+
             return false;
         }
 
         int userId = UserSession.getCurrentUser().getId();
 
-        return cartModel.addProduct(
+        return cartDAO.addToCart(
                 userId,
                 selectedProduct.getId(),
                 selectedColour,
@@ -175,8 +209,10 @@ public class ProductDetailsController {
 
         if (added) {
 
-            JOptionPane.showMessageDialog(view,
-                    "Product added to your cart successfully!");
+            JOptionPane.showMessageDialog(
+                    view,
+                    "Product added to your cart successfully!"
+            );
 
             view.dispose();
 
@@ -188,33 +224,51 @@ public class ProductDetailsController {
 
         } else {
 
-            JOptionPane.showMessageDialog(view,
+            JOptionPane.showMessageDialog(
+                    view,
                     "Unable to add product to cart. Please try again.",
                     "Cart Error",
-                    JOptionPane.ERROR_MESSAGE);
+                    JOptionPane.ERROR_MESSAGE
+            );
         }
     }
-private void buyNow() {
 
-    if (!validateSelection()) {
-        return;
+    private void buyNow() {
+
+        if (!validateSelection()) {
+            return;
+        }
+
+        if (UserSession.getCurrentUser() == null) {
+
+            JOptionPane.showMessageDialog(
+                    view,
+                    "Please login first."
+            );
+
+            return;
+        }
+
+        CheckoutForUSER checkoutPage =
+                new CheckoutForUSER(
+                        view,
+                        selectedProduct,
+                        selectedColour,
+                        quantity
+                );
+
+        checkoutPage.setLocationRelativeTo(null);
+        checkoutPage.setVisible(true);
+
+        view.setVisible(false);
     }
+    private void openDashboard() {
 
-    if (UserSession.getCurrentUser() == null) {
-        JOptionPane.showMessageDialog(view, "Please login first.");
-        return;
-    }
+    Dashboardforuser dashboard = new Dashboardforuser();
 
-    CheckoutForUSER checkoutPage = new CheckoutForUSER(
-            view,
-            selectedProduct,
-            selectedColour,
-            quantity
-    );
+    dashboard.setLocationRelativeTo(null);
+    dashboard.setVisible(true);
 
-    checkoutPage.setLocationRelativeTo(null);
-    checkoutPage.setVisible(true);
-    view.setVisible(false);
+    view.dispose();
 }
-    
 }

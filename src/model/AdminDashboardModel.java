@@ -1,43 +1,59 @@
 package model;
 
-import dao.UserDAO;
-import dao.ProductDAO;
-import dao.OrderDAO;
-import dao.PaymentDAO;
+import java.util.ArrayList;
 import java.util.List;
-
 
 public class AdminDashboardModel {
 
-    private final UserDAO userDAO;
-    private final ProductDAO productDAO;
-    private final OrderDAO orderDAO;
-    private final PaymentDAO paymentDAO;
+    private int totalUsers;
+    private int totalProducts;
+    private int totalOrders;
+    private double totalSales;
+    private List<Payment> salesByOrder;
 
     public AdminDashboardModel() {
-        this.userDAO = new UserDAO();
-        this.productDAO = new ProductDAO();
-        this.orderDAO = new OrderDAO();
-        this.paymentDAO = new PaymentDAO();
+        salesByOrder = new ArrayList<>();
     }
 
     public int getTotalUsers() {
-        return userDAO.getTotalUsers();
+        return totalUsers;
+    }
+
+    public void setTotalUsers(int totalUsers) {
+        this.totalUsers = totalUsers;
     }
 
     public int getTotalProducts() {
-        return productDAO.getTotalProducts();
+        return totalProducts;
+    }
+
+    public void setTotalProducts(int totalProducts) {
+        this.totalProducts = totalProducts;
     }
 
     public int getTotalOrders() {
-        return orderDAO.getTotalOrders();
+        return totalOrders;
+    }
+
+    public void setTotalOrders(int totalOrders) {
+        this.totalOrders = totalOrders;
     }
 
     public double getTotalSales() {
-        return paymentDAO.getTotalSales();
+        return totalSales;
     }
-    // GET SALES FOR EACH PAID ORDER
-public List<Payment> getSalesByOrder() {
-    return paymentDAO.getSalesByOrder();
-}
+
+    public void setTotalSales(double totalSales) {
+        this.totalSales = totalSales;
+    }
+
+    public List<Payment> getSalesByOrder() {
+        return salesByOrder;
+    }
+
+    public void setSalesByOrder(List<Payment> salesByOrder) {
+        this.salesByOrder = salesByOrder == null
+                ? new ArrayList<>()
+                : new ArrayList<>(salesByOrder);
+    }
 }

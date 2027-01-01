@@ -1,6 +1,6 @@
-
 package controller;
 
+import dao.UserDAO;
 import model.LoginModel;
 import model.User;
 import model.UserSession;
@@ -18,15 +18,21 @@ import javax.swing.JOptionPane;
 
 public class LoginController implements ActionListener {
 
+    private static final String ADMIN_EMAIL =
+            "onlineshoppingnexcart@gmail.com";
+
+    private static final String ADMIN_PASSWORD =
+            "Group9@nexacart";
+
     private final LoginFram view;
-    private final LoginModel loginModel;
+    private final UserDAO userDAO;
 
     private boolean rememberMe = false;
 
     public LoginController(LoginFram view) {
 
         this.view = view;
-        this.loginModel = new LoginModel();
+        this.userDAO = new UserDAO();
 
         view.getRememberMeButton().addActionListener(e -> {
             rememberMe = !rememberMe;
@@ -37,25 +43,31 @@ public class LoginController implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
 
-        String email = view.getEmail();
-        String password = view.getPassword();
+        LoginModel credentials = new LoginModel(
+                view.getEmail(),
+                view.getPassword()
+        );
 
-        if (!loginModel.areFieldsFilled(email, password)) {
+        String email = credentials.getEmail();
+        String password = credentials.getPassword();
+
+        if (!areFieldsFilled(email, password)) {
             showMessage("Please enter email and password!");
             return;
         }
 
         email = email.trim();
 
-        if (!loginModel.isValidEmail(email)) {
+        credentials.setEmail(email);
+
+        if (!isValidEmail(email)) {
             showError("Please enter a valid email!");
             return;
         }
 
-        // EXISTING HARDCODED ADMIN LOGIN
-        if (loginModel.isAdminEmail(email)) {
+        if (isAdminEmail(email)) {
 
-            if (loginModel.isAdmin(email, password)) {
+            if (isAdmin(email, password)) {
 
                 UserSession.clearSession();
 
@@ -71,26 +83,30 @@ public class LoginController implements ActionListener {
             return;
         }
 
-        // DATABASE LOGIN
-        User user = loginModel.loginUser(email, password);
+        User user = userDAO.loginUser(
+                credentials.getEmail(),
+                credentials.getPassword()
+        );
 
         if (user == null) {
             showError("Invalid email or password!");
             return;
         }
 
-        // CHECK ACCOUNT STATUS
         if (!"Active".equalsIgnoreCase(user.getStatus())) {
-            showError("Your account is inactive. Please contact the administrator.");
+            showError(
+                    "Your account is inactive. Please contact the administrator."
+            );
             return;
         }
 
-        // DATABASE ADMIN LOGIN
         if ("Admin".equalsIgnoreCase(user.getRole())) {
 
             UserSession.setCurrentUser(user);
 
-            showMessage("Welcome Admin, " + user.getFullName() + "!");
+            showMessage(
+                    "Welcome Admin, " + user.getFullName() + "!"
+            );
 
             new Dashboardforadmin().setVisible(true);
             view.dispose();
@@ -98,7 +114,6 @@ public class LoginController implements ActionListener {
             return;
         }
 
-        // CUSTOMER LOGIN
         if ("Customer".equalsIgnoreCase(user.getRole())) {
 
             UserSession.setCurrentUser(user);
@@ -109,33 +124,67 @@ public class LoginController implements ActionListener {
             view.dispose();
 
         } else {
-            showError("Your account has an invalid role. Contact the administrator.");
+            showError(
+                    "Your account has an invalid role. Contact the administrator."
+            );
         }
     }
 
-    // OPEN GOOGLE LOGIN
+    private boolean areFieldsFilled(String email, String password) {
+
+        return email != null
+                && !email.trim().isEmpty()
+                && password != null
+                && !password.isEmpty();
+    }
+
+    private boolean isValidEmail(String email) {
+
+        return email != null
+                && email.matches(
+                        "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$"
+                );
+    }
+
+    private boolean isAdminEmail(String email) {
+
+        return email != null
+                && email.equalsIgnoreCase(ADMIN_EMAIL);
+    }
+
+    private boolean isAdmin(String email, String password) {
+
+        return email != null
+                && password != null
+                && email.equalsIgnoreCase(ADMIN_EMAIL)
+                && password.equals(ADMIN_PASSWORD);
+    }
+
     public void openGoogleLogin() {
+
         new ContinuewithGooglefram().setVisible(true);
         view.dispose();
     }
 
-    // OPEN FORGOT PASSWORD
     public void openForgotPassword() {
+
         new ForgotpasswordwithemailFram().setVisible(true);
         view.dispose();
     }
 
-    // OPEN SIGNUP
     public void openSignup() {
+
         new SingnUpFram().setVisible(true);
         view.dispose();
     }
 
     private void showMessage(String message) {
+
         JOptionPane.showMessageDialog(view, message);
     }
 
     private void showError(String message) {
+
         JOptionPane.showMessageDialog(
                 view,
                 message,

@@ -1,51 +1,31 @@
-
 package model;
-
-import dao.UserDAO;
 
 public class LoginModel {
 
-    private final UserDAO userDAO;
-
-    private static final String ADMIN_EMAIL =
-            "onlineshoppingnexcart@gmail.com";
-
-    private static final String ADMIN_PASSWORD =
-            "Group9@nexacart";
+    private String email;
+    private String password;
 
     public LoginModel() {
-        userDAO = new UserDAO();
     }
 
-    // CHECK EMPTY FIELDS
-    public boolean areFieldsFilled(String email, String password) {
-        return email != null && !email.trim().isEmpty()
-                && password != null && !password.isEmpty();
+    public LoginModel(String email, String password) {
+        this.email = email;
+        this.password = password;
     }
 
-    // VALIDATE EMAIL FORMAT
-    public boolean isValidEmail(String email) {
-        return email != null
-                && email.matches(
-                "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$");
+    public String getEmail() {
+        return email;
     }
 
-    // CHECK ADMIN EMAIL
-    public boolean isAdminEmail(String email) {
-        return email != null
-                && email.equalsIgnoreCase(ADMIN_EMAIL);
+    public void setEmail(String email) {
+        this.email = email;
     }
 
-    // CHECK ADMIN LOGIN
-    public boolean isAdmin(String email, String password) {
-        return email != null
-                && password != null
-                && email.equalsIgnoreCase(ADMIN_EMAIL)
-                && password.equals(ADMIN_PASSWORD);
+    public String getPassword() {
+        return password;
     }
 
-    // NORMAL CUSTOMER LOGIN
-    public User loginUser(String email, String password) {
-        return userDAO.loginUser(email, password);
+    public void setPassword(String password) {
+        this.password = password;
     }
 }

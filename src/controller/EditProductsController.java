@@ -1,4 +1,3 @@
-
 package controller;
 
 import dao.ProductDAO;
@@ -6,11 +5,8 @@ import model.Product;
 import view.EditproductsAdmin;
 import view.productsforADMIN;
 
-import javax.swing.*;
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
-import javax.swing.table.DefaultTableCellRenderer;
-import java.awt.*;
-import java.io.File;
 import java.util.List;
 
 public class EditProductsController {
@@ -19,7 +15,6 @@ public class EditProductsController {
     private final ProductDAO productDAO;
 
     public EditProductsController(EditproductsAdmin view) {
-
         this.view = view;
         this.productDAO = new ProductDAO();
 
@@ -29,22 +24,22 @@ public class EditProductsController {
     }
 
     private void loadProducts() {
-
-        DefaultTableModel model =
-                new DefaultTableModel(
-                        new String[]{
-                            "S.N", "image", "product name",
-                            "Category", "price", "stock",
-                            "status", "Describes about products",
-                            "popular"
-                        }, 0) {
+        DefaultTableModel model = new DefaultTableModel(
+                new String[]{
+                    "S.N",
+                    "image",
+                    "product name",
+                    "Category",
+                    "price",
+                    "stock",
+                    "status",
+                    "Describes about products",
+                    "popular"
+                }, 0) {
 
             @Override
             public Class<?> getColumnClass(int column) {
-                if (column == 8) {
-                    return Boolean.class;
-                }
-                return Object.class;
+                return column == 8 ? Boolean.class : Object.class;
             }
 
             @Override
@@ -58,7 +53,6 @@ public class EditProductsController {
         int serialNumber = 1;
 
         for (Product product : products) {
-
             model.addRow(new Object[]{
                 serialNumber++,
                 product.getImagePath(),
@@ -72,90 +66,59 @@ public class EditProductsController {
             });
         }
 
-        JTable table = view.getProductTable();
-        table.setModel(model);
-        table.setRowHeight(80);
+        view.setProductTableModel(model);
 
-        table.getColumnModel()
-                .getColumn(1)
-                .setCellRenderer(new ImageRenderer());
-
-        // Save Popular checkbox changes automatically
         model.addTableModelListener(e -> {
-
             if (e.getType() == javax.swing.event.TableModelEvent.UPDATE
                     && e.getColumn() == 8) {
 
                 int row = e.getFirstRow();
 
-                if (row >= 0 && row < products.size()) {
+                if (row < 0 || row >= products.size()) {
+                    return;
+                }
 
-                    Product product = products.get(row);
+                Product product = products.get(row);
 
-                    boolean popular =
-                            Boolean.TRUE.equals(model.getValueAt(row, 8));
+                boolean popular = Boolean.TRUE.equals(
+                        model.getValueAt(row, 8)
+                );
 
-                    boolean updated = productDAO.updatePopularStatus(
-                            product.getId(), popular);
+                boolean updated = productDAO.updatePopularStatus(
+                        product.getId(),
+                        popular
+                );
 
-                    if (!updated) {
-                        JOptionPane.showMessageDialog(
-                                view,
-                                "Unable to update Popular status.");
+                if (!updated) {
+                    JOptionPane.showMessageDialog(
+                            view,
+                            "Unable to update Popular status."
+                    );
 
-                        model.setValueAt(
-                                product.isPopular(), row, 8);
-                    } else {
-                        product.setPopular(popular);
+                    model.setValueAt(
+                            product.isPopular(),
+                            row,
+                            8
+                    );
+                } else {
+                    product.setPopular(popular);
 
-                        JOptionPane.showMessageDialog(
-                                view,
-                                popular
-                                ? "Product marked as Popular!"
-                                : "Product removed from Popular!");
-                    }
+                    JOptionPane.showMessageDialog(
+                            view,
+                            popular
+                            ? "Product marked as Popular!"
+                            : "Product removed from Popular!"
+                    );
                 }
             }
         });
     }
 
     private void goBack() {
-
         productsforADMIN productPage = new productsforADMIN();
         productPage.setLocationRelativeTo(null);
         productPage.setVisible(true);
 
         view.dispose();
-    }
-
-    private class ImageRenderer extends DefaultTableCellRenderer {
-
-        @Override
-        public Component getTableCellRendererComponent(
-                JTable table, Object value,
-                boolean isSelected, boolean hasFocus,
-                int row, int column) {
-
-            JLabel label = new JLabel();
-            label.setHorizontalAlignment(JLabel.CENTER);
-
-            if (value != null && !value.toString().trim().isEmpty()) {
-
-                File file = new File(value.toString());
-
-                if (file.exists()) {
-
-                    ImageIcon original =
-                            new ImageIcon(file.getAbsolutePath());
-
-                    Image image = original.getImage().getScaledInstance(
-                            65, 65, Image.SCALE_SMOOTH);
-
-                    label.setIcon(new ImageIcon(image));
-                }
-            }
-
-            return label;
-        }
     }
 }

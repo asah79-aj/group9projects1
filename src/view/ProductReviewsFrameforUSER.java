@@ -15,12 +15,37 @@ public class ProductReviewsFrameforUSER extends javax.swing.JFrame {
     /**
      * Creates new form ProductReviewsFrameforUSER
      */
-    public ProductReviewsFrameforUSER() {
-        initComponents();
-        CancelButton2.addActionListener(e ->
-    OrderDetailsNavigationController.goBack(this)
-);
-    }
+  public ProductReviewsFrameforUSER() {
+    initComponents();
+
+    setLocationRelativeTo(null);
+
+    setDefaultCloseOperation(
+            javax.swing.WindowConstants.DISPOSE_ON_CLOSE
+    );
+
+    productdetails.setEditable(false);
+
+    forreviews.setModel(
+            new javax.swing.DefaultComboBoxModel<>(
+                    new String[]{
+                        "Select Stars",
+                        "1 Star",
+                        "2 Stars",
+                        "3 Stars",
+                        "4 Stars",
+                        "5 Stars"
+                    }
+            )
+    );
+
+    showsSTARS.setText("Rating: Not selected");
+
+    CancelButton2.addActionListener(e ->
+            OrderDetailsNavigationController.goBack(this)
+    );
+    new controller.CustomerProductReviewController(this);
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -33,44 +58,27 @@ public class ProductReviewsFrameforUSER extends javax.swing.JFrame {
 
         ProductreviewsLabel1 = new javax.swing.JLabel();
         productimageLabel1 = new javax.swing.JLabel();
-        productnameTextField1 = new javax.swing.JTextField();
-        starButton1 = new javax.swing.JButton();
-        starButton2 = new javax.swing.JButton();
-        starButton3 = new javax.swing.JButton();
-        starButton4 = new javax.swing.JButton();
-        starButton5 = new javax.swing.JButton();
         CancelButton2 = new javax.swing.JButton();
         continueButton1 = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         commentarea = new javax.swing.JTextArea();
         jLabel1 = new javax.swing.JLabel();
+        forreviews = new javax.swing.JComboBox<>();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        productdetails = new javax.swing.JTextArea();
+        showsSTARS = new javax.swing.JLabel();
+        showAllRECIVESproducts = new javax.swing.JComboBox<>();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         ProductreviewsLabel1.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
         ProductreviewsLabel1.setText("Product Reviews");
-        getContentPane().add(ProductreviewsLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 20, -1, -1));
+        getContentPane().add(ProductreviewsLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 10, -1, -1));
 
         productimageLabel1.setBackground(new java.awt.Color(255, 255, 255));
         productimageLabel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-        getContentPane().add(productimageLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 80, 90, 100));
-        getContentPane().add(productnameTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 90, 420, -1));
-
-        starButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/reviews_star_gold_30x30.png"))); // NOI18N
-        getContentPane().add(starButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 200, 30, 30));
-
-        starButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/reviews_star_gold_30x30.png"))); // NOI18N
-        getContentPane().add(starButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 200, 30, 30));
-
-        starButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/reviews_star_gold_30x30.png"))); // NOI18N
-        getContentPane().add(starButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 200, 30, 30));
-
-        starButton4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/reviews_star_gold_30x30.png"))); // NOI18N
-        getContentPane().add(starButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 200, 30, 30));
-
-        starButton5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/reviews_star_gold_30x30.png"))); // NOI18N
-        getContentPane().add(starButton5, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 200, 30, 30));
+        getContentPane().add(productimageLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 120, 90, 100));
 
         CancelButton2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         CancelButton2.setText("Back");
@@ -85,10 +93,23 @@ public class ProductReviewsFrameforUSER extends javax.swing.JFrame {
         commentarea.setRows(5);
         jScrollPane1.setViewportView(commentarea);
 
-        getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 320, 380, 140));
+        getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 350, 380, 140));
 
         jLabel1.setText("Write comments");
-        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 290, -1, -1));
+        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 320, -1, -1));
+
+        forreviews.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        getContentPane().add(forreviews, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 240, -1, -1));
+
+        productdetails.setColumns(20);
+        productdetails.setRows(5);
+        jScrollPane2.setViewportView(productdetails);
+
+        getContentPane().add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 120, -1, -1));
+        getContentPane().add(showsSTARS, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 266, 170, 30));
+
+        showAllRECIVESproducts.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        getContentPane().add(showAllRECIVESproducts, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 60, 330, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -123,14 +144,45 @@ public class ProductReviewsFrameforUSER extends javax.swing.JFrame {
     private javax.swing.JLabel ProductreviewsLabel1;
     private javax.swing.JTextArea commentarea;
     private javax.swing.JButton continueButton1;
+    private javax.swing.JComboBox<String> forreviews;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JTextArea productdetails;
     private javax.swing.JLabel productimageLabel1;
-    private javax.swing.JTextField productnameTextField1;
-    private javax.swing.JButton starButton1;
-    private javax.swing.JButton starButton2;
-    private javax.swing.JButton starButton3;
-    private javax.swing.JButton starButton4;
-    private javax.swing.JButton starButton5;
+    private javax.swing.JComboBox<String> showAllRECIVESproducts;
+    private javax.swing.JLabel showsSTARS;
     // End of variables declaration//GEN-END:variables
+public javax.swing.JComboBox<String> getProductComboBox() {
+    return showAllRECIVESproducts;
+}
+
+public javax.swing.JComboBox<String> getRatingComboBox() {
+    return forreviews;
+}
+
+public javax.swing.JLabel getRatingLabel() {
+    return showsSTARS;
+}
+
+public javax.swing.JLabel getProductImageLabel() {
+    return productimageLabel1;
+}
+
+public javax.swing.JTextArea getProductDetailsArea() {
+    return productdetails;
+}
+
+public javax.swing.JTextArea getCommentArea() {
+    return commentarea;
+}
+
+public javax.swing.JButton getContinueButton() {
+    return continueButton1;
+}
+
+public javax.swing.JButton getBackButton() {
+    return CancelButton2;
+}
+
 }

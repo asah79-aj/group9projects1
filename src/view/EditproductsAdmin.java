@@ -1,30 +1,29 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package view;
+
 import controller.EditProductsController;
 import javax.swing.JTable;
 import javax.swing.JButton;
-/**
- *
- * @author ASUS
- */
+import javax.swing.table.TableModel;
+import javax.swing.table.DefaultTableCellRenderer;
+import javax.swing.JLabel;
+import javax.swing.ImageIcon;
+import java.awt.Component;
+import java.awt.Image;
+import java.io.File;
+
 public class EditproductsAdmin extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(EditproductsAdmin.class.getName());
 
-    /**
-     * Creates new form EditproductsAdmin
-     */
+    private static final java.util.logging.Logger logger =
+            java.util.logging.Logger.getLogger(EditproductsAdmin.class.getName());
+
     public EditproductsAdmin() {
-    initComponents();
+        initComponents();
 
-    setLocationRelativeTo(null);
-    setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setLocationRelativeTo(null);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
-    new EditProductsController(this);
-}
+        new EditProductsController(this);
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -107,10 +106,55 @@ public class EditproductsAdmin extends javax.swing.JFrame {
     private javax.swing.JTable showsallproduct;
     // End of variables declaration//GEN-END:variables
 public JTable getProductTable() {
-    return showsallproduct;
-}
+        return showsallproduct;
+    }
 
-public JButton getBackButton() {
-    return CancelButton2;
-}
+    public JButton getBackButton() {
+        return CancelButton2;
+    }
+
+    public void setProductTableModel(TableModel model) {
+        showsallproduct.setModel(model);
+        showsallproduct.setRowHeight(80);
+
+        if (showsallproduct.getColumnCount() > 1) {
+            showsallproduct.getColumnModel()
+                    .getColumn(1)
+                    .setCellRenderer(new ImageRenderer());
+        }
+    }
+
+    private class ImageRenderer extends DefaultTableCellRenderer {
+
+        @Override
+        public Component getTableCellRendererComponent(
+                JTable table,
+                Object value,
+                boolean isSelected,
+                boolean hasFocus,
+                int row,
+                int column) {
+
+            JLabel label = new JLabel();
+            label.setHorizontalAlignment(JLabel.CENTER);
+
+            if (value != null && !value.toString().trim().isEmpty()) {
+                File file = new File(value.toString());
+
+                if (file.exists()) {
+                    ImageIcon original = new ImageIcon(file.getAbsolutePath());
+
+                    Image image = original.getImage().getScaledInstance(
+                            65,
+                            65,
+                            Image.SCALE_SMOOTH
+                    );
+
+                    label.setIcon(new ImageIcon(image));
+                }
+            }
+
+            return label;
+        }
+    }
 }

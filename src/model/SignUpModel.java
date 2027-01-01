@@ -1,82 +1,78 @@
-
 package model;
-
-import dao.UserDAO;
 
 public class SignUpModel {
 
-    private final UserDAO userDAO;
+    private String name;
+    private String email;
+    private String phone;
+    private String password;
+    private String confirmPassword;
+    private boolean termsAccepted;
 
     public SignUpModel() {
-        userDAO = new UserDAO();
     }
 
-    public String register(
+    public SignUpModel(
             String name,
             String email,
             String phone,
             String password,
             String confirmPassword,
-            boolean accepted) {
+            boolean termsAccepted) {
 
-        if (name == null || name.trim().isEmpty()
-                || email == null || email.trim().isEmpty()
-                || phone == null || phone.trim().isEmpty()
-                || password == null || password.isEmpty()
-                || confirmPassword == null || confirmPassword.isEmpty()) {
+        this.name = name;
+        this.email = email;
+        this.phone = phone;
+        this.password = password;
+        this.confirmPassword = confirmPassword;
+        this.termsAccepted = termsAccepted;
+    }
 
-            return "Please fill in all fields!";
-        }
+    public String getName() {
+        return name;
+    }
 
-        name = name.trim();
-        email = email.trim();
-        phone = phone.trim();
+    public void setName(String name) {
+        this.name = name;
+    }
 
-        if (!name.matches("^[A-Za-z]+(?: [A-Za-z]+)*$")) {
-            return "Please enter a valid name using letters only!";
-        }
+    public String getEmail() {
+        return email;
+    }
 
-        if (!email.matches(
-                "^[A-Za-z0-9][A-Za-z0-9._%+-]*@gmail\\.com$")) {
-            return "Please enter a valid Gmail address!";
-        }
+    public void setEmail(String email) {
+        this.email = email;
+    }
 
-        if (!phone.matches("[0-9]{10}")) {
-            return "Enter a valid 10-digit phone number!";
-        }
+    public String getPhone() {
+        return phone;
+    }
 
-        if (password.length() < 8
-                || !password.matches(".*[A-Z].*")
-                || !password.matches(".*[a-z].*")
-                || !password.matches(".*[0-9].*")
-                || !password.matches(".*[@#$%!&*].*")) {
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
 
-            return "Password must contain at least 8 characters, "
-                    + "uppercase, lowercase, number and special character!";
-        }
+    public String getPassword() {
+        return password;
+    }
 
-        if (!password.equals(confirmPassword)) {
-            return "Passwords do not match!";
-        }
+    public void setPassword(String password) {
+        this.password = password;
+    }
 
-        if (!accepted) {
-            return "Please accept Terms and Conditions!";
-        }
+    public String getConfirmPassword() {
+        return confirmPassword;
+    }
 
-        if (userDAO.emailExists(email)) {
-            return "This email is already registered!";
-        }
+    public void setConfirmPassword(String confirmPassword) {
+        this.confirmPassword = confirmPassword;
+    }
 
-        if (userDAO.phoneExists(phone)) {
-            return "This phone number is already registered!";
-        }
+    public boolean isTermsAccepted() {
+        return termsAccepted;
+    }
 
-        User user = new User(name, email, phone, password);
-
-        if (userDAO.registerUser(user)) {
-            return "SUCCESS";
-        }
-
-        return "Registration failed! Check your database connection.";
+    public void setTermsAccepted(boolean termsAccepted) {
+        this.termsAccepted = termsAccepted;
     }
 }

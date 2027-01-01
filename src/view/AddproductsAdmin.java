@@ -1,33 +1,28 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
-package view;
-/**
- *
- * @author ASUS
- */
+
+ package view;
+
+import javax.swing.ImageIcon;
+import javax.swing.JLabel;
+import java.awt.BorderLayout;
+
 public class AddproductsAdmin extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(AddproductsAdmin.class.getName());
-private String selectedImagePath = "";
 
-private javax.swing.JLabel imagePreview;
-    /**
-     * Creates new form AddproductsAdmin
-     */
- public AddproductsAdmin() {
-    initComponents();
+    private String selectedImagePath = "";
+    private javax.swing.JLabel imagePreview;
 
-    setLocationRelativeTo(null);
+    public AddproductsAdmin() {
+        initComponents();
 
-    setDefaultCloseOperation(
-        javax.swing.WindowConstants.DISPOSE_ON_CLOSE
-    );
+        setLocationRelativeTo(null);
 
-    new controller.AddProductController(this);
-}
- 
+        setDefaultCloseOperation(
+                javax.swing.WindowConstants.DISPOSE_ON_CLOSE
+        );
+
+        new controller.AddProductController(this);
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -161,48 +156,65 @@ private javax.swing.JLabel imagePreview;
     private javax.swing.JTextField productsprice;
     private javax.swing.JButton savedButton2;
     // End of variables declaration//GEN-END:variables
-
 public javax.swing.JButton getSaveButton() {
-    return savedButton2;
+        return savedButton2;
+    }
+
+    public javax.swing.JButton getBackButton() {
+        return CancelButton2;
+    }
+
+    public javax.swing.JTextField getProductName() {
+        return product_name;
+    }
+
+    public javax.swing.JTextField getDescription() {
+        return Productsdescribe;
+    }
+
+    public javax.swing.JTextField getPrice() {
+        return productsprice;
+    }
+
+    public javax.swing.JTextField getStock() {
+        return Stock;
+    }
+
+    public javax.swing.JButton getChoosePhotoButton() {
+        return choosePhotoButton;
+    }
+
+    public javax.swing.JComboBox<String> getCategoryComboBox() {
+        return jComboBox1;
+    }
+
+    public String getImagePath() {
+        return selectedImagePath;
+    }
+
+    public void setImagePath(String path) {
+        selectedImagePath = path;
+    }
+
+    public javax.swing.JPanel getImagePanel() {
+        return Productimage;
+    }
+
+    public void displayImagePreview(ImageIcon icon) {
+        Productimage.removeAll();
+
+        imagePreview = new JLabel(icon);
+        Productimage.setLayout(new BorderLayout());
+        Productimage.add(imagePreview, BorderLayout.CENTER);
+
+        Productimage.revalidate();
+        Productimage.repaint();
+    }
+
+    public void clearImagePreview() {
+        Productimage.removeAll();
+        Productimage.revalidate();
+        Productimage.repaint();
+    }
 }
 
-public javax.swing.JButton getBackButton() {
-    return CancelButton2;
-}
-
-public javax.swing.JTextField getProductName() {
-    return product_name;
-}
-
-public javax.swing.JTextField getDescription() {
-    return Productsdescribe;
-}
-
-
-
-public javax.swing.JTextField getPrice() {
-    return productsprice;
-}
-
-
-public javax.swing.JTextField getStock() {
-    return Stock;
-}
-public javax.swing.JButton getChoosePhotoButton() {
-    return choosePhotoButton;
-}
-public javax.swing.JComboBox<String> getCategoryComboBox() {
-    return jComboBox1;
-}
-public String getImagePath() {
-    return selectedImagePath;
-}
-
-public void setImagePath(String path) {
-    selectedImagePath = path;
-}
-
-public javax.swing.JPanel getImagePanel() {
-    return productshowafteraddPanel1;
-}
-}
