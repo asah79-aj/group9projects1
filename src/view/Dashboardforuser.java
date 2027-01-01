@@ -113,6 +113,7 @@ public javax.swing.JButton getNotificationButton() {
         Dashboardbutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/icon of dashoard or house.jpeg"))); // NOI18N
         Dashboardbutton1.setText("Dashboard");
         Dashboardbutton1.setBorder(null);
+        Dashboardbutton1.setFocusPainted(false);
         Dashboardbutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         sidepanel1.add(Dashboardbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 150, 39));
 
@@ -181,7 +182,9 @@ public javax.swing.JButton getNotificationButton() {
         jCategoriesButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/Categories.png"))); // NOI18N
         jCategoriesButton1.setText("Categories");
         jCategoriesButton1.setBorder(null);
+        jCategoriesButton1.setFocusPainted(false);
         jCategoriesButton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jCategoriesButton1.setOpaque(true);
         sidepanel1.add(jCategoriesButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 40, 150, 39));
 
         ReturnandrefundsButton1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -252,6 +255,7 @@ public javax.swing.JButton getNotificationButton() {
         CategoriesButton4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         CategoriesButton4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/categories_icon_40x40.png"))); // NOI18N
         CategoriesButton4.setText("Categories");
+        CategoriesButton4.setBorderPainted(false);
         dhasboardPanel1.add(CategoriesButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 70, 150, 100));
 
         PopularProductsLabel2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
