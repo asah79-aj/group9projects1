@@ -3,59 +3,9 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/view/ADMINPROFILE.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/model/LoginModel.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/controller/LoginController.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/model/SignUpModel.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/controller/SignUpController.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/model/ForgotPasswordModel.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/controller/ForgotPasswordEmailController.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/controller/ForgotPasswordPhoneController.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/controller/CreateNewPasswordController.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/model/UserProfileModel.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/controller/UserProfileController.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/controller/AccountSettingsController.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/model/CartModel.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/controller/CartController.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/controller/ProductDetailsController.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/controller/PaymentController.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/model/WishlistModel.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/model/AdminDashboardModel.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/controller/AdminDashboardController.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/model/ChangePasswordModel.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/controller/SecurityController.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/model/ContinueWithGoogleModel.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/controller/ContinueWithGoogleController.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/model/Feedback.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/model/FeedbackModel.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/controller/FeedbackController.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/controller/AdminProfileController.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/controller/AddProductController.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/view/AddproductsAdmin.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/controller/EditProductsController.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/view/EditproductsAdmin.java</file>
             <file>file:/C:/NetBeansProjects/group9projects1/src/controller/VerifyEmailOTPController.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/controller/VerifyPhoneOTPController.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/view/ReturnandRefundsforuser.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/view/ProductFeatureNew.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/view/PaymentsforUser.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/view/ProductDetails.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/view/ProductReviewsFrameforUSER.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/view/SettingsAdmin.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/controller/AdminSettingsController.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/controller/OrderDetailsNavigationController.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/view/OrderDetailsforuser.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/dao/UserDAO.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/dao/OrderDAO.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/model/OrderItem.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/model/ProductReviewModel.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/dao/ProductReviewDAO.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/controller/CustomerProductReviewController.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/controller/AdminProductReviewController.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/view/Settingforuser.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/model/VerifyEmailOTPModel.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/model/VerifyPhoneOTPModel.java</file>
-            <file>file:/C:/NetBeansProjects/group9projects1/src/group9projects1/Group9_OnlineApplication.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/src/view/Verifycodeinemailfram.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/src/controller/ForgotPasswordEmailController.java</file>
         </group>
     </open-files>
 </project-private>
