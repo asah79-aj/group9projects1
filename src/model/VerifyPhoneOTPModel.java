@@ -1,4 +1,5 @@
 
+
 package model;
 
 public class VerifyPhoneOTPModel {
@@ -31,3 +32,4 @@ public class VerifyPhoneOTPModel {
         return PasswordResetSession.generatePhoneOTP(phone);
     }
 }
+

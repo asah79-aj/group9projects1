@@ -111,8 +111,7 @@ public class AdminSettingsController {
         AdminProductReviewController reviewController =
                 new AdminProductReviewController(view);
 
-        view.getReviewsButton().addActionListener(e -> {
-            reviewController.showReviews();
+        view.getReviewsButton().addActionListener(e -> {            reviewController.showReviews();
         });
 
         // Security intentionally has no action

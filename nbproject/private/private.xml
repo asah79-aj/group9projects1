@@ -52,6 +52,10 @@
             <file>file:/C:/NetBeansProjects/group9projects1/src/dao/ProductReviewDAO.java</file>
             <file>file:/C:/NetBeansProjects/group9projects1/src/controller/CustomerProductReviewController.java</file>
             <file>file:/C:/NetBeansProjects/group9projects1/src/controller/AdminProductReviewController.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/src/view/Settingforuser.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/src/model/VerifyEmailOTPModel.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/src/model/VerifyPhoneOTPModel.java</file>
+            <file>file:/C:/NetBeansProjects/group9projects1/src/group9projects1/Group9_OnlineApplication.java</file>
         </group>
     </open-files>
 </project-private>
