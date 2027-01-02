@@ -52,7 +52,8 @@ public class AdminReturnController {
                             "Product",
                             "Amount",
                             "Reason",
-                            "Status"
+                            "Status",
+                            "Admin Remark"
                         }, 0) {
 
             @Override
@@ -68,19 +69,26 @@ public class AdminReturnController {
 
         for (ReturnRequest request : requests) {
 
-            model.addRow(new Object[]{
-                serial++,
-                request.getRequestId(),
-                request.getOrderId(),
-                request.getCustomerName(),
-                request.getProductName(),
-                String.format(
-                        "Rs. %.2f",
-                        request.getProductPrice()
-                        * request.getProductQuantity()),
-                request.getReturnReason(),
-                request.getRequestStatus()
-            });
+          String remark = request.getAdminRemark();
+
+if (remark == null || remark.trim().isEmpty()) {
+    remark = "No remark yet";
+}
+
+model.addRow(new Object[]{
+    serial++,
+    request.getRequestId(),
+    request.getOrderId(),
+    request.getCustomerName(),
+    request.getProductName(),
+    String.format(
+            "Rs. %.2f",
+            request.getProductPrice()
+            * request.getProductQuantity()),
+    request.getReturnReason(),
+    request.getRequestStatus(),
+    remark
+});
         }
 
         view.getReturnTable().setModel(model);
@@ -99,6 +107,17 @@ public class AdminReturnController {
         }
 
         ReturnRequest request = requests.get(selectedRow);
+        // PREVENT REPEATED ADMIN DECISIONS
+if (!"Pending".equalsIgnoreCase(
+        request.getRequestStatus())) {
+
+    JOptionPane.showMessageDialog(
+            view,
+            "This request has already been "
+            + request.getRequestStatus() + ".");
+
+    return;
+}
 
         String details =
                 "Request ID: " + request.getRequestId()

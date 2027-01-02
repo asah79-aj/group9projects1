@@ -1,3 +1,4 @@
+
 package controller;
 
 import dao.ProductReviewDAO;
@@ -19,6 +20,9 @@ public class CustomerProductReviewController {
     private final ProductReviewDAO reviewDAO;
 
     private List<ProductReviewModel> deliveredProducts;
+    private List<ProductReviewModel> customerReviews;
+
+    private ProductReviewModel selectedExistingReview;
 
     public CustomerProductReviewController(ProductReviewsFrameforUSER view) {
 
@@ -34,7 +38,10 @@ public class CustomerProductReviewController {
         view.getRatingComboBox().addActionListener(e -> {
             displaySelectedRating();
         });
-        view.getContinueButton().addActionListener(e -> saveCustomerReview());
+
+        view.getContinueButton().addActionListener(e -> {
+            saveCustomerReview();
+        });
     }
 
     // LOAD CUSTOMER'S DELIVERED PRODUCTS
@@ -52,6 +59,9 @@ public class CustomerProductReviewController {
 
         deliveredProducts =
                 reviewDAO.getDeliveredProducts(user.getId());
+
+        customerReviews =
+                reviewDAO.getCustomerReviews(user.getId());
 
         DefaultComboBoxModel<String> comboModel =
                 new DefaultComboBoxModel<>();
@@ -71,6 +81,7 @@ public class CustomerProductReviewController {
             );
 
             view.getProductImageLabel().setIcon(null);
+            view.getProductImageLabel().setText("No Image");
         }
     }
 
@@ -81,8 +92,17 @@ public class CustomerProductReviewController {
                 view.getProductComboBox().getSelectedIndex();
 
         if (selectedIndex <= 0 || deliveredProducts == null) {
+
+            selectedExistingReview = null;
+
             view.getProductDetailsArea().setText("");
             view.getProductImageLabel().setIcon(null);
+            view.getProductImageLabel().setText("");
+
+            view.getRatingComboBox().setSelectedIndex(0);
+            view.getCommentArea().setText("");
+            view.getRatingLabel().setText("Rating: Not selected");
+
             return;
         }
 
@@ -98,22 +118,65 @@ public class CustomerProductReviewController {
         view.getProductDetailsArea().setEditable(false);
 
         displayProductImage(product.getProductImage());
+
+        loadExistingReview(product);
+    }
+
+    // LOAD EXISTING REVIEW FOR SELECTED PRODUCT
+    private void loadExistingReview(ProductReviewModel product) {
+
+        selectedExistingReview = null;
+
+        view.getRatingComboBox().setSelectedIndex(0);
+        view.getCommentArea().setText("");
+        view.getRatingLabel().setText("Rating: Not selected");
+
+        if (customerReviews == null) {
+            return;
+        }
+
+        for (ProductReviewModel review : customerReviews) {
+
+            if (review.getOrderId() == product.getOrderId()
+                    && review.getProductId() == product.getProductId()) {
+
+                selectedExistingReview = review;
+
+                view.getRatingComboBox().setSelectedIndex(
+                        review.getRating()
+                );
+
+                view.getCommentArea().setText(
+                        review.getComment()
+                );
+
+                view.getRatingLabel().setText(
+                        "Rating: " + review.getRating() + " Stars"
+                );
+
+                break;
+            }
+        }
     }
 
     // DISPLAY PRODUCT IMAGE
     private void displayProductImage(String imagePath) {
 
         if (imagePath == null || imagePath.trim().isEmpty()) {
+
             view.getProductImageLabel().setIcon(null);
             view.getProductImageLabel().setText("No Image");
+
             return;
         }
 
         File imageFile = new File(imagePath);
 
         if (!imageFile.exists()) {
+
             view.getProductImageLabel().setIcon(null);
             view.getProductImageLabel().setText("Image not found");
+
             return;
         }
 
@@ -139,94 +202,120 @@ public class CustomerProductReviewController {
                 view.getRatingComboBox().getSelectedItem();
 
         if (rating == null || rating.equals("Select Stars")) {
+
             view.getRatingLabel().setText("Rating: Not selected");
+
         } else {
+
             view.getRatingLabel().setText("Rating: " + rating);
         }
     }
-    // SAVE CUSTOMER REVIEW
-private void saveCustomerReview() {
 
-    int selectedIndex =
-            view.getProductComboBox().getSelectedIndex();
+    // SAVE OR UPDATE CUSTOMER REVIEW
+    private void saveCustomerReview() {
 
-    if (selectedIndex <= 0 || deliveredProducts == null) {
-        JOptionPane.showMessageDialog(
-                view,
-                "Please select a product."
+        int selectedIndex =
+                view.getProductComboBox().getSelectedIndex();
+
+        if (selectedIndex <= 0 || deliveredProducts == null) {
+
+            JOptionPane.showMessageDialog(
+                    view,
+                    "Please select a product."
+            );
+
+            return;
+        }
+
+        String selectedRating =
+                (String) view.getRatingComboBox().getSelectedItem();
+
+        if (selectedRating == null
+                || selectedRating.equals("Select Stars")) {
+
+            JOptionPane.showMessageDialog(
+                    view,
+                    "Please select your star rating."
+            );
+
+            return;
+        }
+
+        String comment = view.getCommentArea().getText().trim();
+
+        if (comment.isEmpty()) {
+
+            JOptionPane.showMessageDialog(
+                    view,
+                    "Please write your review comment."
+            );
+
+            return;
+        }
+
+        User user = UserSession.getCurrentUser();
+
+        if (user == null) {
+
+            JOptionPane.showMessageDialog(
+                    view,
+                    "Please log in again."
+            );
+
+            return;
+        }
+
+        ProductReviewModel selectedProduct =
+                deliveredProducts.get(selectedIndex - 1);
+
+        int rating = Integer.parseInt(
+                selectedRating.substring(0, 1)
         );
-        return;
+
+        ProductReviewModel review = new ProductReviewModel();
+
+        review.setUserId(user.getId());
+        review.setOrderId(selectedProduct.getOrderId());
+        review.setProductId(selectedProduct.getProductId());
+        review.setCustomerName(selectedProduct.getCustomerName());
+        review.setProductName(selectedProduct.getProductName());
+        review.setRating(rating);
+        review.setComment(comment);
+
+        boolean saved;
+
+        if (selectedExistingReview != null) {
+
+            review.setReviewId(
+                    selectedExistingReview.getReviewId()
+            );
+
+            saved = reviewDAO.updateReview(review);
+
+        } else {
+
+            saved = reviewDAO.saveReview(review);
+        }
+
+        if (saved) {
+
+            JOptionPane.showMessageDialog(
+                    view,
+                    selectedExistingReview != null
+                            ? "Your review has been updated successfully!"
+                            : "Your review has been submitted successfully!"
+            );
+
+            OrderDetailsNavigationController.goBack(view);
+
+        } else {
+
+            JOptionPane.showMessageDialog(
+                    view,
+                    "Unable to save your review. Please try again.",
+                    "Review Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
     }
-
-    String selectedRating =
-            (String) view.getRatingComboBox().getSelectedItem();
-
-    if (selectedRating == null
-            || selectedRating.equals("Select Stars")) {
-
-        JOptionPane.showMessageDialog(
-                view,
-                "Please select your star rating."
-        );
-        return;
-    }
-
-    String comment = view.getCommentArea().getText().trim();
-
-    if (comment.isEmpty()) {
-        JOptionPane.showMessageDialog(
-                view,
-                "Please write your review comment."
-        );
-        return;
-    }
-
-    User user = UserSession.getCurrentUser();
-
-    if (user == null) {
-        JOptionPane.showMessageDialog(
-                view,
-                "Please log in again."
-        );
-        return;
-    }
-
-    ProductReviewModel selectedProduct =
-            deliveredProducts.get(selectedIndex - 1);
-
-    int rating = Integer.parseInt(
-            selectedRating.substring(0, 1)
-    );
-
-    ProductReviewModel review = new ProductReviewModel();
-
-    review.setUserId(user.getId());
-    review.setOrderId(selectedProduct.getOrderId());
-    review.setProductId(selectedProduct.getProductId());
-    review.setCustomerName(selectedProduct.getCustomerName());
-    review.setProductName(selectedProduct.getProductName());
-    review.setRating(rating);
-    review.setComment(comment);
-
-    boolean saved = reviewDAO.saveReview(review);
-
-    if (saved) {
-
-        JOptionPane.showMessageDialog(
-                view,
-                "Your review has been submitted successfully!"
-        );
-
-        OrderDetailsNavigationController.goBack(view);
-
-    } else {
-
-        JOptionPane.showMessageDialog(
-                view,
-                "Unable to submit your review. Please try again.",
-                "Review Error",
-                JOptionPane.ERROR_MESSAGE
-        );
-    }
-}
 }

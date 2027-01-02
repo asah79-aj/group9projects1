@@ -5,6 +5,8 @@
 package view;
 import model.Product;
 import model.ShippingInfo;
+import javax.swing.*;
+import java.awt.*;
 /**
  *
  * @author ASUS
@@ -421,4 +423,142 @@ public javax.swing.JButton getApplyCouponButton() {
 public javax.swing.JTextField getPromoCodeField() {
     return jTextField1;
 }
+
+// ================= PAYMENT POPUP METHODS =================
+
+// eSewa QR popup
+public boolean showEsewaQrPopup() {
+    return showQrPopup("eSewa", "/image/esewaQR.png");
+}
+
+// Khalti QR popup
+public boolean showKhaltiQrPopup() {
+    return showQrPopup("Khalti", "/image/khaltiQR.png");
+}
+
+// Common QR popup
+private boolean showQrPopup(String method, String imagePath) {
+
+    JPanel panel = new JPanel(new BorderLayout(10, 10));
+
+    JLabel title = new JLabel(
+            "Scan " + method + " QR Code to Pay",
+            SwingConstants.CENTER
+    );
+
+    title.setFont(new Font("Arial", Font.BOLD, 16));
+
+    java.net.URL imageURL =
+            getClass().getResource(imagePath);
+
+    if (imageURL == null) {
+        JOptionPane.showMessageDialog(
+                this,
+                "QR image not found: " + imagePath
+        );
+        return false;
+    }
+
+    ImageIcon original = new ImageIcon(imageURL);
+
+    Image scaled = original.getImage().getScaledInstance(
+            280, 280, Image.SCALE_SMOOTH
+    );
+
+    JLabel qrLabel = new JLabel(
+            new ImageIcon(scaled),
+            SwingConstants.CENTER
+    );
+
+    JLabel instruction = new JLabel(
+            "Scan the QR code using " + method,
+            SwingConstants.CENTER
+    );
+
+    panel.add(title, BorderLayout.NORTH);
+    panel.add(qrLabel, BorderLayout.CENTER);
+    panel.add(instruction, BorderLayout.SOUTH);
+
+    Object[] options = {"OK", "Cancel"};
+
+    int choice = JOptionPane.showOptionDialog(
+            this,
+            panel,
+            method + " Payment",
+            JOptionPane.DEFAULT_OPTION,
+            JOptionPane.PLAIN_MESSAGE,
+            null,
+            options,
+            options[0]
+    );
+
+    return choice == 0;
+}
+
+// Card details popup
+public boolean showCardDetailsPopup() {
+
+    JTextField nameField = new JTextField(18);
+    JTextField numberField = new JTextField(18);
+    JTextField expiryField = new JTextField(18);
+    JPasswordField cvvField = new JPasswordField(18);
+
+    JPanel panel = new JPanel(new GridLayout(0, 2, 8, 8));
+
+    panel.add(new JLabel("Cardholder Name:"));
+    panel.add(nameField);
+
+    panel.add(new JLabel("Card Number:"));
+    panel.add(numberField);
+
+    panel.add(new JLabel("Expiry (MM/YY):"));
+    panel.add(expiryField);
+
+    panel.add(new JLabel("CVV:"));
+    panel.add(cvvField);
+
+    Object[] options = {"OK", "Cancel"};
+
+    int choice = JOptionPane.showOptionDialog(
+            this,
+            panel,
+            "Credit / Debit Card Details",
+            JOptionPane.DEFAULT_OPTION,
+            JOptionPane.PLAIN_MESSAGE,
+            null,
+            options,
+            options[0]
+    );
+
+    if (choice != 0) {
+        return false;
+    }
+
+    String name = nameField.getText().trim();
+    String number = numberField.getText().replaceAll("\\s", "");
+    String expiry = expiryField.getText().trim();
+    String cvv = new String(cvvField.getPassword()).trim();
+
+    if (name.isEmpty()
+            || !number.matches("\\d{12,19}")
+            || !expiry.matches("(0[1-9]|1[0-2])/\\d{2}")
+            || !cvv.matches("\\d{3,4}")) {
+
+        JOptionPane.showMessageDialog(
+                this,
+                "Please enter valid card details."
+        );
+
+        return false;
+    }
+
+    JOptionPane.showMessageDialog(
+            this,
+            "Card details accepted for this demonstration.\n"
+            + "Actual payment authorization is not verified."
+    );
+
+    return true;
+}
+
 }

@@ -1,9 +1,15 @@
+
 package controller;
 
 import view.Dashboardforuser;
 import view.PaymentsforUser;
 import view.ConfirmforUser;
+
 import java.util.ArrayList;
+import java.util.List;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+
 import dao.CouponDAO;
 import dao.RecentOrderDAO;
 import dao.CartDAO;
@@ -18,10 +24,6 @@ import model.ShippingInfo;
 
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
-
-import java.util.List;
-import java.text.SimpleDateFormat;
-import java.util.Date;
 
 public class PaymentController {
 
@@ -43,9 +45,7 @@ public class PaymentController {
     private final RecentOrderDAO orderDAO = new RecentOrderDAO();
 
     public PaymentController(PaymentsforUser view) {
-
         this.view = view;
-
         attachListeners();
         loadCartOrderSummary();
     }
@@ -89,14 +89,41 @@ public class PaymentController {
                 e -> applyCoupon());
     }
 
+    // SELECT PAYMENT METHOD
     private void selectPayment(String method) {
 
+        boolean confirmed = true;
+
+        // Show eSewa QR popup
+        if ("eSewa".equals(method)) {
+
+            confirmed = view.showEsewaQrPopup();
+        }
+
+        // Show Khalti QR popup
+        else if ("Khalti".equals(method)) {
+
+            confirmed = view.showKhaltiQrPopup();
+        }
+
+        // Show card details popup
+        else if ("Credit / Debit Card".equals(method)) {
+
+            confirmed = view.showCardDetailsPopup();
+        }
+
+        // Cancel means return to payment selection
+        if (!confirmed) {
+
+            selectedMethod = "";
+            clearPaymentSelection();
+            return;
+        }
+
+        // Save selected payment method
         selectedMethod = method;
 
-        view.getEsewaButton().setText("");
-        view.getKhaltiButton().setText("");
-        view.getCashOnDeliveryButton().setText("");
-        view.getCardButton().setText("");
+        clearPaymentSelection();
 
         switch (method) {
 
@@ -118,15 +145,26 @@ public class PaymentController {
         }
     }
 
+    private void clearPaymentSelection() {
+
+        view.getEsewaButton().setText("");
+        view.getKhaltiButton().setText("");
+        view.getCashOnDeliveryButton().setText("");
+        view.getCardButton().setText("");
+    }
+
+    // BUY NOW SUMMARY
     private void loadBuyNowOrderSummary() {
 
         if (checkoutProduct == null) {
+
             JOptionPane.showMessageDialog(
                     view, "No product selected.");
             return;
         }
 
         if (checkoutQuantity <= 0) {
+
             JOptionPane.showMessageDialog(
                     view, "Invalid product quantity.");
             return;
@@ -154,11 +192,13 @@ public class PaymentController {
         updateTotal(subtotal);
     }
 
+    // BUY ALL / CART SUMMARY
     private void loadCartOrderSummary() {
 
         User user = UserSession.getCurrentUser();
 
         if (user == null) {
+
             JOptionPane.showMessageDialog(
                     view,
                     "Please log in to view your cart.");
@@ -181,7 +221,6 @@ public class PaymentController {
             for (CartItem item : items) {
 
                 double itemTotal = item.getSubtotal();
-
                 subtotal += itemTotal;
 
                 String productDetails =
@@ -200,6 +239,7 @@ public class PaymentController {
             updateTotal(subtotal);
 
             if (items.isEmpty()) {
+
                 JOptionPane.showMessageDialog(
                         view, "Your cart is empty.");
             }
@@ -215,6 +255,7 @@ public class PaymentController {
         }
     }
 
+    // UPDATE TOTAL
     private void updateTotal(double subtotal) {
 
         subtotalAmount = subtotal;
@@ -239,6 +280,7 @@ public class PaymentController {
                 String.format("Rs. %.2f", totalAmount));
     }
 
+    // APPLY COUPON
     private void applyCoupon() {
 
         String promoCode =
@@ -337,6 +379,7 @@ public class PaymentController {
                 + String.format("%.2f", appliedDiscount));
     }
 
+    // CONFIRM PAYMENT AND SAVE ORDER
     private void confirmPayment() {
 
         if (selectedMethod.isEmpty()) {
@@ -528,6 +571,7 @@ public class PaymentController {
         view.dispose();
     }
 
+    // CANCEL PAYMENT
     private void cancelPayment() {
 
         int choice = JOptionPane.showConfirmDialog(

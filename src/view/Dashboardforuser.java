@@ -469,4 +469,35 @@ public javax.swing.JPanel getPopularPanel2() {
 public javax.swing.JPanel getPopularPanel3() {
     return popularproductsPanel3;
 }
+public void preparePopularProductsGrid(int height) {
+
+    dhasboardPanel1.remove(popularproductsPanel1);
+    dhasboardPanel1.remove(popularproductsPanel2);
+    dhasboardPanel1.remove(popularproductsPanel3);
+
+    popularproductsPanel1.setLayout(
+            new java.awt.GridLayout(0, 3, 15, 15)
+    );
+
+    popularproductsPanel1.setBackground(
+            java.awt.Color.WHITE
+    );
+
+    dhasboardPanel1.add(
+            popularproductsPanel1,
+            new org.netbeans.lib.awtextra.AbsoluteConstraints(
+                    10, 210, 610, height
+            )
+    );
+
+    dhasboardPanel1.setPreferredSize(
+            new java.awt.Dimension(
+                    650,
+                    Math.max(750, 210 + height + 30)
+            )
+    );
+
+    dhasboardPanel1.revalidate();
+    dhasboardPanel1.repaint();
+}
 }

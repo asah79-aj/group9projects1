@@ -4,10 +4,13 @@ package controller;
 import dao.ProductDAO;
 import model.Product;
 import view.Dashboardforuser;
+import view.ProductDetails;
 
 import javax.swing.*;
 import javax.swing.border.LineBorder;
 import java.awt.*;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.io.File;
 import java.util.List;
 
@@ -28,58 +31,66 @@ public class CustomerPopularProductsController {
 
         List<Product> products = productDAO.getPopularProducts();
 
-        JPanel[] panels = {
-            view.getPopularPanel1(),
-            view.getPopularPanel2(),
-            view.getPopularPanel3()
-        };
+        JPanel productPanel = view.getPopularPanel1();
 
-        for (JPanel panel : panels) {
-            panel.removeAll();
-            panel.setLayout(new BorderLayout());
-            panel.setBackground(Color.WHITE);
-            panel.setBorder(new LineBorder(Color.LIGHT_GRAY));
-        }
+        productPanel.removeAll();
 
         if (products == null || products.isEmpty()) {
 
-            panels[0].add(
-                new JLabel("No popular products yet", JLabel.CENTER),
-                BorderLayout.CENTER
+            productPanel.setLayout(new BorderLayout());
+
+            productPanel.add(
+                    new JLabel("No popular products yet", JLabel.CENTER),
+                    BorderLayout.CENTER
             );
 
-            for (JPanel panel : panels) {
-                panel.revalidate();
-                panel.repaint();
-            }
+            view.preparePopularProductsGrid(170);
+
+            productPanel.revalidate();
+            productPanel.repaint();
 
             return;
         }
 
-        int count = Math.min(products.size(), panels.length);
+        int rows = (int) Math.ceil(products.size() / 3.0);
 
-        for (int i = 0; i < count; i++) {
+        int cardHeight = 170;
+        int gap = 15;
 
-            Product product = products.get(i);
+        int panelHeight = rows * cardHeight + (rows - 1) * gap;
+
+        view.preparePopularProductsGrid(panelHeight);
+
+        productPanel.setLayout(
+                new GridLayout(rows, 3, gap, gap)
+        );
+
+        productPanel.setBackground(Color.WHITE);
+
+        for (Product product : products) {
 
             JPanel card = createProductCard(product);
 
-            panels[i].add(card, BorderLayout.CENTER);
+            productPanel.add(card);
         }
 
-        for (JPanel panel : panels) {
-            panel.revalidate();
-            panel.repaint();
-        }
+        productPanel.revalidate();
+        productPanel.repaint();
     }
 
     private JPanel createProductCard(Product product) {
 
         JPanel card = new JPanel(new BorderLayout(5, 5));
+
         card.setBackground(Color.WHITE);
 
+        card.setBorder(
+                new LineBorder(Color.LIGHT_GRAY, 1, true)
+        );
+
         JLabel imageLabel = new JLabel("", JLabel.CENTER);
-        imageLabel.setPreferredSize(new Dimension(190, 100));
+
+        imageLabel.setPreferredSize(new Dimension(190, 110));
 
         String imagePath = product.getImagePath();
 
@@ -92,32 +103,43 @@ public class CustomerPopularProductsController {
                 ImageIcon original = new ImageIcon(file.getAbsolutePath());
 
                 Image image = original.getImage().getScaledInstance(
-                    110, 85, Image.SCALE_SMOOTH
+                        120, 95, Image.SCALE_SMOOTH
                 );
 
                 imageLabel.setIcon(new ImageIcon(image));
 
             } else {
+
                 imageLabel.setText("Image not found");
             }
 
         } else {
+
             imageLabel.setText("No image");
         }
 
         JLabel nameLabel = new JLabel(
-            product.getProductName(), JLabel.CENTER
+                product.getProductName(),
+                JLabel.CENTER
         );
 
-        nameLabel.setFont(new Font("Arial", Font.BOLD, 12));
+        nameLabel.setFont(
+                new Font("Arial", Font.BOLD, 12)
+        );
 
         JLabel priceLabel = new JLabel(
-            "Rs. " + product.getPrice(), JLabel.CENTER
+                "Rs. " + product.getPrice(),
+                JLabel.CENTER
         );
 
-        priceLabel.setFont(new Font("Arial", Font.PLAIN, 12));
+        priceLabel.setFont(
+                new Font("Arial", Font.PLAIN, 12)
+        );
 
-        JPanel detailsPanel = new JPanel(new GridLayout(2, 1));
+        JPanel detailsPanel = new JPanel(
+                new GridLayout(2, 1)
+        );
+
         detailsPanel.setBackground(Color.WHITE);
 
         detailsPanel.add(nameLabel);
@@ -126,6 +148,38 @@ public class CustomerPopularProductsController {
         card.add(imageLabel, BorderLayout.CENTER);
         card.add(detailsPanel, BorderLayout.SOUTH);
 
+        // Open selected product details when clicked
+        MouseAdapter clickListener = new MouseAdapter() {
+
+            @Override
+            public void mouseClicked(MouseEvent e) {
+
+                openProductDetails(product);
+            }
+        };
+
+        card.addMouseListener(clickListener);
+        imageLabel.addMouseListener(clickListener);
+        nameLabel.addMouseListener(clickListener);
+        priceLabel.addMouseListener(clickListener);
+        detailsPanel.addMouseListener(clickListener);
+
+        card.setCursor(
+                new Cursor(Cursor.HAND_CURSOR)
+        );
+
         return card;
+    }
+
+    private void openProductDetails(Product product) {
+
+        ProductDetails detailsPage = new ProductDetails();
+
+        detailsPage.setProduct(product);
+
+        detailsPage.setLocationRelativeTo(null);
+        detailsPage.setVisible(true);
+
+        view.dispose();
     }
 }

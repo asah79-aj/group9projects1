@@ -1,3 +1,4 @@
+
 package controller;
 
 import dao.ProductReviewDAO;
@@ -14,7 +15,6 @@ import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JDialog;
-import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
@@ -27,6 +27,10 @@ public class AdminProductReviewController {
     private final SettingsAdmin view;
     private final ProductReviewDAO reviewDAO;
 
+    private JPanel reviewsPanel;
+    private JLabel heading;
+    private JLabel countLabel;
+
     public AdminProductReviewController(SettingsAdmin view) {
         this.view = view;
         this.reviewDAO = new ProductReviewDAO();
@@ -35,20 +39,17 @@ public class AdminProductReviewController {
     // OPEN ADMIN REVIEWS POPUP
     public void showReviews() {
 
-        List<ProductReviewModel> reviews =
-                reviewDAO.getAllReviews();
-
         JDialog dialog = new JDialog(
                 view,
                 "NexaCart - Customer Reviews",
                 true
         );
 
-        dialog.setSize(650, 650);
+        dialog.setSize(700, 650);
         dialog.setLocationRelativeTo(view);
         dialog.setLayout(new BorderLayout(10, 10));
 
-        JLabel heading = new JLabel(
+        heading = new JLabel(
                 "Customer Product Reviews",
                 JLabel.CENTER
         );
@@ -58,12 +59,18 @@ public class AdminProductReviewController {
         );
 
         heading.setBorder(
-                BorderFactory.createEmptyBorder(15, 10, 15, 10)
+                BorderFactory.createEmptyBorder(15, 10, 5, 10)
         );
 
-        dialog.add(heading, BorderLayout.NORTH);
+        countLabel = new JLabel("Loading reviews...", JLabel.CENTER);
 
-        JPanel reviewsPanel = new JPanel();
+        JPanel topPanel = new JPanel(new BorderLayout());
+        topPanel.add(heading, BorderLayout.NORTH);
+        topPanel.add(countLabel, BorderLayout.SOUTH);
+
+        dialog.add(topPanel, BorderLayout.NORTH);
+
+        reviewsPanel = new JPanel();
 
         reviewsPanel.setLayout(
                 new BoxLayout(reviewsPanel, BoxLayout.Y_AXIS)
@@ -71,6 +78,46 @@ public class AdminProductReviewController {
 
         reviewsPanel.setBorder(
                 BorderFactory.createEmptyBorder(10, 10, 10, 10)
+        );
+
+        JScrollPane scrollPane = new JScrollPane(reviewsPanel);
+
+        dialog.add(scrollPane, BorderLayout.CENTER);
+
+        JButton refreshButton = new JButton("Refresh");
+        JButton closeButton = new JButton("Close");
+
+        refreshButton.addActionListener(e -> loadReviews());
+
+        closeButton.addActionListener(e -> dialog.dispose());
+
+        JPanel bottomPanel = new JPanel(
+                new FlowLayout(FlowLayout.RIGHT)
+        );
+
+        bottomPanel.add(refreshButton);
+        bottomPanel.add(closeButton);
+
+        dialog.add(bottomPanel, BorderLayout.SOUTH);
+
+        dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
+
+        // LOAD LATEST REVIEWS WHEN POPUP OPENS
+        loadReviews();
+
+        dialog.setVisible(true);
+    }
+
+    // LOAD LATEST REVIEWS FROM DATABASE
+    private void loadReviews() {
+
+        reviewsPanel.removeAll();
+
+        List<ProductReviewModel> reviews =
+                reviewDAO.getAllReviews();
+
+        countLabel.setText(
+                "Total Customer Reviews: " + reviews.size()
         );
 
         if (reviews.isEmpty()) {
@@ -87,7 +134,9 @@ public class AdminProductReviewController {
 
             for (ProductReviewModel review : reviews) {
 
-                JPanel card = new JPanel(new BorderLayout(10, 10));
+                JPanel card = new JPanel(
+                        new BorderLayout(10, 10)
+                );
 
                 card.setBorder(
                         BorderFactory.createCompoundBorder(
@@ -101,7 +150,7 @@ public class AdminProductReviewController {
                 );
 
                 card.setMaximumSize(
-                        new Dimension(Integer.MAX_VALUE, 190)
+                        new Dimension(Integer.MAX_VALUE, 220)
                 );
 
                 // PRODUCT IMAGE
@@ -142,37 +191,36 @@ public class AdminProductReviewController {
                         + "\nProduct: " + review.getProductName()
                         + "\nCategory: " + review.getCategory()
                         + "\nDescription: " + review.getDescription()
-                        + "\nRating: " + "★".repeat(review.getRating())
+                        + "\nRating: " + "★".repeat(
+                                Math.max(0, Math.min(5, review.getRating()))
+                        )
+                        + " (" + review.getRating() + "/5)"
                         + "\nComment: " + review.getComment()
+                        + "\nReview Date: " + review.getReviewDate()
                 );
 
                 details.setFont(
-                        new java.awt.Font("Arial", java.awt.Font.PLAIN, 13)
+                        new java.awt.Font(
+                                "Arial",
+                                java.awt.Font.PLAIN,
+                                13
+                        )
                 );
 
-                card.add(new JScrollPane(details), BorderLayout.CENTER);
+                card.add(
+                        new JScrollPane(details),
+                        BorderLayout.CENTER
+                );
 
                 reviewsPanel.add(card);
-                reviewsPanel.add(Box.createVerticalStrut(12));
+
+                reviewsPanel.add(
+                        Box.createVerticalStrut(12)
+                );
             }
         }
 
-        JScrollPane scrollPane = new JScrollPane(reviewsPanel);
-
-        dialog.add(scrollPane, BorderLayout.CENTER);
-
-        JButton closeButton = new JButton("Close");
-
-        closeButton.addActionListener(e -> dialog.dispose());
-
-        JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-
-        bottomPanel.add(closeButton);
-
-        dialog.add(bottomPanel, BorderLayout.SOUTH);
-
-        dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
-
-        dialog.setVisible(true);
+        reviewsPanel.revalidate();
+        reviewsPanel.repaint();
     }
 }

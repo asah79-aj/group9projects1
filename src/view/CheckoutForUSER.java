@@ -4,6 +4,10 @@
  */
 package view;
 import model.Product;
+import javax.swing.text.AbstractDocument;
+import javax.swing.text.AttributeSet;
+import javax.swing.text.BadLocationException;
+import javax.swing.text.DocumentFilter;
 /**
  *
  * @author ASUS
@@ -80,6 +84,7 @@ public CheckoutForUSER(
         CancelButton2 = new javax.swing.JButton();
         clickButton1 = new javax.swing.JButton();
         jLabel9 = new javax.swing.JLabel();
+        ordersummery = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -93,73 +98,73 @@ public CheckoutForUSER(
 
         promoLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         promoLabel1.setText("Shipping information");
-        jPanel1.add(promoLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 80, -1, -1));
+        jPanel1.add(promoLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 70, -1, -1));
 
         EnteremailaddressTextField1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jPanel1.add(EnteremailaddressTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 210, 200, 35));
+        jPanel1.add(EnteremailaddressTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 200, 200, 35));
 
         PhonenumberTextField2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jPanel1.add(PhonenumberTextField2, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 270, 200, 35));
+        jPanel1.add(PhonenumberTextField2, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 260, 200, 35));
 
         CountryTextField3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         CountryTextField3.addActionListener(this::CountryTextField3ActionPerformed);
-        jPanel1.add(CountryTextField3, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 330, 200, 35));
+        jPanel1.add(CountryTextField3, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 320, 200, 35));
 
         ProvinceTextField4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         ProvinceTextField4.addActionListener(this::ProvinceTextField4ActionPerformed);
-        jPanel1.add(ProvinceTextField4, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 390, 200, 35));
+        jPanel1.add(ProvinceTextField4, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 390, 200, 35));
 
         DistrictTextField5.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jPanel1.add(DistrictTextField5, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 390, 200, 35));
+        jPanel1.add(DistrictTextField5, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 390, 200, 35));
 
         CityTextField6.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         CityTextField6.addActionListener(this::CityTextField6ActionPerformed);
-        jPanel1.add(CityTextField6, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 450, 200, 35));
+        jPanel1.add(CityTextField6, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 460, 200, 35));
 
         LandmarkTextField7.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        LandmarkTextField7.setText("Landmark");
-        jPanel1.add(LandmarkTextField7, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 450, 200, 35));
+        jPanel1.add(LandmarkTextField7, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 460, 200, 35));
 
         EnterfullnameTextField8.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jPanel1.add(EnterfullnameTextField8, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 140, 200, 35));
+        jPanel1.add(EnterfullnameTextField8, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 130, 200, 35));
         EnterfullnameTextField8.getAccessibleContext().setAccessibleName("");
 
         jLabel1.setText("Email");
-        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 190, -1, -1));
+        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 180, -1, -1));
 
         jLabel2.setText("Enter your Citys");
-        jPanel1.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 430, -1, -1));
+        jPanel1.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 440, -1, -1));
 
         jLabel3.setText("Number");
-        jPanel1.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 250, -1, -1));
+        jPanel1.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 240, -1, -1));
 
         jLabel4.setText("Enter your Province");
-        jPanel1.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 370, -1, -1));
+        jPanel1.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 370, -1, -1));
 
         jLabel5.setText("Enter your Country");
-        jPanel1.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 310, -1, -1));
+        jPanel1.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 300, -1, -1));
 
         jLabel6.setText("Enter your Districts");
-        jPanel1.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 370, -1, -1));
+        jPanel1.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 370, -1, -1));
 
         jLabel7.setText("Enter your landmarks");
-        jPanel1.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 430, -1, -1));
+        jPanel1.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 440, -1, -1));
 
         jLabel8.setText("Name");
-        jPanel1.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 120, -1, -1));
+        jPanel1.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 110, -1, -1));
 
         continueButton1.setBackground(new java.awt.Color(51, 153, 255));
         continueButton1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         continueButton1.setText("Continue");
-        jPanel1.add(continueButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 550, 200, 35));
+        jPanel1.add(continueButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 530, 200, 35));
 
         CancelButton2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         CancelButton2.setText("Cancel");
-        jPanel1.add(CancelButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 550, 200, 35));
-        jPanel1.add(clickButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 510, 20, 20));
+        jPanel1.add(CancelButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 530, 200, 35));
+        jPanel1.add(clickButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 500, 20, 20));
 
         jLabel9.setText("I am agree ");
-        jPanel1.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 510, -1, -1));
+        jPanel1.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 500, -1, -1));
+        jPanel1.add(ordersummery, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 110, 270, 240));
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 800, 700));
 
@@ -226,6 +231,7 @@ public CheckoutForUSER(
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel ordersummery;
     private javax.swing.JLabel promoLabel1;
     // End of variables declaration//GEN-END:variables
 public javax.swing.JTextField getNameField() {
@@ -239,6 +245,12 @@ public javax.swing.JTextField getEmailField() {
 public javax.swing.JTextField getPhoneField() {
     return PhonenumberTextField2;
 }
+public void setPhonePrefix() {
+    PhonenumberTextField2.setText("+977");
+    PhonenumberTextField2.setEditable(false);
+    PhonenumberTextField2.setFocusable(false);
+}
+
 
 public javax.swing.JTextField getCountryField() {
     return CountryTextField3;
@@ -285,6 +297,110 @@ public int getCheckoutQuantity() {
 
 public boolean isBuyNowCheckout() {
     return checkoutProduct != null;
+}
+public javax.swing.JPanel getOrderSummaryPanel() {
+    return ordersummery;
+}
+public void protectPhonePrefix() {
+
+    PhonenumberTextField2.setText("+977 ");
+
+    AbstractDocument document =
+            (AbstractDocument) PhonenumberTextField2.getDocument();
+
+    document.setDocumentFilter(new DocumentFilter() {
+
+        private final String PREFIX = "+977 ";
+
+        @Override
+        public void insertString(
+                FilterBypass fb,
+                int offset,
+                String string,
+                AttributeSet attr
+        ) throws BadLocationException {
+
+            if (offset < PREFIX.length()) {
+                offset = PREFIX.length();
+            }
+
+            if (string == null) {
+                return;
+            }
+
+            String current = fb.getDocument().getText(
+                    PREFIX.length(),
+                    fb.getDocument().getLength() - PREFIX.length()
+            );
+
+            String newNumber = current.substring(0, offset - PREFIX.length())
+                    + string
+                    + current.substring(offset - PREFIX.length());
+
+            if (newNumber.matches("[0-9]{0,10}")) {
+                fb.insertString(offset, string, attr);
+            }
+        }
+
+        @Override
+        public void remove(
+                FilterBypass fb,
+                int offset,
+                int length
+        ) throws BadLocationException {
+
+            if (offset < PREFIX.length()) {
+                int end = offset + length;
+
+                if (end <= PREFIX.length()) {
+                    return;
+                }
+
+                length = end - PREFIX.length();
+                offset = PREFIX.length();
+            }
+
+            fb.remove(offset, length);
+        }
+
+        @Override
+        public void replace(
+                FilterBypass fb,
+                int offset,
+                int length,
+                String text,
+                AttributeSet attrs
+        ) throws BadLocationException {
+
+            if (offset < PREFIX.length()) {
+                int end = offset + length;
+
+                if (end <= PREFIX.length()) {
+                    offset = PREFIX.length();
+                    length = 0;
+                } else {
+                    length = end - PREFIX.length();
+                    offset = PREFIX.length();
+                }
+            }
+
+            String current = fb.getDocument().getText(
+                    PREFIX.length(),
+                    fb.getDocument().getLength() - PREFIX.length()
+            );
+
+            String before = current.substring(0, offset - PREFIX.length());
+            String after = current.substring(
+                    Math.min(current.length(), offset - PREFIX.length() + length)
+            );
+
+            String newNumber = before + (text == null ? "" : text) + after;
+
+            if (newNumber.matches("[0-9]{0,10}")) {
+                fb.replace(offset, length, text, attrs);
+            }
+        }
+    });
 }
 
 }

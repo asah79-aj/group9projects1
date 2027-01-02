@@ -1,5 +1,6 @@
 
 package controller;
+import java.text.SimpleDateFormat;
 
 import dao.OrderItemDAO;
 import dao.ReturnRequestDAO;
@@ -38,6 +39,7 @@ public class CustomerReturnController {
         returnRequestDAO = new ReturnRequestDAO();
 
         loadReceivedProducts();
+        loadMyReturnRequests();
 
         view.getReturnTable().addMouseListener(
                 new java.awt.event.MouseAdapter() {
@@ -266,4 +268,81 @@ public class CustomerReturnController {
                     + "This product may already have a request.");
         }
     }
+    // LOAD CUSTOMER'S PREVIOUS RETURN REQUESTS
+private void loadMyReturnRequests() {
+
+    User user = UserSession.getCurrentUser();
+
+    if (user == null) {
+        return;
+    }
+
+    DefaultTableModel model =
+            new DefaultTableModel(
+                    new String[]{
+                        "S.N",
+                        "Order ID",
+                        "Product",
+                        "Reason",
+                        "Description",
+                        "Request Date",
+                        "Status",
+                        "Admin Remark"
+                    }, 0) {
+
+        @Override
+        public boolean isCellEditable(int row, int column) {
+            return false;
+        }
+    };
+
+    try {
+
+        List<ReturnRequest> requests =
+                returnRequestDAO.getRequestsByUserId(user.getId());
+
+        SimpleDateFormat dateFormat =
+                new SimpleDateFormat("yyyy-MM-dd HH:mm");
+
+        int serial = 1;
+
+        for (ReturnRequest request : requests) {
+
+            String requestDate = "";
+
+            if (request.getRequestDate() != null) {
+                requestDate =
+                        dateFormat.format(request.getRequestDate());
+            }
+
+            String remark = request.getAdminRemark();
+
+            if (remark == null || remark.trim().isEmpty()) {
+                remark = "No admin remark yet";
+            }
+
+            model.addRow(new Object[]{
+                serial++,
+                request.getOrderId(),
+                request.getProductName(),
+                request.getReturnReason(),
+                request.getProblemDescription(),
+                requestDate,
+                request.getRequestStatus(),
+                remark
+            });
+        }
+
+        view.getMyRequestsTable().setModel(model);
+
+    } catch (Exception e) {
+
+        JOptionPane.showMessageDialog(
+                view,
+                "Unable to load your return requests: "
+                + e.getMessage());
+
+        e.printStackTrace();
+    }
+}
 }

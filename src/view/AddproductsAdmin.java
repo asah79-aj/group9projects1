@@ -41,7 +41,6 @@ public class AddproductsAdmin extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         productname = new javax.swing.JTextArea();
         product_name = new javax.swing.JTextField();
-        Productsdescribe = new javax.swing.JTextField();
         productsprice = new javax.swing.JTextField();
         Stock = new javax.swing.JTextField();
         CancelButton2 = new javax.swing.JButton();
@@ -49,6 +48,8 @@ public class AddproductsAdmin extends javax.swing.JFrame {
         savedButton2 = new javax.swing.JButton();
         jComboBox1 = new javax.swing.JComboBox<>();
         jLabel2 = new javax.swing.JLabel();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        Productsdescribe = new javax.swing.JTextArea();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -76,10 +77,7 @@ public class AddproductsAdmin extends javax.swing.JFrame {
         getContentPane().add(productshowafteraddPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 70, 570, 590));
 
         product_name.setText("Products name");
-        getContentPane().add(product_name, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 120, -1, -1));
-
-        Productsdescribe.setText("Product descibs");
-        getContentPane().add(Productsdescribe, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 160, -1, -1));
+        getContentPane().add(product_name, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 70, -1, -1));
 
         productsprice.setText("products price");
         getContentPane().add(productsprice, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 220, -1, -1));
@@ -105,6 +103,12 @@ public class AddproductsAdmin extends javax.swing.JFrame {
 
         jLabel2.setText("Products cateogries");
         getContentPane().add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 190, -1, -1));
+
+        Productsdescribe.setColumns(20);
+        Productsdescribe.setRows(5);
+        jScrollPane2.setViewportView(Productsdescribe);
+
+        getContentPane().add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 100, 200, 70));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -141,13 +145,14 @@ public class AddproductsAdmin extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton CancelButton2;
     private javax.swing.JPanel Productimage;
-    private javax.swing.JTextField Productsdescribe;
+    private javax.swing.JTextArea Productsdescribe;
     private javax.swing.JTextField Stock;
     private javax.swing.JButton choosePhotoButton;
     private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTextField product_name;
     private javax.swing.JTextArea productname;
     private javax.swing.JTextField productprice;
@@ -168,9 +173,9 @@ public javax.swing.JButton getSaveButton() {
         return product_name;
     }
 
-    public javax.swing.JTextField getDescription() {
-        return Productsdescribe;
-    }
+  public javax.swing.JTextArea getDescription() {
+    return Productsdescribe;
+}
 
     public javax.swing.JTextField getPrice() {
         return productsprice;

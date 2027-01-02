@@ -13,6 +13,7 @@ public class ProductReviewModel {
     private String description;
     private int rating;
     private String comment;
+    private String reviewDate;
 
     public int getReviewId() {
         return reviewId;
@@ -101,4 +102,11 @@ public class ProductReviewModel {
     public void setComment(String comment) {
         this.comment = comment;
     }
+    public String getReviewDate() {
+    return reviewDate;
+}
+
+public void setReviewDate(String reviewDate) {
+    this.reviewDate = reviewDate;
+}
 }

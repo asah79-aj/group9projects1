@@ -6,6 +6,9 @@ package view;
 import javax.swing.JScrollPane;
 import java.awt.Dimension;
 import controller.CustomerNavigationController;
+import javax.swing.JLabel;
+import javax.swing.JTable;
+import javax.swing.table.DefaultTableModel;
 /**
  *
  * @author ASUS
@@ -13,7 +16,9 @@ import controller.CustomerNavigationController;
 public class ReturnandRefundsforuser extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ReturnandRefundsforuser.class.getName());
-
+private javax.swing.JLabel myRequestsLabel;
+private javax.swing.JScrollPane myRequestsScroll;
+private javax.swing.JTable myRequestsTable;
     /**
      * Creates new form ReturnandRefundsforuser
      */
@@ -21,6 +26,7 @@ public ReturnandRefundsforuser() {
     initComponents();
 
     makeReturnScrollable();
+    createMyRequestsTable();
 
     setLocationRelativeTo(null);
 
@@ -369,5 +375,58 @@ public javax.swing.JTable getReturnTable() {
 
 public javax.swing.JPanel getReturnPanel() {
     return returnandrefundPanel1;
+}
+public void createMyRequestsTable() {
+
+    myRequestsLabel = new javax.swing.JLabel("My Return Requests");
+
+    myRequestsLabel.setFont(
+            new java.awt.Font("Segoe UI", 1, 24));
+
+    returnandrefundPanel1.add(
+            myRequestsLabel,
+            new org.netbeans.lib.awtextra.AbsoluteConstraints(
+                    10, 590, 400, 35));
+
+    myRequestsTable = new javax.swing.JTable();
+
+    myRequestsTable.setModel(
+            new DefaultTableModel(
+                    new Object[][]{},
+                    new String[]{
+                        "S.N",
+                        "Order ID",
+                        "Product",
+                        "Reason",
+                        "Description",
+                        "Request Date",
+                        "Status",
+                        "Admin Remark"
+                    }
+            ) {
+                @Override
+                public boolean isCellEditable(
+                        int row, int column) {
+                    return false;
+                }
+            });
+
+    myRequestsScroll = new javax.swing.JScrollPane(
+            myRequestsTable);
+
+    returnandrefundPanel1.add(
+            myRequestsScroll,
+            new org.netbeans.lib.awtextra.AbsoluteConstraints(
+                    10, 630, 620, 230));
+
+    returnandrefundPanel1.setPreferredSize(
+            new java.awt.Dimension(650, 900));
+
+    returnandrefundPanel1.revalidate();
+    returnandrefundPanel1.repaint();
+}
+
+public javax.swing.JTable getMyRequestsTable() {
+    return myRequestsTable;
 }
 }
